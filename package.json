@@ -1,0 +1,15 @@
+{
+  "name": "content-machine",
+  "private": true,
+  "description": "Parties Node du monorepo (rendu Remotion). L'orchestrateur Python est dans apps/orchestrator.",
+  "workspaces": [
+    "apps/stories"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "studio": "npm run studio -w @cm/stories",
+    "render:test": "npm run render:test -w @cm/stories"
+  }
+}
