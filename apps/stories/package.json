@@ -6,7 +6,8 @@
   "scripts": {
     "studio": "remotion studio src/index.ts",
     "render:test": "remotion render src/index.ts TestVideo ../../renders/test.mp4",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "check:schema": "node scripts/check-schema.mjs"
   },
   "dependencies": {
     "@remotion/cli": "4.0.548",
