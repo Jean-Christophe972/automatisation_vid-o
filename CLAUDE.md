@@ -86,6 +86,7 @@ B. Rig du personnage (12 poses, 8 expressions) + scène test de 10 s, style A ve
 C. Pont Python → Remotion (fait) : composition StoryPart pilotée par packages/schemas/story_part.json, contentmachine/stickman.py
    (découpage LLM en poses/expressions/décors avec repli heuristique, voix normalisée, rendu, QA). Essai local :
    `python -m contentmachine.stickman --story tests/fixtures/mensonge_story.json` (voix factice) ou `--real`.
-D. Docker (Node + Chrome) + CI qui rend une vidéo, vérification des ressources Railway.
+D. Docker (Node + Chrome) + CI qui rend une vidéo, vérification des ressources Railway (fait : la CI rend les 2 parties
+   dans l'image et passe le contrôle qualité ; service Railway limité à 8 vCPU / 8 Go, largement suffisant).
 E. Bascule de /histoire sur Remotion, suppression du chemin LTX.
 Ensuite : bibliothèque de 5 décors, Postgres, publisher, clipper, métriques.
