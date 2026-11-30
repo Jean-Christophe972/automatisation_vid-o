@@ -16,6 +16,7 @@ Production automatisée de vidéos courtes pour deux comptes (TikTok + YouTube S
 | Générateur « Et si demain… » : scénario Gemini validé, voix Gemini TTS, rendu stickman animé, sous-titres mot à mot (`/histoire`) | fait, testé avec voix factice ; voix réelle à valider sur Railway |
 | v0.5 : histoire en 2 parties, dessin animé style C (images FLUX.2 klein + animation LTX-2.3 via fal), voix d'un bloc, `/voix` | fait, testé avec fournisseurs simulés ; à valider sur Railway |
 | v0.4 : une scène par phrase, décors dessinés par IA (fal, `FAL_KEY`, ~0,04 $ par vidéo), déplacements et 16 poses, débit de voix ajusté au lieu de rejeter | fait, testé avec décors factices ; décors réels à valider sur Railway |
+| v0.6 (branche `remotion`, en cours) : rendu Remotion 1080x1920 / 30 fps dans `apps/stories`, vidéo test | fait ; rig du personnage et branchement à l'orchestrateur à venir |
 
 ## Déploiement Railway
 
@@ -24,6 +25,15 @@ Production automatisée de vidéos courtes pour deux comptes (TikTok + YouTube S
 3. Chaque push sur `main` redéploie. Railway vérifie `/health` avant de basculer.
 
 `/health` renvoie `ready_for_jobs: false` tant qu'une variable obligatoire manque. Aucune valeur secrète n'est jamais renvoyée.
+
+## Rendu Remotion en local
+
+```bash
+nvm use            # Node 24 (voir .nvmrc)
+npm install
+npm run render:test   # -> renders/test.mp4
+npm run studio        # prévisualisation dans le navigateur
+```
 
 ## Tests en local
 
