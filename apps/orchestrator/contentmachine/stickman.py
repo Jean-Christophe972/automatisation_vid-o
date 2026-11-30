@@ -267,12 +267,18 @@ class RemotionRenderer:
         return [shutil.which("npx") or "npx", "remotion"]
 
     def render(self, props: dict, audio: Path, out: Path, workdir: Path) -> Path:
-        public = workdir / f"public_p{props['part']}"
+        return self.render_composition("StoryPart", props, {props["audio"]: audio}, out, workdir, f"p{props['part']}")
+
+    def render_composition(self, composition: str, props: dict, files: dict[str, Path], out: Path,
+                           workdir: Path, tag: str) -> Path:
+        """Rend une composition avec ses props ; `files` = fichiers mis dans le dossier public (nom -> source)."""
+        public = workdir / f"public_{tag}"
         public.mkdir(parents=True, exist_ok=True)
-        shutil.copy(audio, public / props["audio"])
-        props_file = workdir / f"props_p{props['part']}.json"
+        for name, src in files.items():
+            shutil.copy(src, public / name)
+        props_file = workdir / f"props_{tag}.json"
         props_file.write_text(json.dumps(props, ensure_ascii=False), encoding="utf-8")
-        cmd = [*self.remotion_cmd(), "render", self.entry, "StoryPart", str(out.resolve()),
+        cmd = [*self.remotion_cmd(), "render", self.entry, composition, str(out.resolve()),
                f"--props={props_file.resolve()}", f"--public-dir={public.resolve()}", "--log=error"]
         conc = config.get("REMOTION_CONCURRENCY")
         if conc:

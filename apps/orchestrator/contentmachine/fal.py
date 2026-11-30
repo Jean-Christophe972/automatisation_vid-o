@@ -116,6 +116,20 @@ class FalClient:
                     break
         raise FalError(f"image impossible ({last})")
 
+    def run(self, model: str, body: dict, out: Path, price: float = 0.0) -> tuple[Path, str]:
+        """Appel synchrone générique (édition d'image avec référence, etc.) ; renvoie (fichier, URL)."""
+        try:
+            r = self._http.post(f"https://fal.run/{model}", json=body, headers=self._auth,
+                                timeout=httpx.Timeout(20.0, read=300.0))
+        except httpx.HTTPError as exc:
+            raise FalError(f"{model} : {type(exc).__name__}") from exc
+        data = self._json(r, model)
+        url = _find_url(data.get("images") or data, ())
+        if not url:
+            raise FalError(f"{model} : pas d'image dans la réponse")
+        self.spent += price
+        return self.download(url, out), url
+
     # --- animation (file d'attente) --------------------------------------------------------
     def submit_video(self, image_url: str, prompt: str, frames: int) -> dict:
         body = {"image_url": image_url, "prompt": prompt, "num_frames": frames, "generate_audio": False}

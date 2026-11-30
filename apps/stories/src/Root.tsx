@@ -1,7 +1,9 @@
 import { Composition, Still } from "remotion";
 import { VIDEO } from "./config";
+import { MascotSheet } from "./scenes/MascotSheet";
 import { RigSheet } from "./scenes/RigSheet";
 import { SceneTest } from "./scenes/SceneTest";
+import { ImageReel, type ImageReelProps } from "./story/ImageReel";
 import { SAMPLE } from "./story/sample";
 import { StoryPart } from "./story/StoryPart";
 import type { StoryPartProps } from "./story/types";
@@ -38,6 +40,19 @@ export const RemotionRoot: React.FC = () => {
           durationInFrames: Math.max(1, Math.ceil(props.duration_s * VIDEO.fps)),
         })}
       />
+      <Composition
+        id="ImageReel"
+        component={ImageReel}
+        defaultProps={{ images: [], seconds_per_image: 2.5, hook: "Et si demain…", label: "modèle", captions: [] } as ImageReelProps}
+        fps={VIDEO.fps}
+        width={VIDEO.width}
+        height={VIDEO.height}
+        durationInFrames={10 * VIDEO.fps}
+        calculateMetadata={({ props }: { props: ImageReelProps }) => ({
+          durationInFrames: Math.max(1, Math.round(Math.max(1, props.images.length) * props.seconds_per_image * VIDEO.fps)),
+        })}
+      />
+      <Still id="MascotSheet" component={MascotSheet} width={1536} height={1024} />
       <Still id="RigSheet" component={RigSheet} width={VIDEO.width} height={VIDEO.height} />
     </>
   );

@@ -9,7 +9,8 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     WHITELIST_PATH=/app/config/sources_whitelist.yaml \
     STORYBOARD_SCHEMA_PATH=/app/packages/schemas/storyboard.json \
     STORY_PART_SCHEMA_PATH=/app/packages/schemas/story_part.json \
-    REMOTION_DIR=/app/apps/stories
+    REMOTION_DIR=/app/apps/stories \
+    MASCOT_REF_PATH=/app/assets/characters/mascotte_ref.png
 
 # Python 3.11 (Debian bookworm), ffmpeg, et les bibliothèques dont Chrome Headless Shell a besoin.
 RUN apt-get update \
@@ -35,6 +36,7 @@ COPY --chown=app apps/stories apps/stories
 RUN cd apps/stories && npx remotion browser ensure
 COPY --chown=app config config
 COPY --chown=app packages packages
+COPY --chown=app assets assets
 
 # Railway fournit $PORT
 CMD ["sh", "-c", "uvicorn contentmachine.api:app --host 0.0.0.0 --port ${PORT:-8000}"]

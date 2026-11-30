@@ -99,6 +99,27 @@ class TelegramClient:
                                 files={"voice": (Path(audio).name, fh, "audio/ogg")})
         return int(result["message_id"])
 
+    def send_photos(self, chat_id: int | str, photos: list[Path], caption: str) -> None:
+        """Album de 2 à 10 images, légende sur la première."""
+        media, files, handles = [], {}, []
+        try:
+            for i, p in enumerate(photos[:10]):
+                fh = Path(p).open("rb")
+                handles.append(fh)
+                files[f"p{i}"] = (Path(p).name, fh, "image/jpeg" if Path(p).suffix in (".jpg", ".jpeg") else "image/png")
+                media.append({"type": "photo", "media": f"attach://p{i}", **({"caption": caption[:1000]} if i == 0 else {})})
+            self._call("sendMediaGroup", data={"chat_id": str(chat_id), "media": json.dumps(media)}, files=files)
+        finally:
+            for fh in handles:
+                fh.close()
+
+    def send_video(self, chat_id: int | str, video: Path, caption: str) -> int:
+        with Path(video).open("rb") as fh:
+            result = self._call("sendVideo", data={"chat_id": str(chat_id), "caption": caption[:1000],
+                                                   "supports_streaming": "true"},
+                                files={"video": (Path(video).name, fh, "video/mp4")})
+        return int(result["message_id"])
+
     def confirm(self, chat_id: int | str, decision: Decision, label: str) -> None:
         """Répond au clic et remplace les boutons par le verdict (évite un double clic)."""
         self._call("answerCallbackQuery", json={"callback_query_id": decision.callback_id, "text": label})

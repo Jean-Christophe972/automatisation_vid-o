@@ -7,6 +7,7 @@ Commandes du bot (uniquement depuis TELEGRAM_CHAT_ID) :
   /histoire [sujet]  histoire « Et si demain… » en 2 parties : mascotte animée par Remotion (v0.6) ;
                      STORY_RENDERER=fal pour revenir aux images et à l'animation IA de la v0.5
   /voix   le même extrait lu par plusieurs voix, pour choisir
+  /comparer  même scène dessinée par 3 modèles d'images IA (fal), avec coûts et aperçus animés
 """
 from __future__ import annotations
 
@@ -264,6 +265,32 @@ def send_cartoon_review(chat_id: int, subject: str | None) -> None:
         _busy.release()
 
 
+def send_comparison(chat_id: int) -> None:
+    """/comparer : 4 plans dessinés par chaque modèle d'images, avec la mascotte en référence."""
+    from .compare import run_comparison
+    from .fal import FalClient, FalError
+    from .stickman import RemotionRenderer
+
+    client = telegram()
+    if client is None:
+        return
+    if not _busy.acquire(blocking=False):
+        client.send_message(chat_id, "⏳ Une fabrication est déjà en cours, attends qu'elle se termine.")
+        return
+    try:
+        total = run_comparison(FalClient(), RemotionRenderer(), client, chat_id,
+                               Path(tempfile.mkdtemp(prefix="cm-compare-")))
+        client.send_message(chat_id, f"✅ Comparatif terminé · coût estimé {total:.2f} $. Dis-moi quel rendu tu préfères.")
+    except (FalError, TelegramError, OSError, RuntimeError, subprocess.SubprocessError) as exc:
+        log.error("comparatif impossible : %s", exc)
+        try:
+            client.send_message(chat_id, f"⚠️ Comparatif impossible : {str(exc)[:500]}")
+        except TelegramError:
+            pass
+    finally:
+        _busy.release()
+
+
 def handle_command(cmd: Command, background: BackgroundTasks) -> None:
     client = telegram()
     if client is None:
@@ -279,6 +306,7 @@ def handle_command(cmd: Command, background: BackgroundTasks) -> None:
                                          "/histoire : une histoire « Et si demain… » en 2 parties (mascotte animée)\n"
                                          "/histoire et si tu gagnais au loto : sur ton sujet\n"
                                          "/voix : écouter les voix disponibles\n"
+                                         "/comparer : comparer 3 modèles d'images IA sur la même scène\n"
                                          "/test : vidéo d'essai technique")
     elif cmd.name == "test":
         client.send_message(cmd.chat_id, "Je génère une vidéo d'essai, environ 20 secondes…")
@@ -294,6 +322,13 @@ def handle_command(cmd: Command, background: BackgroundTasks) -> None:
         client.send_message(cmd.chat_id, "✍️ J'écris l'histoire" + (f" « {subject} »" if subject else "")
                             + f" en 2 parties, puis {delay}…")
         background.add_task(send_cartoon_review, cmd.chat_id, subject)
+    elif cmd.name == "comparer":
+        if not config.get("FAL_KEY"):
+            client.send_message(cmd.chat_id, "⚠️ FAL_KEY manquante dans Railway : impossible d'appeler les modèles d'images.")
+            return
+        client.send_message(cmd.chat_id, "🎨 Je dessine la même scène avec 3 modèles d'images (environ 0,35 $), "
+                                         "puis j'anime chaque série : compte 3 à 5 minutes…")
+        background.add_task(send_comparison, cmd.chat_id)
     elif cmd.name == "voix":
         client.send_message(cmd.chat_id, "🎙️ J'enregistre le même texte avec 4 voix, une minute…")
         background.add_task(send_voice_samples, cmd.chat_id)
