@@ -18,7 +18,7 @@ On veut se démarquer des contenus faits vite : niche claire, personnage récurr
 
 ## Compte A — concept éditorial
 - Un personnage récurrent auquel on s'identifie : un stickman ordinaire, un peu fauché, avec un prénom et une petite manie (à définir).
-  Base proposée : la mascotte du « style C » validé le 26/11 (grosse tête ronde, casquette orange), à confirmer à l'étape 2.
+  Mascotte validée le 30/11 : grosse tête ronde blanche, casquette orange, grands yeux, membres et t-shirt noirs. Prénom et manie encore à définir.
 - Chaque histoire : un rêve « Et si demain… » qui tourne au cauchemar (tout ce que tu touches devient de l'argent, carte bancaire illimitée, ta crush est amoureuse de toi, super-pouvoir, loto…).
 - On peut s'inspirer de concepts connus (roi Midas…), avec notre touche : humour, situations du quotidien.
 
@@ -27,7 +27,8 @@ Partie 1 : hook « Et si demain… ? » dans les 2 premières secondes → le r�
 Partie 2 : rappel express de la partie 1 (5 s max) → le drama monte → retournement final → question au public (« Toi, tu aurais fait quoi ? »).
 
 ### Direction artistique
-- Tester la même scène dans 3 styles : Stick Figure Story, Whiteboard Explainer, Paper Cut-out. Choix final par l'humain, puis on verrouille le style.
+- Style VERROUILLÉ le 30/11 : A · Stick Figure Story (cartoon coloré, contours nets, couleurs vives), choisi parmi 3 styles testés
+  (Whiteboard et Paper Cut-out écartés, code retiré). Thème : apps/stories/src/styles/theme.ts.
 - Personnages : rig SVG articulé (tête, torse, bras, jambes), poses réutilisables, expressions simples, animés dans Remotion avec easing.
 - Décors : bibliothèque générée une seule fois par IA (cuisine, rue, chambre, bureau, banque, plage…), réutilisée d'une histoire à l'autre, style cohérent.
 - Interdit : stickmen en traits bruts générés de zéro (rendu jugé trop pauvre). Pas d'IA vidéo payante pour les stickmen.
@@ -81,7 +82,7 @@ reference/             repos d'inspiration, dont Anil-matcha/Open-AI-Micro-Drama
 ## Ordre de travail
 Intégration Remotion (branche `remotion`) :
 A. Préparation : apps/stories + CLAUDE.md fusionné (fait).
-B. Rig du personnage + scène test de 10 s dans les 3 styles, à faire valider.
+B. Rig du personnage (12 poses, 8 expressions) + scène test de 10 s, style A verrouillé (fait).
 C. Pont Python → Remotion : composition StoryPart pilotée par JSON, contentmachine/remotion.py, storyboard v2, QA en 1080x1920 / 30 fps.
 D. Docker (Node + Chrome) + CI qui rend une vidéo, vérification des ressources Railway.
 E. Bascule de /histoire sur Remotion, suppression du chemin LTX.

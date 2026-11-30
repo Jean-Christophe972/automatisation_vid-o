@@ -3,13 +3,11 @@ import { exprAt, isBlinking, livePose, type ExprKey, type PoseKey } from "../cha
 import { Character, GroundShadow } from "../character/Character";
 import { POSES } from "../character/poses";
 import { MASCOT, solve, toWorld, type Placement } from "../character/skeleton";
-import { SvgDefs } from "../styles/SvgDefs";
-import { THEMES, type StyleId, type Theme } from "../styles/theme";
+import { THEME, type Theme } from "../styles/theme";
 import { COUNTER, GROUND_Y, Kitchen } from "./Kitchen";
 import { Bubble, Flash, MoneyBurst, Mug, Sparkles, Toast } from "./props";
 
 // Scène test de 10 s : « Et si demain… tout ce que tu touches devenait de l'argent ? »
-// Même animation dans les 3 styles, pour comparer uniquement le rendu.
 
 const SCALE = 1.5;
 const X0 = 400;
@@ -66,17 +64,12 @@ const Hook: React.FC<{ theme: Theme; f: number; fps: number }> = ({ theme, f, fp
   const k = spring({ frame: f, fps, config: { damping: 11, stiffness: 180 } });
   const out = interpolate(f, [68, 82], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   if (out <= 0) return null;
-  const white = theme.id === "stick";
+  const white = true;
   const textStyle = white
     ? { fill: "#FFFFFF", stroke: theme.ink, strokeWidth: 14, paintOrder: "stroke" as const, strokeLinejoin: "round" as const }
     : { fill: theme.ink };
   return (
     <g opacity={out} transform={`translate(540 380) scale(${0.6 + 0.4 * k}) translate(-540 -380)`}>
-      {theme.id === "paper" && (
-        <g filter="url(#paperShadow)">
-          <rect x={90} y={200} width={900} height={350} rx={8} fill={theme.bubble} filter="url(#paperTex)" transform="rotate(-1.5 540 375)" />
-        </g>
-      )}
       <text x={540} y={330} textAnchor="middle" fontSize={128} fontFamily={theme.hookFont} {...textStyle}>Et si demain…</text>
       <text x={540} y={430} textAnchor="middle" fontSize={62} fontFamily={theme.font} fontWeight={800} {...textStyle} strokeWidth={white ? 10 : 0}>
         tout ce que tu touches
@@ -88,18 +81,16 @@ const Hook: React.FC<{ theme: Theme; f: number; fps: number }> = ({ theme, f, fp
   );
 };
 
-export const SceneTest: React.FC<{ style: StyleId }> = ({ style }) => {
-  const theme = THEMES[style];
+export const SceneTest: React.FC = () => {
+  const theme = THEME;
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  // Papier découpé : animation « sur les 2 ».
-  const f = theme.stepped ? Math.floor(frame / 2) * 2 : frame;
+  const f = frame;
 
   const place = placementAt(f);
   const pose = livePose(POSE_KEYS, f);
   const expr = exprAt(EXPR_KEYS, f);
   const talk = f >= 156 && f <= 205 ? 0.3 + 0.7 * Math.abs(Math.sin(f / 2.6)) : 0;
-  const draw = theme.id === "whiteboard" ? interpolate(frame, [0, 16], [0, 1], { extrapolateRight: "clamp" }) : 1;
 
   const h1 = handAt(X0);
   const h2 = handAt(X1);
@@ -119,16 +110,15 @@ export const SceneTest: React.FC<{ style: StyleId }> = ({ style }) => {
   return (
     <AbsoluteFill style={{ backgroundColor: theme.wall }}>
       <svg viewBox="0 0 1080 1920" width={1080} height={1920}>
-        <SvgDefs seed={Math.floor(frame / 8)} />
         <g transform={`translate(${540 + shakeX} 1150) scale(${zoom}) translate(-540 -1150)`}>
-          <Kitchen theme={theme} frame={f} draw={draw} />
+          <Kitchen theme={theme} />
           {f < TOUCH1 && <Mug x={mugX} base={COUNTER.top} theme={theme} frame={f} />}
           <Toast x={toastX} base={COUNTER.top} theme={theme} gold={gold} />
           <MoneyBurst x={mugX} y={COUNTER.top - 50} t={f - TOUCH1} floor={GROUND_Y + 20} theme={theme} />
           <GroundShadow x={place.x + 15} groundY={GROUND_Y} lift={place.lift} scale={SCALE}
-            color={theme.id === "whiteboard" ? "#00000018" : "#00000030"} />
+            color="#00000030" />
           <Character pose={pose} expr={expr} place={place} theme={theme} frame={f}
-            blink={isBlinking(f)} talk={talk} draw={draw} />
+            blink={isBlinking(f)} talk={talk} />
           <Flash x={mugX} y={COUNTER.top - 50} t={f - TOUCH1} theme={theme} />
           <Flash x={toastX} y={COUNTER.top - 60} t={f - TOUCH2} theme={theme} />
           <Sparkles x={toastX} y={COUNTER.top - 70} t={f - TOUCH2 - 4} theme={theme} />

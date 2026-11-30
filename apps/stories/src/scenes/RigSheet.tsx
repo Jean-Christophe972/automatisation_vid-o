@@ -3,19 +3,17 @@ import { Character } from "../character/Character";
 import { EXPRESSIONS, type ExpressionName } from "../character/expressions";
 import { POSES, type PoseName } from "../character/poses";
 import { solve, toWorld } from "../character/skeleton";
-import { SvgDefs } from "../styles/SvgDefs";
-import { THEMES, type StyleId } from "../styles/theme";
+import { THEME } from "../styles/theme";
 
 // Planche de validation du personnage : toutes les poses et toutes les expressions.
-export const RigSheet: React.FC<{ style: StyleId }> = ({ style }) => {
-  const theme = THEMES[style];
+export const RigSheet: React.FC = () => {
+  const theme = THEME;
   const poses = Object.keys(POSES) as PoseName[];
   const exprs = Object.keys(EXPRESSIONS) as ExpressionName[];
-  const bg = theme.id === "whiteboard" ? "#FFFFFF" : theme.wall;
+  const bg = theme.wall;
   return (
     <AbsoluteFill style={{ backgroundColor: bg }}>
       <svg viewBox="0 0 1080 1920" width={1080} height={1920}>
-        <SvgDefs />
         <text x={540} y={90} textAnchor="middle" fontSize={56} fontFamily={theme.hookFont} fill={theme.ink}>
           {theme.label} — poses
         </text>

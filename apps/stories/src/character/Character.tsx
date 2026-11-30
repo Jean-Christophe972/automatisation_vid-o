@@ -1,6 +1,6 @@
 import type { Expression } from "./expressions";
 import { MASCOT, type Placement, type Pose, type Proportions, solve, toWorld } from "./skeleton";
-import { PaperSkin, StickSkin, WhiteboardSkin } from "./skins";
+import { StickSkin } from "./skins";
 import type { Theme } from "../styles/theme";
 
 type Props = {
@@ -11,18 +11,16 @@ type Props = {
   frame: number;
   blink?: boolean;
   talk?: number;
-  draw?: number;
   pr?: Proportions;
 };
 
-// Pose le personnage au sol (le pied le plus bas touche groundY) et choisit l'habillage du style.
-export const Character: React.FC<Props> = ({ pose, expr, place, theme, frame, blink = false, talk, draw, pr = MASCOT }) => {
+// Pose le personnage au sol (le pied le plus bas touche groundY).
+export const Character: React.FC<Props> = ({ pose, expr, place, theme, frame, blink = false, talk, pr = MASCOT }) => {
   const s = solve(pose, pr);
   const hip = toWorld(s, place, pr)(s.hip);
-  const Skin = theme.id === "whiteboard" ? WhiteboardSkin : theme.id === "paper" ? PaperSkin : StickSkin;
   return (
     <g transform={`translate(${hip.x} ${hip.y}) scale(${place.scale * place.facing} ${place.scale})`}>
-      <Skin s={s} pr={pr} expr={expr} theme={theme} frame={frame} blink={blink} talk={talk} draw={draw} />
+      <StickSkin s={s} pr={pr} expr={expr} theme={theme} frame={frame} blink={blink} talk={talk} />
     </g>
   );
 };
