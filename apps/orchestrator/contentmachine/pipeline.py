@@ -24,6 +24,10 @@ class StoryTooLong(RuntimeError):
     pass
 
 
+class StoryTooShort(StoryTooLong):
+    """Voix trop courte même ralentie : on réécrit l'histoire (même traitement qu'une voix trop longue)."""
+
+
 @dataclass
 class StoryResult:
     storyboard: dict

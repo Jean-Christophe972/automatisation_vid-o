@@ -11,7 +11,24 @@ from __future__ import annotations
 import re
 import unicodedata
 
-MIN_WORDS, MAX_WORDS = 125, 180     # par partie ; voix ~2-2,4 mots/s -> 60-85 s
+MIN_WORDS, MAX_WORDS = 125, 180     # par partie, voix Gemini (~2-2,4 mots/s -> 60-85 s)
+VOICE_TARGET_S = (66.0, 80.0)        # durée de voix visée par partie, au débit naturel
+
+
+def word_range() -> tuple[int, int]:
+    """Nombre de mots par partie selon le débit de la voix utilisée.
+    ElevenLabs Flash lit ~2,7 mots/s (mesuré le 30/11) : il faut plus de texte qu'avec Gemini.
+    VOICE_WORDS_PER_S force le débit si on change de voix."""
+    from . import config
+    from .elevenlabs import enabled as eleven_enabled
+    rate = config.get("VOICE_WORDS_PER_S")
+    try:
+        r = float(rate) if rate else (2.7 if eleven_enabled() else 0.0)
+    except ValueError:
+        r = 0.0
+    if r <= 0:
+        return MIN_WORDS, MAX_WORDS
+    return round(r * VOICE_TARGET_S[0]), round(r * VOICE_TARGET_S[1])
 MIN_SCENES, MAX_SCENES = 8, 16
 
 # Mascotte du compte : identique dans toutes les vidéos (direction artistique « style C » validée le 26/11).
@@ -118,10 +135,11 @@ def check_story(st: dict) -> list[str]:
             errs.append(f"champ « {key} » manquant")
     if errs:
         return errs
+    lo, hi = word_range()
     for key in ("part1", "part2"):
         n = words(st[key])
-        if not MIN_WORDS <= n <= MAX_WORDS:
-            errs.append(f"« {key} » fait {n} mots, il en faut entre {MIN_WORDS} et {MAX_WORDS}")
+        if not lo <= n <= hi:
+            errs.append(f"« {key} » fait {n} mots, il en faut entre {lo} et {hi}")
     if not norm(st["part1"]).startswith(norm(st["hook"])[:25]):
         errs.append("la partie 1 doit commencer exactement par le hook")
     if "?" not in st["part2"][-200:]:
@@ -132,7 +150,7 @@ def check_story(st: dict) -> list[str]:
 def write_story(llm, subject: str | None, avoid: list[str] | None = None, attempts: int = 3) -> dict:
     avoid_txt = ("Évite ces sujets déjà traités : " + "; ".join(avoid[-15:]) + "\n") if avoid else ""
     prompt = WRITE_PROMPT.format(subject=subject or "choisis toi-même un sujet original qui fait rêver",
-                                 avoid=avoid_txt, min_words=MIN_WORDS, max_words=MAX_WORDS)
+                                 avoid=avoid_txt, min_words=word_range()[0], max_words=word_range()[1])
     errors: list[str] = []
     for _ in range(attempts):
         p = prompt if not errors else prompt + "\n\nTA RÉPONSE PRÉCÉDENTE ÉTAIT REFUSÉE : " + "; ".join(errors) \

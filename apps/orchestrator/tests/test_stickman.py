@@ -125,3 +125,28 @@ def test_story_renderer_defaults_to_remotion(monkeypatch):
     assert story_renderer() == "fal"
     monkeypatch.setenv("STORY_RENDERER", "n'importe quoi")
     assert story_renderer() == "remotion"
+
+
+def test_word_range_follows_voice_speed(monkeypatch):
+    from contentmachine.story2 import MAX_WORDS, MIN_WORDS, word_range
+    for k in ("VOICE_WORDS_PER_S", "ELEVENLABS_API_KEY", "ELEVENLABS_VOICE_ID"):
+        monkeypatch.delenv(k, raising=False)
+    assert word_range() == (MIN_WORDS, MAX_WORDS)                    # voix Gemini
+    monkeypatch.setenv("ELEVENLABS_API_KEY", "k")
+    monkeypatch.setenv("ELEVENLABS_VOICE_ID", "v")
+    lo, hi = word_range()                                            # ElevenLabs Flash, ~2,7 mots/s
+    assert 175 <= lo < hi <= 220
+    monkeypatch.setenv("VOICE_WORDS_PER_S", "2.0")
+    assert word_range() == (132, 160)
+
+
+@pytest.mark.skipif(shutil.which("ffmpeg") is None, reason="ffmpeg requis")
+def test_too_short_voice_is_rejected_before_rendering(tmp_path):
+    """Régression 30/11 : avec ElevenLabs, les parties faisaient 54 s et n'étaient refusées qu'après le rendu."""
+    from contentmachine.pipeline import StoryTooLong, StoryTooShort
+    short = dict(STORY, part1=" ".join(STORY["part1"].split()[:90]))
+    r = FakeRenderer()
+    with pytest.raises(StoryTooShort) as err:
+        make_two_parts(PlanLLM(), stickman.ToneVoice(), story=short, out_dir=tmp_path, renderer=r)
+    assert isinstance(err.value, StoryTooLong)                       # même traitement côté /histoire : réécriture
+    assert r.props == []                                             # aucun rendu lancé pour rien

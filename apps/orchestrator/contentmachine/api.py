@@ -252,7 +252,7 @@ def send_cartoon_review(chat_id: int, subject: str | None) -> None:
             except StoryTooLong:
                 continue
         if result is None:
-            raise StoryTooLong("voix trop longue deux fois de suite")
+            raise StoryTooLong("durée de voix hors limites (61-90 s) deux fois de suite")
     except (GeminiError, StoryError, StoryTooLong, FalError, QAError, TelegramError, OSError,
             RuntimeError, subprocess.SubprocessError) as exc:
         log.error("histoire impossible : %s", exc)

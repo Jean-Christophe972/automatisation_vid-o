@@ -24,6 +24,7 @@ import jsonschema
 
 from . import config
 from .cartoon import PartResult, StoryParts, _slug, silences, time_shots, voice_part
+from .pipeline import TARGET_MIN_S, StoryTooShort
 from .qa import run_qa
 from .render import time_words, wav_duration
 from .story2 import MAX_SCENES, MIN_SCENES, StoryError, clean_oral, norm, write_story
@@ -294,11 +295,18 @@ def make_two_parts(llm, voice, subject: str | None = None, avoid: list[str] | No
     story = story or write_story(llm, subject, avoid)
     log.info("histoire : %s", story["title"])
     result = StoryParts(story=story)
+    # Les deux voix d'abord : si l'une est hors durée, on réécrit avant d'avoir perdu du temps de rendu.
+    voiced = []
     for part in (1, 2):
-        plan = (plans or {}).get(part) or plan_shots(llm, story, part)
         wav, tempo = voice_part(story[f"part{part}"], voice, out_dir, part)
         wav = normalize_voice(wav, out_dir / f"voix_p{part}_norm.wav")
         total = wav_duration(wav)
+        if total < TARGET_MIN_S - 0.3:
+            raise StoryTooShort(f"partie {part} : voix de {total:.0f} s même ralentie, il faut au moins "
+                                f"{TARGET_MIN_S:.0f} s")
+        voiced.append((part, wav, tempo, total))
+    for part, wav, tempo, total in voiced:
+        plan = (plans or {}).get(part) or plan_shots(llm, story, part)
         bounds = time_shots([s["text"] for s in plan], total, silences(wav))
         props = build_props(story, part, plan, bounds, total, f"voix_p{part}.wav")
         video = renderer.render(props, wav, out_dir / f"{_slug(story['title'])}_p{part}.mp4", out_dir)
