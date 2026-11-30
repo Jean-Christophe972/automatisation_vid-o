@@ -1,47 +1,88 @@
-# Content Machine — Stickman Stories & GTA 6 Clips
+# Content Machine — « Et si demain… » & clips gaming (v3, 30 nov. 2026)
 
 ## Objectif
-Deux comptes (TikTok + YouTube Shorts chacun), production automatisée, validation humaine en 1 clic.
-- Compte A "stories" : histoires originales stickman en 2-3 parties de 61-90 s.
-- Compte B "clips" : clips gaming (GTA 6, Call of Duty…) de campagnes Whop/Vyro AUTORISÉES uniquement.
+Comptes TikTok + YouTube Shorts à thème, production automatisée, validation humaine en 1 clic sur Telegram.
+- Compte A « stories » (PRIORITÉ) : histoires « Et si demain… » en 2 parties d'environ 1 min (61-90 s chacune).
+- Compte B « clips » : clips gaming (GTA 6, Call of Duty…) de campagnes Whop/Vyro AUTORISÉES uniquement. Après le compte A.
+Volume cible : 2 à 3 histoires par jour, en montant progressivement.
+On veut se démarquer des contenus faits vite : niche claire, personnage récurrent, communauté fidèle.
 
 ## Règles non négociables
+- Secrets uniquement dans .env (local) et dans les variables Railway. Jamais dans le code ni dans git.
+- Rien n'est publié sans validation humaine (bouton Telegram).
+- Publication via APIs officielles uniquement (YouTube Data API v3, TikTok Content Posting API), pas d'automatisation de navigateur.
 - Ne jamais télécharger une source hors de config/sources_whitelist.yaml.
-- Rien n'est publié sans validation Telegram (bouton approve).
-- Pas d'automatisation de navigateur pour publier : APIs officielles ou service audité.
-- Secrets uniquement en variables d'environnement Railway, jamais dans le repo.
+- Réutiliser des repos open source éprouvés plutôt que tout recoder.
+- Après chaque rendu, extraire quelques images, les regarder et corriger avant de dire que c'est fini.
+- Petits commits clairs, une étape à la fois. `main` se redéploie automatiquement sur Railway : travailler sur une branche, fusionner après validation.
+
+## Compte A — concept éditorial
+- Un personnage récurrent auquel on s'identifie : un stickman ordinaire, un peu fauché, avec un prénom et une petite manie (à définir).
+  Base proposée : la mascotte du « style C » validé le 26/11 (grosse tête ronde, casquette orange), à confirmer à l'étape 2.
+- Chaque histoire : un rêve « Et si demain… » qui tourne au cauchemar (tout ce que tu touches devient de l'argent, carte bancaire illimitée, ta crush est amoureuse de toi, super-pouvoir, loto…).
+- On peut s'inspirer de concepts connus (roi Midas…), avec notre touche : humour, situations du quotidien.
+
+### Structure d'une histoire
+Partie 1 : hook « Et si demain… ? » dans les 2 premières secondes → le rêve et l'euphorie → premiers problèmes, de plus en plus graves → cliffhanger fort, texte final « Partie 2 → ».
+Partie 2 : rappel express de la partie 1 (5 s max) → le drama monte → retournement final → question au public (« Toi, tu aurais fait quoi ? »).
+
+### Direction artistique
+- Tester la même scène dans 3 styles : Stick Figure Story, Whiteboard Explainer, Paper Cut-out. Choix final par l'humain, puis on verrouille le style.
+- Personnages : rig SVG articulé (tête, torse, bras, jambes), poses réutilisables, expressions simples, animés dans Remotion avec easing.
+- Décors : bibliothèque générée une seule fois par IA (cuisine, rue, chambre, bureau, banque, plage…), réutilisée d'une histoire à l'autre, style cohérent.
+- Interdit : stickmen en traits bruts générés de zéro (rendu jugé trop pauvre). Pas d'IA vidéo payante pour les stickmen.
 
 ## Stack
-- Monorepo : apps/orchestrator (Python FastAPI : bot Telegram, stories, QA), apps/clipper (Python, ffmpeg),
-  apps/publisher (Python).
-- Postgres (jobs, vidéos, stats) + Redis (file de tâches) sur Railway ; stockage Cloudflare R2.
-- LLM : modèles open source via OpenRouter/Groq (variable LLM_MODEL). Whisper : API Groq.
-- TTS : Gemini 3.8 Flash TTS (API Gemini), validé à l'écoute. Kokoro écarté (trop robotique en FR).
+- apps/orchestrator : Python FastAPI (bot Telegram, scénario, voix, contrôle qualité), déployé sur Railway (projet melodious-essence).
+- apps/stories : Remotion (Node 24 / React / TypeScript), rendu 1080x1920, 30 fps. Appelé par l'orchestrateur avec un JSON par partie.
+- LLM : scénario actuellement Gemini (story2.py) ; cible : modèles peu coûteux via OpenRouter ou Groq (variable LLM_MODEL).
+- Voix off : ElevenLabs (modèle Flash par défaut pour économiser les crédits), Gemini TTS en secours. Kokoro écarté.
+  Jamais de consigne de style envoyée à la voix (elle la lisait à voix haute).
+- Sous-titres : mots surlignés au rythme de la voix ; cible Whisper via l'API Groq.
+- Images : fal (FLUX), uniquement pour enrichir la bibliothèque de décors.
+- À venir : Postgres (jobs, vidéos, stats), Redis (file de tâches), stockage Cloudflare R2.
 - Pas de GPU sur Railway : tout ce qui demande un GPU passe par une API.
+- Budget cible : environ 13 à 20 $/mois hors abonnement ElevenLabs.
 
-## Clipper (compte B)
+## Pipeline du compte A
+sujet → histoire orale complète en 2 parties (validée) → découpage en plans mot pour mot (poses, expressions, décor de la bibliothèque, bulles)
+→ storyboard validé par packages/schemas → voix d'un bloc par partie, débit ajusté pour 61-90 s, coupes calées sur les pauses
+→ rendu Remotion → contrôle qualité profil « story » (format, durée, son, images noires, silences, image figée) → validation Telegram → publication.
+Historique : v0.3 rendu Pillow (render.py), v0.4 décors fal, v0.5 dessin animé « style C » animé par LTX-2.3 (cartoon.py).
+Le rendu Remotion remplace l'animation IA et l'assemblage Pillow ; l'ancien chemin reste derrière un réglage jusqu'à validation, puis est supprimé.
+
+## Compte B — clipper
 Base : fork de mutonby/openshorts (hors dossier cloud/, licence commerciale).
 Sources : campagnes gaming (Call of Duty FR d'abord, GTA 6 dès ouverture) — trailers/gameplay ET streams facecam.
-Étapes : ingest (yt-dlp) -> transcribe -> highlights (volume + scènes + score LLM)
--> layout facecam/gameplay 9:16 -> sous-titres + hook -> review Telegram -> publish -> submit Whop.
-
-## Stories (compte A) — format « Et si demain… » en 2 parties, dessin animé (v0.5, 26/11)
-DA validée le 26/11 : « style C » (cartoon coloré, stickmen à grosse tête ronde, mascotte casquette orange).
-Code : contentmachine/{story2,fal,cartoon}.py (l'ancien rendu Pillow render/pipeline reste pour mémoire).
-Étapes : sujet -> histoire orale complète en 2 parties (Gemini, partie 1 finit sur un suspense, partie 2
-commence par un rappel) -> découpage en 8-16 plans mot pour mot vérifié + description image/mouvement
--> voix ElevenLabs (si ELEVENLABS_API_KEY + ELEVENLABS_VOICE_ID, Gemini en secours) d'un seul bloc par partie (débit ajusté pour 61-90 s), coupes calées sur les pauses
--> image par plan FLUX.2 klein 4B (fal, ~0,003 $) -> animation LTX-2.3 distilled (fal, ~0,09 $ / 5 s,
-plafond MAX_COST_PER_PART, repli zoom lent) -> sous-titres mot à mot + bandeaux PARTIE 1/2
--> contrôle qualité profil "story" -> validation Telegram des 2 parties (/histoire [sujet], /voix).
-Jamais de consigne de style envoyée à la voix (elle la lisait à voix haute).
+Étapes : ingest (yt-dlp) → transcribe → highlights (volume + scènes + score LLM) → layout facecam/gameplay 9:16 → sous-titres + hook → review Telegram → publish → submit Whop.
 
 ## Publisher
 - YouTube Data API v3 (OAuth par chaîne).
 - TikTok : phase 1 mode Upload (brouillon) ou service audité ; phase 2 Direct Post après audit.
 
 ## Boucle d'apprentissage
-Cron nocturne : stats par vidéo -> table metrics -> top 10 injectés comme exemples dans les prompts.
+Cron nocturne : stats par vidéo → table metrics → top 10 injectés comme exemples dans les prompts.
+
+## Arborescence
+```
+apps/orchestrator/     Python : API, Telegram, scénario, voix, QA (tests dans tests/)
+apps/stories/          Remotion : compositions, rig, scènes
+packages/schemas/      schémas JSON (storyboard)
+config/                liste blanche des sources
+renders/               vidéos rendues en local (ignoré par git)
+reference/             repos d'inspiration, dont Anil-matcha/Open-AI-Micro-Drama-Generator (ignoré par git)
+```
+
+## Environnement local (Mac)
+- Node 24 arm64 (.nvmrc) : le Node 22 installé est x64 et fait planter Chrome sous Rosetta.
+- Chrome Headless Shell ne doit pas être sous ~/Desktop (protection macOS) : il est rangé dans ~/.cache/remotion/ (voir apps/stories/remotion.config.ts).
+- `npm run render:test` → renders/test.mp4 ; `npm run studio` pour prévisualiser.
 
 ## Ordre de travail
-Priorité (24/11) : compte A stories d'abord, clips GTA ensuite. 1. Stories v1 (fait). 2. Postgres. 3. Publisher. 4. Clipper. 5. Métriques.
+Intégration Remotion (branche `remotion`) :
+A. Préparation : apps/stories + CLAUDE.md fusionné (fait).
+B. Rig du personnage + scène test de 10 s dans les 3 styles, à faire valider.
+C. Pont Python → Remotion : composition StoryPart pilotée par JSON, contentmachine/remotion.py, storyboard v2, QA en 1080x1920 / 30 fps.
+D. Docker (Node + Chrome) + CI qui rend une vidéo, vérification des ressources Railway.
+E. Bascule de /histoire sur Remotion, suppression du chemin LTX.
+Ensuite : bibliothèque de 5 décors, Postgres, publisher, clipper, métriques.
