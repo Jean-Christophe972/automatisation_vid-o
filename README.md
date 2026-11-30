@@ -16,7 +16,7 @@ Production automatisée de vidéos courtes pour deux comptes (TikTok + YouTube S
 | Générateur « Et si demain… » : scénario Gemini validé, voix Gemini TTS, rendu stickman animé, sous-titres mot à mot (`/histoire`) | fait, testé avec voix factice ; voix réelle à valider sur Railway |
 | v0.5 : histoire en 2 parties, dessin animé style C (images FLUX.2 klein + animation LTX-2.3 via fal), voix d'un bloc, `/voix` | fait, testé avec fournisseurs simulés ; à valider sur Railway |
 | v0.4 : une scène par phrase, décors dessinés par IA (fal, `FAL_KEY`, ~0,04 $ par vidéo), déplacements et 16 poses, débit de voix ajusté au lieu de rejeter | fait, testé avec décors factices ; décors réels à valider sur Railway |
-| v0.6 (branche `remotion`, en cours) : rendu Remotion 1080x1920 / 30 fps dans `apps/stories`, vidéo test | fait ; rig du personnage et branchement à l'orchestrateur à venir |
+| v0.6 (branche `remotion`, en cours) : rendu Remotion 1080x1920 / 30 fps (`apps/stories`), mascotte articulée style A, histoire en 2 parties via `contentmachine/stickman.py` | fait et rendu en local (voix factice) ; image Docker, CI et bascule de `/histoire` à venir |
 
 ## Déploiement Railway
 

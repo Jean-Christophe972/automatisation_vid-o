@@ -83,7 +83,9 @@ reference/             repos d'inspiration, dont Anil-matcha/Open-AI-Micro-Drama
 Intégration Remotion (branche `remotion`) :
 A. Préparation : apps/stories + CLAUDE.md fusionné (fait).
 B. Rig du personnage (12 poses, 8 expressions) + scène test de 10 s, style A verrouillé (fait).
-C. Pont Python → Remotion : composition StoryPart pilotée par JSON, contentmachine/remotion.py, storyboard v2, QA en 1080x1920 / 30 fps.
+C. Pont Python → Remotion (fait) : composition StoryPart pilotée par packages/schemas/story_part.json, contentmachine/stickman.py
+   (découpage LLM en poses/expressions/décors avec repli heuristique, voix normalisée, rendu, QA). Essai local :
+   `python -m contentmachine.stickman --story tests/fixtures/mensonge_story.json` (voix factice) ou `--real`.
 D. Docker (Node + Chrome) + CI qui rend une vidéo, vérification des ressources Railway.
 E. Bascule de /histoire sur Remotion, suppression du chemin LTX.
 Ensuite : bibliothèque de 5 décors, Postgres, publisher, clipper, métriques.
