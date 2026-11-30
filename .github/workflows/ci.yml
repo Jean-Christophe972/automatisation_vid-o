@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, remotion]
   pull_request:
 
 jobs:
@@ -23,6 +23,23 @@ jobs:
       - name: Tests
         run: pytest -q
 
+  stories:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Dépendances
+        run: npm ci --no-audit --no-fund
+      - name: Types
+        run: npx tsc --noEmit
+        working-directory: apps/stories
+      - name: Le code Remotion suit le schéma partagé
+        run: npm run check:schema
+        working-directory: apps/stories
+
   docker:
     runs-on: ubuntu-latest
     steps:
@@ -33,8 +50,22 @@ jobs:
         run: |
           docker run --rm contentmachine python -c "
           import shutil; from pathlib import Path
-          from contentmachine import storyboard, render, whitelist
-          storyboard._validator(); whitelist.load()
+          from contentmachine import storyboard, render, whitelist, stickman
+          storyboard._validator(); whitelist.load(); stickman.schema()
           assert shutil.which('ffmpeg'), 'ffmpeg absent'
+          assert shutil.which('node'), 'node absent'
           assert any(p and Path(p).is_file() for p in render.FONT_PATHS), 'police absente'
+          print('remotion :', stickman.RemotionRenderer().remotion_cmd())
           print('image OK')"
+      - name: L'image rend une histoire complète avec Remotion et passe le contrôle qualité
+        run: |
+          mkdir -p out && chmod 777 out
+          docker run --rm -v "$PWD/apps/orchestrator/tests/fixtures:/fixtures:ro" -v "$PWD/out:/out" \
+            contentmachine python -m contentmachine.stickman --story /fixtures/mensonge_story.json --out /out
+      - name: Vidéos de contrôle
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: histoire-remotion
+          path: out/*.mp4
+          retention-days: 7

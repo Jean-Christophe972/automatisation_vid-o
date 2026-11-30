@@ -30,7 +30,7 @@ from .story2 import MAX_SCENES, MIN_SCENES, StoryError, clean_oral, norm, write_
 
 log = logging.getLogger(__name__)
 
-END_HOLD_S = 1.0
+END_HOLD_S = 1.2
 BUBBLE_MAX = 28
 ROOT = Path(__file__).resolve().parents[3]          # racine du repo (en local comme dans l'image Docker)
 
@@ -254,14 +254,24 @@ class RemotionRenderer:
         self.entry = entry or config.get("REMOTION_ENTRY") or "src/index.ts"
         self.timeout_s = timeout_s
 
+    def remotion_cmd(self) -> list[str]:
+        """Le binaire `remotion` installé (projet ou racine du monorepo), sinon `npx remotion`."""
+        explicit = config.get("REMOTION_BIN")
+        if explicit:
+            return [explicit]
+        for base in (self.dir, self.dir.parent.parent):
+            b = base / "node_modules" / ".bin" / "remotion"
+            if b.is_file():
+                return [str(b)]
+        return [shutil.which("npx") or "npx", "remotion"]
+
     def render(self, props: dict, audio: Path, out: Path, workdir: Path) -> Path:
         public = workdir / f"public_p{props['part']}"
         public.mkdir(parents=True, exist_ok=True)
         shutil.copy(audio, public / props["audio"])
         props_file = workdir / f"props_p{props['part']}.json"
         props_file.write_text(json.dumps(props, ensure_ascii=False), encoding="utf-8")
-        npx = config.get("NPX_PATH") or shutil.which("npx") or "npx"
-        cmd = [npx, "remotion", "render", self.entry, "StoryPart", str(out.resolve()),
+        cmd = [*self.remotion_cmd(), "render", self.entry, "StoryPart", str(out.resolve()),
                f"--props={props_file.resolve()}", f"--public-dir={public.resolve()}", "--log=error"]
         conc = config.get("REMOTION_CONCURRENCY")
         if conc:
@@ -336,6 +346,8 @@ def main() -> None:
     res = make_two_parts(llm, voice, story=story, out_dir=args.out)
     for p in res.parts:
         print(f"partie {p.part} : {p.video} · {p.qa.summary()} · {p.shots} plans · voix {p.voice_s:.1f} s")
+    if not all(p.qa.passed for p in res.parts):
+        raise SystemExit("contrôle qualité refusé")
 
 
 if __name__ == "__main__":

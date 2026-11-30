@@ -1,0 +1,15 @@
+# Ce qui ne doit jamais entrer dans l'image (poids, secrets, fichiers locaux)
+.git
+**/node_modules
+**/.venv
+**/__pycache__
+**/.pytest_cache
+renders
+reference
+out
+build
+.env
+.env.*
+!.env.example
+*.mp4
+*.wav
