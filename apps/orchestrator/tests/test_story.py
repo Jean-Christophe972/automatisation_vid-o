@@ -180,13 +180,18 @@ def test_histoire_command_parses_subject(monkeypatch):
     hook = {"X-Telegram-Bot-Api-Secret-Token": webhook_secret(TOKEN)}
     msg = {"message": {"text": "/histoire et si les chats parlaient", "chat": {"id": int(CHAT)}}}
     monkeypatch.delenv("FAL_KEY", raising=False)
+    monkeypatch.setenv("STORY_RENDERER", "fal")
     with TestClient(api.app) as c:
-        c.post("/telegram/webhook", headers=hook, json=msg)          # sans FAL_KEY : message d'erreur clair
+        c.post("/telegram/webhook", headers=hook, json=msg)          # mode fal sans FAL_KEY : message d'erreur clair
         assert calls == [] and fake.methods() == ["sendMessage"]
         monkeypatch.setenv("FAL_KEY", "k")
         c.post("/telegram/webhook", headers=hook, json=msg)
-    assert calls == [(int(CHAT), "et si les chats parlaient")]
-    assert fake.methods() == ["sendMessage", "sendMessage"]
+        assert calls == [(int(CHAT), "et si les chats parlaient")]
+        monkeypatch.delenv("FAL_KEY")
+        monkeypatch.delenv("STORY_RENDERER")                         # mode Remotion (défaut) : FAL_KEY inutile
+        c.post("/telegram/webhook", headers=hook, json=msg)
+    assert calls == [(int(CHAT), "et si les chats parlaient")] * 2
+    assert fake.methods() == ["sendMessage"] * 3
 
 
 def test_tts_sends_only_the_text():
