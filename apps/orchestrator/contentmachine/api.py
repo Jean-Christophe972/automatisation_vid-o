@@ -4,7 +4,8 @@ v0.2 : état du service + circuit de validation Telegram.
 Commandes du bot (uniquement depuis TELEGRAM_CHAT_ID) :
   /start  vérifie la configuration
   /test   envoie une vidéo d'essai passée au contrôle qualité, avec les boutons
-  /histoire [sujet]  histoire « Et si demain… » en 2 parties animées (style dessin animé, v0.5)
+  /histoire [sujet]  histoire « Et si demain… » en 2 parties : mascotte animée par Remotion (v0.6) ;
+                     STORY_RENDERER=fal pour revenir aux images et à l'animation IA de la v0.5
   /voix   le même extrait lu par plusieurs voix, pour choisir
 """
 from __future__ import annotations
@@ -193,10 +194,16 @@ def send_voice_samples(chat_id: int) -> None:
             pass
 
 
+def story_renderer() -> str:
+    """« remotion » (défaut, v0.6 : seule la voix coûte) ou « fal » (v0.5 : images et animation IA)."""
+    return "fal" if (config.get("STORY_RENDERER") or "remotion").strip().lower() == "fal" else "remotion"
+
+
 def send_cartoon_review(chat_id: int, subject: str | None) -> None:
-    """/histoire : histoire en 2 parties, style dessin animé, chaque partie envoyée pour validation."""
-    from .cartoon import make_two_parts
+    """/histoire : histoire en 2 parties, chaque partie envoyée pour validation."""
+    from .cartoon import make_two_parts as make_fal
     from .fal import FalClient, FalError
+    from .stickman import make_two_parts as make_remotion
     from .gemini import GeminiClient, GeminiError
     from .pipeline import StoryTooLong
     from .story2 import StoryError, caption as part_caption
@@ -210,20 +217,26 @@ def send_cartoon_review(chat_id: int, subject: str | None) -> None:
     try:
         from .elevenlabs import ElevenLabsVoice, enabled as eleven_enabled
 
-        gem, fal = GeminiClient(), FalClient()
+        remotion = story_renderer() == "remotion"
+        gem = GeminiClient()
+        fal = None if remotion else FalClient()
         voice = ElevenLabsVoice(fallback=gem) if eleven_enabled() else gem
         result = None
         for _ in range(2):                       # une réécriture si une voix reste trop longue
             try:
                 # dossier conservé : les vidéos validées serviront à la publication
                 tmp = tempfile.mkdtemp(prefix="cm-story-")
-                result = make_two_parts(gem, voice, fal, subject, avoid=_recent_subjects, out_dir=Path(tmp))
+                if remotion:
+                    result = make_remotion(gem, voice, subject, avoid=_recent_subjects, out_dir=Path(tmp))
+                else:
+                    result = make_fal(gem, voice, fal, subject, avoid=_recent_subjects, out_dir=Path(tmp))
                 st = result.story
                 _recent_subjects.append(st["title"])
                 client.send_message(chat_id, f"📖 {st['title']}\n\n— PARTIE 1 —\n{st['part1']}\n\n"
                                              f"— PARTIE 2 —\n{st['part2']}"[:4000])
                 for pr in result.parts:
-                    info = (f"✔️ Contrôle qualité : {pr.qa.summary()}\n🎬 {pr.animated}/{pr.shots} plans animés"
+                    anim = f"{pr.shots} plans" if remotion else f"{pr.animated}/{pr.shots} plans animés"
+                    info = (f"✔️ Contrôle qualité : {pr.qa.summary()}\n🎬 {anim}"
                             f" · voix {pr.voice_s:.0f} s" + (f" (débit x{pr.tempo:.2f})" if abs(pr.tempo - 1) > 0.005
                                                              else ""))
                     if not pr.qa.passed:
@@ -233,7 +246,8 @@ def send_cartoon_review(chat_id: int, subject: str | None) -> None:
                     cap = part_caption(st, pr.part)
                     review = store.create("stories", str(pr.video), cap)
                     client.send_for_review(chat_id, pr.video, review.id, f"{cap}\n\n{info}")
-                client.send_message(chat_id, f"💶 Coût fal de cette histoire : {result.cost_usd:.2f} $")
+                if not remotion:
+                    client.send_message(chat_id, f"💶 Coût fal de cette histoire : {result.cost_usd:.2f} $")
                 break
             except StoryTooLong:
                 continue
@@ -262,7 +276,7 @@ def handle_command(cmd: Command, background: BackgroundTasks) -> None:
         return
     if cmd.name == "start":
         client.send_message(cmd.chat_id, "✅ Bot configuré. Tu recevras ici chaque vidéo à valider.\n"
-                                         "/histoire : une histoire « Et si demain… » en 2 parties animées\n"
+                                         "/histoire : une histoire « Et si demain… » en 2 parties (mascotte animée)\n"
                                          "/histoire et si tu gagnais au loto : sur ton sujet\n"
                                          "/voix : écouter les voix disponibles\n"
                                          "/test : vidéo d'essai technique")
@@ -271,12 +285,14 @@ def handle_command(cmd: Command, background: BackgroundTasks) -> None:
         background.add_task(send_test_review, cmd.chat_id)
     elif cmd.name == "histoire":
         subject = cmd.args.strip() or None
-        if not config.get("FAL_KEY"):
+        if story_renderer() == "fal" and not config.get("FAL_KEY"):
             client.send_message(cmd.chat_id, "⚠️ FAL_KEY manquante dans Railway : impossible de dessiner et "
                                              "d'animer les scènes.")
             return
+        delay = "voix et animation : compte 3 à 6 minutes" if story_renderer() == "remotion" \
+            else "voix, dessins et animation IA : compte 15 à 30 minutes"
         client.send_message(cmd.chat_id, "✍️ J'écris l'histoire" + (f" « {subject} »" if subject else "")
-                            + " en 2 parties, puis voix, dessins et animation : compte 15 à 30 minutes…")
+                            + f" en 2 parties, puis {delay}…")
         background.add_task(send_cartoon_review, cmd.chat_id, subject)
     elif cmd.name == "voix":
         client.send_message(cmd.chat_id, "🎙️ J'enregistre le même texte avec 4 voix, une minute…")

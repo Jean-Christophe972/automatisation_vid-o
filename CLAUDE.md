@@ -88,5 +88,7 @@ C. Pont Python → Remotion (fait) : composition StoryPart pilotée par packages
    `python -m contentmachine.stickman --story tests/fixtures/mensonge_story.json` (voix factice) ou `--real`.
 D. Docker (Node + Chrome) + CI qui rend une vidéo, vérification des ressources Railway (fait : la CI rend les 2 parties
    dans l'image et passe le contrôle qualité ; service Railway limité à 8 vCPU / 8 Go, largement suffisant).
-E. Bascule de /histoire sur Remotion, suppression du chemin LTX.
+E. Bascule de /histoire sur Remotion (fait, v0.6) ; STORY_RENDERER=fal garde l'ancien chemin LTX jusqu'à sa suppression.
+F. Production automatique : chaque nuit, N histoires générées ; le matin, un récapitulatif Telegram avec un bouton
+   par vidéo ; les vidéos validées partent aux heures prévues via les APIs officielles (Postgres, publisher).
 Ensuite : bibliothèque de 5 décors, Postgres, publisher, clipper, métriques.

@@ -115,3 +115,13 @@ def test_real_remotion_render(tmp_path):
     res = make_two_parts(PlanLLM(), stickman.ToneVoice(), story=STORY, out_dir=tmp_path)
     for p in res.parts:
         assert p.video.is_file() and p.qa.passed, p.qa.summary()
+
+
+def test_story_renderer_defaults_to_remotion(monkeypatch):
+    from contentmachine.api import story_renderer
+    monkeypatch.delenv("STORY_RENDERER", raising=False)
+    assert story_renderer() == "remotion"
+    monkeypatch.setenv("STORY_RENDERER", "FAL")
+    assert story_renderer() == "fal"
+    monkeypatch.setenv("STORY_RENDERER", "n'importe quoi")
+    assert story_renderer() == "remotion"
