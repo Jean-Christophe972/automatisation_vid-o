@@ -9,9 +9,9 @@ const shadeFill = (s: Svg, pts: P[], op = SHADE_OPACITY) => s.fill(pts, PAL.shad
 // Légèrement flou (profondeur de champ).
 const spec = {
   name: "foreground",
-  texW: 1800,
+  texW: 2640,
   texH: 2700,
-  placement: { kind: "vertical" as const, x0: -1.5, x1: 1.5, y0: 0, y1: 4.5, z: -4.2 },
+  placement: { kind: "vertical" as const, x0: -2.2, x1: 2.2, y0: 0, y1: 4.5, z: -4.2 },
   order: 6,
 };
 
@@ -44,13 +44,18 @@ export const foregroundLayer: LayerSpec = {
       s.stroke([[X(bx - 0.05), Y(0.9)], [X(bx - 0.04), Y(0.4)]], { w: 3, seed: "bollardHi", color: "#ffffff", opacity: 0.35 });
       // branche feuillue qui pend du haut, à droite
       const br = new Rand("fgleaves");
-      s.stroke([[X(1.6), Y(4.45)], [X(1.25), Y(4.15)], [X(0.85), Y(4.05)], [X(0.5), Y(3.88)]], { w: 7, seed: "fgbranch", color: "#5d3f33" });
+      // la branche vient du bord du plan (hors champ au repos) : jamais de feuillage qui flotte
+      s.stroke([[X(2.25), Y(4.55)], [X(1.8), Y(4.25)], [X(1.25), Y(4.1)], [X(0.85), Y(4.0)], [X(0.5), Y(3.86)]], { w: 9, seed: "fgbranch", color: "#5d3f33" });
+      s.stroke([[X(1.5), Y(4.18)], [X(1.3), Y(3.75)], [X(1.15), Y(3.6)]], { w: 6, seed: "fgtwig", color: "#5d3f33" });
       const clumps: Array<[number, number, number]> = [
         [1.35, 3.95, 0.3],
         [0.95, 3.78, 0.25],
         [0.62, 3.9, 0.22],
         [1.2, 3.62, 0.2],
         [0.85, 4.15, 0.28],
+        [1.75, 4.05, 0.32],
+        [2.05, 4.35, 0.3],
+        [1.6, 3.7, 0.22],
       ];
       clumps.forEach(([cx, cy, rr], i) => {
         const pts: P[] = [];

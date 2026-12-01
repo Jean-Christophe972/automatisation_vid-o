@@ -4,17 +4,16 @@ import { continueRender, delayRender } from "remotion";
 import * as THREE from "three";
 import { LayerSpec } from "./types";
 
-/** Rasterise le SVG d'un plan en texture WebGL (via un canvas, à la taille voulue). */
-const loadLayerTexture = (spec: LayerSpec, anisotropy: number): Promise<THREE.Texture> =>
+/** Rasterise un SVG en texture WebGL (via un canvas, à la taille voulue). */
+export const loadSvgTexture = (svg: string, w: number, h: number, anisotropy: number, name = "svg"): Promise<THREE.Texture> =>
   new Promise((resolve, reject) => {
-    const svg = spec.draw();
     const url = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }));
-    const img = new Image(spec.texW, spec.texH);
+    const img = new Image(w, h);
     img.onload = () => {
       const c = document.createElement("canvas");
-      c.width = spec.texW;
-      c.height = spec.texH;
-      c.getContext("2d")!.drawImage(img, 0, 0, spec.texW, spec.texH);
+      c.width = w;
+      c.height = h;
+      c.getContext("2d")!.drawImage(img, 0, 0, w, h);
       URL.revokeObjectURL(url);
       const t = new THREE.CanvasTexture(c);
       t.anisotropy = anisotropy;
@@ -24,9 +23,11 @@ const loadLayerTexture = (spec: LayerSpec, anisotropy: number): Promise<THREE.Te
       t.needsUpdate = true;
       resolve(t);
     };
-    img.onerror = () => reject(new Error(`SVG invalide pour le plan ${spec.name}`));
+    img.onerror = () => reject(new Error(`SVG invalide : ${name}`));
     img.src = url;
   });
+
+const loadLayerTexture = (spec: LayerSpec, anisotropy: number) => loadSvgTexture(spec.draw(), spec.texW, spec.texH, anisotropy, spec.name);
 
 /**
  * Charge toutes les textures d'un décor, puis redessine la scène avant de rendre la main à Remotion

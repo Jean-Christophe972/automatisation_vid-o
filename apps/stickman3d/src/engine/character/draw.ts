@@ -1,0 +1,558 @@
+// Dessin encré du personnage universel, avec le même kit de trait que les décors.
+// Tout est calculé en cm (repère du personnage) puis converti en pixels de texture.
+import { INK, INK_FINE, P, Svg } from "../ink/ink";
+import { add, BODY, clamp, DEG, Expression, len, lerpV, Limb, mul, Pose, rot, solve, Solved, sub, V, ArmSpec, LegSpec } from "./rig";
+
+/** px d'écran par cm quand le personnage est à sa distance de jeu (~6,5 m) : sert à garder la même épaisseur de trait. */
+export const SCREEN_PX_PER_CM = 3.48;
+const u = (cm: number) => cm * SCREEN_PX_PER_CM;
+
+const SHADE = "#7a72bf";
+const MOUTH = "#4a1612";
+const TONGUE = "#de6f69";
+const TEETH = "#fffaf2";
+const SCLERA = "#ffffff";
+const BLUSH = "#f09a93";
+const ANGER = "#cf3a2e";
+/** direction vers l'ombre (lumière en haut à gauche, comme dans la rue) */
+const TO_SHADE: V = [0.8, -0.6];
+
+export const LW = { body: 4.4, head: 5, face: 3.3, fine: 1.8 };
+
+export interface Outfit {
+  name: string;
+  skin: string;
+  sweat: string;
+  sweatDark: string;
+  pants: string;
+  shoes: string;
+  sole: string;
+  accessories: Accessory[];
+}
+
+export interface Accessory {
+  name: string;
+  /** "torso" : par-dessus le sweat, sous les bras ; "head" : par-dessus la tête et le visage */
+  layer: "torso" | "head";
+  draw: (c: DrawCtx) => void;
+}
+
+export interface DrawCtx {
+  s: Svg;
+  T: (v: V) => P;
+  sol: Solved;
+  outfit: Outfit;
+  seed: string;
+  /** visage : x vers la droite de la tête, y vers le haut, origine au centre de la tête */
+  F: (x: number, y: number) => V;
+  /** torse : origine au bassin */
+  TP: (x: number, y: number) => V;
+  faceX: number;
+  eyes: { A: { x: number; y: number }; B: { x: number; y: number } };
+  shadeFill: (pts: P[], op?: number) => void;
+}
+
+// ---------- géométrie ----------
+
+const quad = (a: V, c: V, b: V, n = 16): V[] => {
+  const out: V[] = [];
+  for (let i = 0; i <= n; i++) {
+    const t = i / n;
+    out.push(add(add(mul(a, (1 - t) * (1 - t)), mul(c, 2 * t * (1 - t))), mul(b, t * t)));
+  }
+  return out;
+};
+
+const ellV = (c: V, rx: number, ry: number, ux: V = [1, 0], uy: V = [0, 1], n = 32): V[] =>
+  Array.from({ length: n }, (_, i) => {
+    const a = (i / n) * Math.PI * 2;
+    return add(c, add(mul(ux, Math.cos(a) * rx), mul(uy, Math.sin(a) * ry)));
+  });
+
+const resample = (pts: V[], step: number): V[] => {
+  const out: V[] = [pts[0]];
+  for (let i = 1; i < pts.length; i++) {
+    const a = pts[i - 1];
+    const b = pts[i];
+    const L = len(sub(b, a));
+    const n = Math.max(1, Math.ceil(L / step));
+    for (let j = 1; j <= n; j++) out.push(lerpV(a, b, j / n));
+  }
+  return out;
+};
+
+/** coin arrondi (coude, genou) : courbe de Bézier autour du sommet b */
+const roundCorner = (a: V, b: V, c: V, r: number): V[] => {
+  const d1 = len(sub(b, a));
+  const d2 = len(sub(c, b));
+  const rr = Math.min(r, d1 * 0.45, d2 * 0.45);
+  const p0 = add(b, mul(sub(a, b), rr / (d1 || 1)));
+  const p2 = add(b, mul(sub(c, b), rr / (d2 || 1)));
+  return quad(p0, b, p2, 8);
+};
+
+interface Tube {
+  poly: V[];
+  center: V[];
+  normals: V[];
+  widths: number[];
+}
+
+/** Membre en « tube » souple d'épaisseur variable, bouts arrondis. */
+const tube = (path: V[], width: (t: number) => number): Tube => {
+  const c = resample(path, 1.2);
+  const cum = [0];
+  for (let i = 1; i < c.length; i++) cum.push(cum[i - 1] + len(sub(c[i], c[i - 1])));
+  const L = cum[cum.length - 1] || 1;
+  const normals: V[] = [];
+  const widths: number[] = [];
+  const left: V[] = [];
+  const right: V[] = [];
+  for (let i = 0; i < c.length; i++) {
+    const a = c[Math.max(0, i - 2)];
+    const b = c[Math.min(c.length - 1, i + 2)];
+    const t = sub(b, a);
+    const tl = len(t) || 1;
+    const n: V = [-t[1] / tl, t[0] / tl];
+    const w = width(cum[i] / L);
+    normals.push(n);
+    widths.push(w);
+    left.push(add(c[i], mul(n, w / 2)));
+    right.push(add(c[i], mul(n, -w / 2)));
+  }
+  const cap = (center: V, from: V, w: number): V[] => Array.from({ length: 7 }, (_, k) => add(center, mul(rot(from, (-k * Math.PI) / 6), w / 2)));
+  const last = c.length - 1;
+  const endCap = cap(c[last], normals[last], widths[last]).slice(1, -1);
+  const startCap = cap(c[0], mul(normals[0], -1), widths[0]).slice(1, -1);
+  return { poly: [...left, ...endCap, ...right.reverse(), ...startCap], center: c, normals, widths };
+};
+
+// ---------- dessin ----------
+
+export interface DrawOpts {
+  pose: Pose;
+  expr: Expression;
+  outfit: Outfit;
+  /** origine du personnage (pieds) en px de texture */
+  origin: [number, number];
+  /** px de texture par cm */
+  S: number;
+  seed?: string;
+}
+
+export const drawCharacter = (s: Svg, o: DrawOpts) => {
+  const sol = solve(o.pose);
+  const { outfit, expr } = o;
+  const seed = o.seed ?? "c";
+  const sq = o.pose.squash ?? 0;
+  const T = (v: V): P => [o.origin[0] + v[0] * (1 - sq * 0.45) * o.S, o.origin[1] - v[1] * (1 + sq) * o.S];
+  const Tp = (pts: V[]) => pts.map(T);
+  const shadeFill = (pts: P[], op = 0.5) => s.fill(pts, SHADE, op, ` style="mix-blend-mode:multiply"`);
+
+  const { up, right, pelvis, wf } = sol;
+  const shift = -sol.sinT * 2.5;
+  const TP = (x: number, y: number): V => add(add(pelvis, mul(right, x * wf + shift)), mul(up, y));
+  const hc = sol.head.c;
+  const F = (x: number, y: number): V => add(add(hc, mul(sol.head.right, x)), mul(sol.head.up, y));
+  const faceX = sol.sinT * 12;
+  const eyeHalf = 8 * (0.62 + 0.38 * sol.cosT);
+  const eyes = { A: { x: faceX - eyeHalf, y: 2 }, B: { x: faceX + eyeHalf, y: 2 } };
+  const ctx: DrawCtx = { s, T, sol, outfit, seed, F, TP, faceX, eyes, shadeFill };
+
+  /** ombre propre sur une forme (bande côté ombre d'un tube) */
+  const tubeShade = (tb: Tube, op = 0.45) => {
+    const avg = tb.normals.reduce((acc, n) => add(acc, n), [0, 0] as V);
+    const sg = avg[0] * TO_SHADE[0] + avg[1] * TO_SHADE[1] >= 0 ? 1 : -1;
+    const inner = tb.center.map((c, i) => add(c, mul(tb.normals[i], (sg * tb.widths[i]) / 2 * 0.45)));
+    const outer = tb.center.map((c, i) => add(c, mul(tb.normals[i], (sg * tb.widths[i]) / 2 * 1.6)));
+    s.clipped(Tp(tb.poly), () => shadeFill(Tp([...inner, ...outer.reverse()]), op));
+  };
+
+  /** croissant d'ombre : forme moins sa copie décalée vers la lumière */
+  const crescent = (pts: V[], base: string, shiftCm: number, op = 0.4) => {
+    const off = mul(TO_SHADE, -shiftCm);
+    s.clipped(Tp(pts), () => {
+      shadeFill(Tp(pts), op);
+      s.fill(Tp(pts.map((p) => add(p, off))), base);
+    });
+  };
+
+  // ----- jambes -----
+  const drawLeg = (id: "A" | "B", lg: Limb, spec: LegSpec, far: boolean) => {
+    const path = [lg.root, ...roundCorner(lg.root, lg.mid, lg.end, 5), lg.end];
+    const tb = tube(path, (t) => (t < 0.9 ? BODY.leg[0] + (BODY.leg[1] - BODY.leg[0]) * t : BODY.leg[1] + (t - 0.9) * 8));
+    const poly = Tp(tb.poly);
+    s.shape(poly, { seed: `${seed}leg${id}`, fill: outfit.pants, noLine: true, cut: 0.5, misreg: 1.2 });
+    tubeShade(tb, 0.34);
+    if (far) s.clipped(poly, () => shadeFill(poly, 0.22));
+    // pli derrière le genou
+    if (lg.bendAngle > 0.25) {
+      const back = mul(sub(lerpV(lg.root, lg.end, 0.5), lg.mid), 1 / (len(sub(lerpV(lg.root, lg.end, 0.5), lg.mid)) || 1));
+      const k0 = add(lg.mid, mul(back, BODY.leg[0] * 0.38));
+      s.stroke(Tp([add(k0, rot(back, 1.6)), k0, add(k0, rot(back, -1.6))].map((p, i) => (i === 1 ? p : lerpV(k0, p, 2.2)))), { w: LW.fine * 1.3, seed: `${seed}knee${id}`, color: INK_FINE, opacity: 0.7, taper: [0.3, 0.4] });
+    }
+    s.outline(poly, { seed: `${seed}legO${id}`, w: LW.body, smooth: true, gaps: 0.12 });
+    drawShoe(id, lg.end, spec.foot ?? 0, far);
+  };
+
+  const drawShoe = (id: string, ankle: V, footDeg: number, far: boolean) => {
+    const side = Math.abs(sol.sinT);
+    const f = sol.facing;
+    let upper: V[];
+    let sole: V[];
+    if (side > 0.45) {
+      const sx = (0.55 + 0.45 * side) * f;
+      const m = (pts: Array<[number, number]>) => pts.map(([x, y]) => add(ankle, rot([x * sx, y], footDeg * DEG * f)));
+      upper = m([[-1, 6], [-5.6, 4.6], [-6.8, 1.5], [-6.4, -5.2], [0, -5.8], [8, -5.8], [13.5, -5], [15, -2.4], [13.2, 0.8], [7.5, 2.2], [2.4, 4.8]]);
+      sole = m([[-6.7, -3.4], [14.8, -3.4], [14, -5.1], [8, -6.1], [-6.2, -5.8]]);
+    } else {
+      const out = (id === "A" ? -1 : 1) * 1.4;
+      const m = (pts: Array<[number, number]>) => pts.map(([x, y]) => add(ankle, rot([x + out, y], footDeg * DEG)));
+      upper = m([[-6.6, -5.8], [6.6, -5.8], [7.5, -2.8], [5.8, 1.8], [2.6, 3.6], [-2.6, 3.6], [-5.8, 1.8], [-7.5, -2.8]]);
+      sole = m([[-7.1, -3.6], [7.1, -3.6], [6.9, -5.9], [-6.9, -5.9]]);
+    }
+    const up2 = Tp(upper);
+    s.shape(up2, { seed: `${seed}shoe${id}`, fill: outfit.shoes, noLine: true, smooth: true, cut: 0.4, misreg: 1 });
+    s.shape(Tp(sole), { seed: `${seed}sole${id}`, fill: outfit.sole, noLine: true, cut: 0.3, misreg: 0.8 });
+    s.clipped(up2, () => shadeFill(Tp(upper.map((p) => add(p, [3.5, -2.5]))), 0.35));
+    if (far) s.clipped(up2, () => shadeFill(up2, 0.2));
+    s.outline(Tp([...upper]), { seed: `${seed}shoeO${id}`, w: LW.body * 0.9, smooth: true, gaps: 0.1 });
+    // séparation semelle
+    s.stroke(Tp([sole[0], sole[1]]), { w: LW.fine * 1.4, seed: `${seed}soleL${id}`, opacity: 0.85 });
+  };
+
+  // ----- bras -----
+  const drawArm = (id: "A" | "B", ar: Limb, spec: ArmSpec, far: boolean) => {
+    const path = [ar.root, ...roundCorner(ar.root, ar.mid, ar.end, 4.5), ar.end];
+    const sc = spec.scale ?? 1;
+    const w0 = BODY.sleeve[0] * (0.85 + 0.15 * sc);
+    const w1 = BODY.sleeve[1] * (0.85 + 0.15 * sc);
+    const tb = tube(path, (t) => w0 + (w1 - w0) * Math.min(1, t * 1.1));
+    const poly = Tp(tb.poly);
+    s.shape(poly, { seed: `${seed}arm${id}`, fill: outfit.sweat, noLine: true, cut: 0.5, misreg: 1.2 });
+    tubeShade(tb, 0.34);
+    if (far) s.clipped(poly, () => shadeFill(poly, 0.22));
+    // plis de manche
+    const n = tb.center.length;
+    const at = (t: number) => Math.min(n - 1, Math.floor(t * (n - 1)));
+    if (ar.bendAngle > 0.35) {
+      const i = at(0.5);
+      const inner = sub(lerpV(ar.root, ar.end, 0.5), ar.mid);
+      const dir = mul(inner, 1 / (len(inner) || 1));
+      const p0 = add(tb.center[i], mul(dir, tb.widths[i] * 0.42));
+      s.stroke(Tp([add(p0, mul(dir, -2.2)), p0, add(p0, add(mul(dir, 0.8), rot(dir, Math.PI / 2)))]), { w: LW.fine * 1.3, seed: `${seed}elb${id}`, color: INK_FINE, opacity: 0.75, taper: [0.3, 0.4] });
+    }
+    [0.28, 0.7].forEach((t, j) => {
+      const i = at(t);
+      const nrm = tb.normals[i];
+      const c = tb.center[i];
+      const w = tb.widths[i];
+      s.stroke(Tp([add(c, mul(nrm, w * 0.42)), add(add(c, mul(nrm, w * 0.12)), mul(rot(nrm, -Math.PI / 2), 1.2))]), { w: LW.fine, seed: `${seed}fold${id}${j}`, color: INK_FINE, opacity: 0.55, taper: [0.2, 0.6] });
+    });
+    s.outline(poly, { seed: `${seed}armO${id}`, w: LW.body, smooth: true, gaps: 0.12 });
+    // poignet côtelé
+    const i0 = at(0.86);
+    const cuffPath = tb.center.slice(i0);
+    if (cuffPath.length > 2) {
+      const cuff = tube(cuffPath, () => w1 + 0.9);
+      const cp = Tp(cuff.poly);
+      s.shape(cp, { seed: `${seed}cuff${id}`, fill: outfit.sweatDark, noLine: true, cut: 0.3, misreg: 0.8 });
+      const mid = cuff.center[Math.floor(cuff.center.length / 2)];
+      const nm = cuff.normals[Math.floor(cuff.center.length / 2)];
+      s.clipped(cp, () => s.dashRow(T(add(mid, mul(nm, -(w1 + 1) / 2))), T(add(mid, mul(nm, (w1 + 1) / 2))), { n: 5, len: u(1.4), w: LW.fine * 0.9, opacity: 0.45, seed: `${seed}rib${id}` }));
+      s.outline(cp, { seed: `${seed}cuffO${id}`, w: LW.body * 0.75, smooth: true });
+    }
+    drawHand(id, ar, spec, far);
+  };
+
+  // ----- mains -----
+  const drawHand = (id: string, ar: Limb, spec: ArmSpec, far: boolean) => {
+    const shape = spec.hand ?? "relaxed";
+    if (shape === "hidden") return;
+    const dir = sub(ar.end, ar.mid);
+    const ang = spec.handAngle !== undefined ? spec.handAngle * DEG : Math.atan2(dir[1], dir[0]);
+    const hs = spec.handScale ?? 1;
+    const th = spec.thumb ?? (spec.bend === 1 ? -1 : 1);
+    const W = add(ar.end, rot([-0.6 * hs, 0], ang));
+    const H = (x: number, y: number): V => add(W, rot([x * hs, y * hs * th], ang));
+    const Hp = (pts: Array<[number, number]>) => pts.map(([x, y]) => H(x, y));
+    const skin = outfit.skin;
+    const part = (pts: V[], key: string, smooth = true) => {
+      const pp = Tp(pts);
+      s.shape(pp, { seed: `${seed}${key}`, fill: skin, noLine: true, smooth, cut: 0.35, misreg: 0.9 });
+      crescent(pts, skin, 1.6, 0.32);
+      if (far) s.clipped(pp, () => shadeFill(pp, 0.2));
+      s.outline(pp, { seed: `${seed}${key}O`, w: LW.body * 0.85, smooth, gaps: 0.08 });
+    };
+    const line = (pts: Array<[number, number]>, key: string, w = LW.fine * 1.3) =>
+      s.stroke(Tp(Hp(pts)), { w, seed: `${seed}${key}`, color: INK, opacity: 0.85, taper: [0.25, 0.45] });
+
+    if (shape === "relaxed") {
+      part(Hp([[0, -3.4], [4, -4.5], [8.5, -4], [10.6, -1.6], [10.4, 1.8], [8.2, 3.8], [3.6, 4.1], [0, 3.4]]), `hand${id}`);
+      line([[10.3, 0.9], [7.4, 0.8]], `hf1${id}`);
+      line([[10.4, -0.8], [7.6, -0.9]], `hf2${id}`);
+      part(Hp([[2.4, 3.1], [5.4, 6.4], [7.6, 6.3], [7.4, 4.4], [4.8, 2.3]]), `thumb${id}`);
+    } else if (shape === "open") {
+      part(Hp([[0, -3.6], [5.5, -4.6], [8.2, -2], [8.2, 2], [5.5, 4.6], [0, 3.6]]), `palm${id}`);
+      [-36, -12, 12, 36].forEach((a, j) => {
+        const base: [number, number] = [6.8 + Math.cos(a * DEG) * 1.2, Math.sin(a * DEG) * 3.6];
+        const d: [number, number] = [Math.cos(a * DEG * 0.6), Math.sin(a * DEG * 0.6)];
+        const L = j === 0 || j === 3 ? 4.4 : 5.4;
+        const tipC: [number, number] = [base[0] + d[0] * L, base[1] + d[1] * L];
+        const fpts = tube([H(base[0], base[1]), H(tipC[0], tipC[1])], () => 2.5 * hs).poly;
+        part(fpts, `fing${id}${j}`);
+      });
+      part(tube([H(2.5, 3.2), H(4.5, 7.6)], () => 2.6 * hs).poly, `thumb${id}`);
+    } else if (shape === "fist" || shape === "point") {
+      if (shape === "point") part(tube([H(6, -1.6), H(14.6, -2.0)], () => 3.3 * hs).poly, `index${id}`);
+      part(ellV(H(4.6, 0), 4.9 * hs, 4.5 * hs, rot([1, 0], ang), rot([0, th], ang), 22), `fist${id}`);
+      line([[7.6, -1.2], [9.2, -0.2]], `k1${id}`);
+      line([[7.4, 1.4], [9.0, 2.2]], `k2${id}`);
+      line([[2.2, 3.4], [5.0, 3.0], [7.2, 1.0]], `th${id}`, LW.fine * 1.6);
+    } else if (shape === "pointViewer") {
+      // index pointé vers la caméra : poing vu de face + bout du doigt rond en avant
+      part(ellV(H(4.2, 0), 5.4 * hs, 5.0 * hs, rot([1, 0], ang), rot([0, th], ang), 24), `fist${id}`);
+      line([[1.5, 3.6], [4.6, 3.8], [7.2, 2.2]], `th${id}`, LW.fine * 1.6);
+      line([[2.0, -3.4], [3.6, -2.2]], `k1${id}`);
+      const tip = H(5.2, -0.6);
+      const tipPts = ellV(tip, 3.4 * hs, 3.2 * hs, [1, 0], [0, 1], 20);
+      part(tipPts, `tip${id}`);
+      const nail = ellV(add(tip, [0.4 * hs, 0.9 * hs]), 1.7 * hs, 1.3 * hs, [1, 0], [0, 1], 14);
+      s.fill(Tp(nail), "#f2d6cc");
+      s.outline(Tp(nail), { seed: `${seed}nail${id}`, w: LW.fine * 1.1, smooth: true });
+    }
+  };
+
+  // ----- torse -----
+  const torsoPts: Array<[number, number]> = [
+    [-14, -6], [-7, -7.1], [0, -7.4], [7, -7.1], [14, -6], [15.6, 8], [15.8, 22], [16.6, 33], [13, 38.4],
+    [6.6, 39.6], [3, 37.6], [0, 37], [-3, 37.6], [-6.6, 39.6], [-13, 38.4], [-16.6, 33], [-15.8, 22], [-15.6, 8],
+  ];
+  const drawTorso = () => {
+    const pts = torsoPts.map(([x, y]) => TP(x, y));
+    const pp = Tp(pts);
+    s.shape(pp, { seed: `${seed}torso`, fill: outfit.sweat, noLine: true, smooth: true, cut: 0.6, misreg: 1.4 });
+    s.clipped(pp, () => {
+      // ombre côté droit (lumière à gauche), bord légèrement courbe
+      shadeFill(Tp([TP(9.5, 41), TP(12, 22), TP(10.5, 4), TP(9.5, -9), TP(30, -9), TP(30, 41)]), 0.32);
+      // ombre portée de la tête sur la poitrine
+      shadeFill(Tp(ellV(TP(1.5, 36.5), 13 * wf, 4.6, right, up, 24)), 0.45);
+      // bas côtelé
+      const hem = Tp([TP(-16, -1.6), TP(16, -1.6), TP(16, -9), TP(-16, -9)]);
+      s.fill(hem, outfit.sweatDark);
+      shadeFill(Tp([TP(6, -1.6), TP(16, -1.6), TP(16, -9), TP(6, -9)]), 0.35);
+      s.dashRow(T(TP(-14, -2.4)), T(TP(14, -2.4)), { n: 16, len: u(3.6), w: LW.fine * 0.9, opacity: 0.4, seed: `${seed}hemrib` });
+      s.stroke(Tp([TP(-15, -1.6), TP(15, -1.6)]), { w: LW.fine * 1.5, seed: `${seed}hemL`, opacity: 0.8 });
+      // plis
+      s.stroke(Tp([TP(-11.5, 29), TP(-9, 26.5), TP(-6.5, 25)]), { w: LW.fine * 1.2, seed: `${seed}pl1`, color: INK_FINE, opacity: 0.6, taper: [0.2, 0.6] });
+      s.stroke(Tp([TP(11.5, 29), TP(9, 26.5), TP(6.5, 25)]), { w: LW.fine * 1.2, seed: `${seed}pl2`, color: INK_FINE, opacity: 0.6, taper: [0.2, 0.6] });
+      s.stroke(Tp([TP(-7, 2.5), TP(-3.5, 3.6), TP(-0.5, 3.2)]), { w: LW.fine * 1.1, seed: `${seed}pl3`, color: INK_FINE, opacity: 0.5, taper: [0.3, 0.5] });
+      s.stroke(Tp([TP(3, 1.2), TP(6.5, 2.4), TP(9, 2)]), { w: LW.fine * 1.1, seed: `${seed}pl4`, color: INK_FINE, opacity: 0.5, taper: [0.3, 0.5] });
+    });
+    s.outline(pp, { seed: `${seed}torsoO`, w: LW.body, smooth: true, gaps: 0.12 });
+    // col côtelé
+    const outer = quad(TP(-7.2, 39.8), TP(0, 35.4), TP(7.2, 39.8), 14);
+    const inner = quad(TP(5.4, 40.8), TP(0, 37.8), TP(-5.4, 40.8), 14);
+    const collar = Tp([...outer, ...inner]);
+    s.shape(collar, { seed: `${seed}collar`, fill: outfit.sweatDark, noLine: true, cut: 0.3, misreg: 0.8 });
+    s.outline(Tp(outer), { seed: `${seed}collarO`, w: LW.body * 0.75, closed: false, smooth: true });
+  };
+
+  // ----- tête -----
+  const headPts = ellV(hc, BODY.headRx, BODY.headRy, sol.head.right, sol.head.up, 40);
+  const drawHead = () => {
+    const pp = Tp(headPts);
+    s.shape(pp, { seed: `${seed}head`, fill: outfit.skin, noLine: true, smooth: true, cut: 0.6, misreg: 1.5 });
+    crescent(headPts, outfit.skin, 6.5, 0.34);
+    s.outline(pp, { seed: `${seed}headO`, w: LW.head, smooth: true, gaps: 0.1 });
+    drawFace();
+  };
+
+  const drawFace = () => {
+    const e = expr;
+    // joues roses
+    if (e.blush > 0) {
+      ([-1, 1] as const).forEach((side) => {
+        const cx = faceX + side * 14.5 * (0.6 + 0.4 * sol.cosT);
+        const c = F(cx, -7);
+        s.fill(Tp(ellV(c, 4.6, 2.5, sol.head.right, sol.head.up, 18)), BLUSH, 0.55 * e.blush);
+        for (let k = 0; k < 3; k++) {
+          const p = F(cx - 2 + k * 1.9, -6.2);
+          s.stroke(Tp([p, add(p, mul(add(sol.head.right, mul(sol.head.up, -1)), 1.1))]), { w: LW.fine * 1.1, seed: `${seed}bl${side}${k}`, color: "#c9554c", opacity: 0.7 * e.blush, taper: [0.3, 0.3] });
+        }
+      });
+    }
+    drawEye("A", -1);
+    drawEye("B", 1);
+    drawMouth();
+    if (e.mark === "anger") {
+      const c = F(19, 20);
+      for (let k = 0; k < 4; k++) {
+        const pts: V[] = [[1.1, 4.4], [2.0, 2.0], [4.4, 1.1]].map((p) => add(c, rot(p as V, (k * Math.PI) / 2 + sol.head.angle * -1)));
+        s.stroke(Tp(pts), { w: LW.face * 1.05, seed: `${seed}ang${k}`, color: ANGER, taper: [0.25, 0.25] });
+      }
+    } else if (e.mark === "surprise") {
+      [62, 90, 118].forEach((a, k) => {
+        const d: V = rot([Math.cos(a * DEG), Math.sin(a * DEG)], -sol.head.angle);
+        const r0 = BODY.headRy + 5;
+        s.stroke(Tp([add(hc, mul(d, r0)), add(hc, mul(d, r0 + 6.5))]), { w: LW.face, seed: `${seed}sur${k}`, taper: [0.15, 0.5] });
+      });
+    }
+  };
+
+  const drawEye = (id: "A" | "B", side: -1 | 1) => {
+    const e = expr;
+    const far = (side === -1 && sol.sinT > 0.2) || (side === 1 && sol.sinT < -0.2);
+    const sx = far ? 1 - 0.32 * Math.abs(sol.sinT) : 1;
+    const sc = e.eyeScale;
+    const rx = 6.4 * sc;
+    const ry = 7.8 * sc;
+    const ex = eyes[id].x;
+    const ey = eyes[id].y;
+    const E = (x: number, y: number): V => F(ex + x * sx, ey + y);
+    const ell = (rxx: number, ryy: number, cx = 0, cy = 0, n = 28): V[] =>
+      Array.from({ length: n }, (_, i) => {
+        const a = (i / n) * Math.PI * 2;
+        return E(cx + Math.cos(a) * rxx, cy + Math.sin(a) * ryy);
+      });
+    // sourcils
+    const by = ry + 3.6 + e.browY;
+    const inner = -side * 4.8;
+    const outer = side * 6.8;
+    const brow: V[] = [E(inner, by + e.browTilt * 3), E(0, by + e.browArch * 1.8 + e.browTilt * 0.9), E(outer, by - e.browTilt * 1.2 - 0.6)];
+    s.stroke(Tp(brow), { w: LW.face * 1.5, seed: `${seed}brow${id}`, taper: [0.1, 0.65], pressure: 0.3 });
+
+    if (e.eyeMode === "happy" || e.eyeMode === "closed") {
+      const pts: V[] = [];
+      for (let k = 0; k <= 12; k++) {
+        const x = -rx + (2 * rx * k) / 12;
+        const b = 1 - (x / rx) ** 2;
+        pts.push(E(x, e.eyeMode === "happy" ? -2.5 + 5.5 * b : -0.5 - 2.4 * b));
+      }
+      s.stroke(Tp(pts), { w: LW.face * 1.3, seed: `${seed}eyeC${id}`, taper: [0.2, 0.2], pressure: 0.25 });
+      return;
+    }
+    const scl = Tp(ell(rx, ry));
+    s.shape(scl, { seed: `${seed}scl${id}`, fill: SCLERA, noLine: true, cut: 0.25, misreg: 0.5 });
+    s.clipped(scl, () => {
+      const pr = e.pupil;
+      const pc: V = [e.look[0] * rx * 0.42, e.look[1] * ry * 0.35 - 0.6];
+      s.fill(Tp(ell(3.4 * pr * sc, 4.3 * pr * sc, pc[0], pc[1], 22)), INK);
+      s.fill(Tp(ell(1.4 * sc, 1.55 * sc, pc[0] - 1.2 * sc, pc[1] + 1.6 * sc, 14)), "#ffffff");
+      s.fill(Tp(ell(0.65 * sc, 0.65 * sc, pc[0] + 1.5 * sc, pc[1] - 1.7 * sc, 10)), "#ffffff", 0.9);
+      // ombre de la paupière sur le blanc de l'œil
+      shadeFill(Tp(ell(rx * 1.05, ry * 0.5, 0, ry * 0.95, 20)), 0.28);
+      if (e.eyeOpen < 1) {
+        const yl = -ry + 2 * ry * clamp(e.eyeOpen, 0, 1);
+        const slope = Math.tan(e.lid * DEG * (side === -1 ? -1 : 1));
+        const X0 = -rx - 2;
+        const X1 = rx + 2;
+        s.fill(Tp([E(X0, yl + X0 * slope), E(X1, yl + X1 * slope), E(X1, ry + 6), E(X0, ry + 6)]), outfit.skin);
+        const lidLine: V[] = [];
+        for (let k = 0; k <= 16; k++) {
+          const x = -rx + (2 * rx * k) / 16;
+          lidLine.push(E(x, yl + x * slope));
+        }
+        s.stroke(Tp(lidLine), { w: LW.face * 1.15, seed: `${seed}lid${id}`, taper: [0.05, 0.05], pressure: 0.2 });
+      }
+      if (e.lowerLid > 0) {
+        const yb = -ry + e.lowerLid * ry * 0.95;
+        const pts: V[] = [];
+        for (let k = 0; k <= 16; k++) {
+          const x = -rx - 1 + ((2 * rx + 2) * k) / 16;
+          pts.push(E(x, yb + 1.8 * (1 - (x / rx) ** 2)));
+        }
+        s.fill(Tp([...pts, E(rx + 1, -ry - 4), E(-rx - 1, -ry - 4)]), outfit.skin);
+        s.stroke(Tp(pts), { w: LW.face * 0.8, seed: `${seed}llid${id}`, taper: [0.1, 0.1] });
+      }
+    });
+    s.outline(scl, { seed: `${seed}sclO${id}`, w: LW.face, smooth: true, gaps: 0.06 });
+  };
+
+  const drawMouth = () => {
+    const e = expr;
+    const cx = faceX * 1.05;
+    const cy = -13;
+    const w = e.width * (0.75 + 0.25 * sol.cosT);
+    const M = (p: V): V => F(p[0], p[1]);
+    let poly: V[];
+    let upper: V[];
+    let lower: V[];
+    if (e.round > 0.5 && e.open > 0.1) {
+      poly = Array.from({ length: 28 }, (_, i) => {
+        const a = (i / 28) * Math.PI * 2;
+        return [cx + Math.cos(a) * w, cy - e.open * 2.5 + Math.sin(a) * e.open * 7.2] as V;
+      });
+      upper = poly.filter((p) => p[1] >= cy - e.open * 2.5).sort((a, b) => a[0] - b[0]);
+      lower = poly.filter((p) => p[1] < cy - e.open * 2.5).sort((a, b) => b[0] - a[0]);
+    } else {
+      const L: V = [cx - w, cy + e.smile * 3.2];
+      const R: V = [cx + w, cy + e.smile * 3.2];
+      upper = quad(L, [cx, cy - e.smile * 1.6 + e.open * 2.6], R);
+      lower = quad(R, [cx, cy - e.smile * 5.2 - e.open * 15], L);
+      poly = [...upper, ...lower.slice(1, -1)];
+      if (e.open < 0.08) {
+        s.stroke(Tp(upper.map(M)), { w: LW.face * 1.1, seed: `${seed}mouthC`, taper: [0.18, 0.18], pressure: 0.3 });
+        if (Math.abs(e.smile) > 0.25) {
+          const sg = Math.sign(e.smile);
+          [L, R].forEach((c, k) => {
+            const dx = k === 0 ? -1 : 1;
+            s.stroke(Tp([M([c[0] - dx * 0.2, c[1] - sg * 1.4]), M([c[0] + dx * 0.9, c[1] + sg * 0.6])]), { w: LW.fine * 1.4, seed: `${seed}dimp${k}`, taper: [0.3, 0.3] });
+          });
+        }
+        return;
+      }
+    }
+    const pp = Tp(poly.map(M));
+    s.shape(pp, { seed: `${seed}mouth`, fill: MOUTH, noLine: true, smooth: true, cut: 0.2, misreg: 0.4 });
+    s.clipped(pp, () => {
+      const minY = Math.min(...poly.map((p) => p[1]));
+      if (e.tongue) s.fill(Tp(ellV([cx + 0.5, minY + 2.6], w * 0.62, 4, [1, 0], [0, 1], 20).map(M)), TONGUE);
+      if (e.teeth !== "none") {
+        const top = [...upper, ...upper.map((p) => [p[0], p[1] - 2.4] as V).reverse()];
+        s.fill(Tp(top.map(M)), TEETH);
+        if (e.teeth === "both") {
+          const bot = [...lower, ...lower.map((p) => [p[0], p[1] + 2.2] as V).reverse()];
+          s.fill(Tp(bot.map(M)), TEETH);
+        }
+      }
+    });
+    s.outline(pp, { seed: `${seed}mouthO`, w: LW.face, smooth: true, gaps: 0.05 });
+  };
+
+  // ----- ordre de dessin -----
+  const turned = Math.abs(sol.turn) > 0.15;
+  const armList = [
+    { id: "A" as const, limb: sol.arms.A, spec: o.pose.armA },
+    { id: "B" as const, limb: sol.arms.B, spec: o.pose.armB },
+  ];
+  const isFront = (a: (typeof armList)[number]) => a.spec.front ?? (!turned || a.limb.near);
+  const legList = [
+    { id: "A" as const, limb: sol.legs.A, spec: o.pose.legA },
+    { id: "B" as const, limb: sol.legs.B, spec: o.pose.legB },
+  ].sort((a, b) => Number(a.limb.near) - Number(b.limb.near));
+
+  armList.filter((a) => !isFront(a)).forEach((a) => drawArm(a.id, a.limb, a.spec, turned));
+  legList.forEach((l) => drawLeg(l.id, l.limb, l.spec, turned && !l.limb.near));
+  drawTorso();
+  outfit.accessories.filter((a) => a.layer === "torso").forEach((a) => a.draw(ctx));
+  armList.filter(isFront).forEach((a) => drawArm(a.id, a.limb, a.spec, false));
+  drawHead();
+  outfit.accessories.filter((a) => a.layer === "head").forEach((a) => a.draw(ctx));
+};
+
+/** Cadre en cm du personnage (pour les textures et la planche). */
+export interface Box {
+  x0: number;
+  x1: number;
+  y0: number;
+  y1: number;
+}
+
+export const characterSvg = (o: Omit<DrawOpts, "origin"> & { box: Box }): { svg: string; w: number; h: number } => {
+  const w = Math.round((o.box.x1 - o.box.x0) * o.S);
+  const h = Math.round((o.box.y1 - o.box.y0) * o.S);
+  const s = new Svg(w, h, o.S / SCREEN_PX_PER_CM);
+  drawCharacter(s, { ...o, origin: [-o.box.x0 * o.S, o.box.y1 * o.S] });
+  return { svg: s.toString(), w, h };
+};
