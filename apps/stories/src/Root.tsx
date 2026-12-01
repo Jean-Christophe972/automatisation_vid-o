@@ -4,6 +4,7 @@ import { MascotSheet } from "./scenes/MascotSheet";
 import { RigSheet } from "./scenes/RigSheet";
 import { SceneTest } from "./scenes/SceneTest";
 import { ImageReel, type ImageReelProps } from "./story/ImageReel";
+import { LevelReel, type LevelReelProps } from "./story/LevelReel";
 import { SAMPLE } from "./story/sample";
 import { StoryPart } from "./story/StoryPart";
 import type { StoryPartProps } from "./story/types";
@@ -50,6 +51,18 @@ export const RemotionRoot: React.FC = () => {
         durationInFrames={10 * VIDEO.fps}
         calculateMetadata={({ props }: { props: ImageReelProps }) => ({
           durationInFrames: Math.max(1, Math.round(Math.max(1, props.images.length) * props.seconds_per_image * VIDEO.fps)),
+        })}
+      />
+      <Composition
+        id="LevelReel"
+        component={LevelReel}
+        defaultProps={{ shots: [], seconds_per_shot: 2.6, hook: "Et si demain…", label: "niveau", captions: [] } as LevelReelProps}
+        fps={VIDEO.fps}
+        width={VIDEO.width}
+        height={VIDEO.height}
+        durationInFrames={10 * VIDEO.fps}
+        calculateMetadata={({ props }: { props: LevelReelProps }) => ({
+          durationInFrames: Math.max(1, Math.round(Math.max(1, props.shots.length) * props.seconds_per_shot * VIDEO.fps)),
         })}
       />
       <Still id="MascotSheet" component={MascotSheet} width={1536} height={1024} />

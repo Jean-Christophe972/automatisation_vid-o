@@ -14,7 +14,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from . import config
-from .fal import FalError
+from .fal import FalError, frames_for
 
 log = logging.getLogger(__name__)
 
@@ -80,6 +80,7 @@ class Result:
     images: list[Path]
     seconds: float
     errors: list[str]
+    urls: list[str] = field(default_factory=list)
 
     @property
     def cost(self) -> float:
@@ -94,14 +95,15 @@ def generate(fal, c: Candidate, workdir: Path, ref: str) -> Result:
         i, (scene, _) = i_shot
         out = workdir / f"{slug}_{i}{'.jpg' if c.extra.get('output_format') == 'jpeg' else '.png'}"
         try:
-            path, _url = fal.run(c.model, body_for(c, scene, ref), out, price=c.price)
-            return path, None
+            path, url = fal.run(c.model, body_for(c, scene, ref), out, price=c.price)
+            return (path, url), None
         except FalError as exc:
             return None, str(exc)
 
     with ThreadPoolExecutor(max_workers=4) as pool:
         res = list(pool.map(one, enumerate(SHOTS)))
-    return Result(c, [p for p, _ in res if p], time.monotonic() - t, [e for _, e in res if e])
+    ok = [r for r, _ in res if r]
+    return Result(c, [p for p, _ in ok], time.monotonic() - t, [e for _, e in res if e], [u for _, u in ok])
 
 
 def reel(renderer, r: Result, workdir: Path) -> Path:
@@ -136,4 +138,100 @@ def run_comparison(fal, renderer, client, chat_id, workdir: Path) -> float:
         except Exception as exc:                      # l'aperçu est un bonus : on continue avec les autres
             log.warning("aperçu %s impossible : %s", c.label, exc)
             client.send_message(chat_id, f"⚠️ Aperçu animé {c.label} impossible : {str(exc)[:200]}")
+    return total
+
+
+# --- /niveaux : même illustrations, animation 2,5D (niveau 2) contre animation IA (niveau 3) -----------
+
+PLATE_PROMPT = ("Remove every character, person, animal and creature from this image. Keep exactly the same room, "
+                "background, objects, layout, lighting and cartoon style. Empty scene, nothing else changes.")
+CUTOUT_MODEL = "fal-ai/birefnet/v2"
+LEVEL2 = [("amazed", "sparkles"), ("jump", "confetti"), ("shake", "speed"), ("tired", "zzz")]
+MOTIONS = [
+    "The magic pencil glows, a banknote pops out of the paper in sparkles, the character leans back amazed.",
+    "The character jumps with joy, arms up, his friend's jaw drops, pizzas steam.",
+    "The scribble monster leaps onto the bed, the character recoils in terror, the camera shakes.",
+    "The ninja cat lazily eats pizza on the sofa, the character sighs and slumps, exhausted.",
+]
+SECONDS = 2.6
+
+
+def _level_props(shots: list[dict], label: str) -> dict:
+    return {"shots": shots, "seconds_per_shot": SECONDS, "label": label,
+            "hook": "Et si demain, tout ce que tu dessines devenait réel ?",
+            "captions": [cap for _, cap in SHOTS[:len(shots)]]}
+
+
+def level2_assets(fal, base: Result, workdir: Path) -> tuple[list[dict], dict[str, Path], float]:
+    """Pour chaque illustration : décor vidé (FLUX.2 klein) + personnages détourés (BiRefNet)."""
+    klein = CANDIDATES[0]
+
+    def one(i):
+        url, img = base.urls[i], base.images[i]
+        shot, files, cost = {"image": f"img{i}{img.suffix}"}, {f"img{i}{img.suffix}": img}, 0.0
+        try:
+            plate, _ = fal.run(klein.model, {"prompt": PLATE_PROMPT, "image_urls": [url], "num_images": 1, **klein.extra},
+                               workdir / f"plate{i}.png", price=klein.price)
+            shot["plate"], files[f"plate{i}.png"], cost = f"plate{i}.png", plate, klein.price
+            cut, _ = fal.run(CUTOUT_MODEL, {"image_url": url, "output_format": "png", "operating_resolution": "1024x1024"},
+                             workdir / f"cut{i}.png")
+            shot["cutout"], files[f"cut{i}.png"] = f"cut{i}.png", cut
+        except FalError as exc:
+            log.warning("niveau 2, plan %d : %s (repli caméra seule)", i, exc)
+        shot["motion"], shot["fx"] = LEVEL2[i % len(LEVEL2)]
+        return shot, files, cost
+
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        res = list(pool.map(one, range(len(base.images))))
+    files: dict[str, Path] = {}
+    for _, f, _ in res:
+        files.update(f)
+    return [r[0] for r in res], files, sum(r[2] for r in res)
+
+
+def run_levels(fal, renderer, client, chat_id, workdir: Path) -> float:
+    """Mêmes 4 illustrations FLUX.2 klein, montées au niveau 2 puis au niveau 3 ; renvoie le coût estimé."""
+    klein = CANDIDATES[0]
+    base = generate(fal, klein, workdir, ref_data_uri())
+    if not base.images:
+        raise FalError("aucune illustration : " + "; ".join(base.errors)[:300])
+    total = base.cost
+    frames = frames_for(SECONDS)
+    jobs = {}
+    for i, url in enumerate(base.urls):                       # niveau 3 lancé d'abord : la file fal prend du temps
+        try:
+            jobs[str(i)] = fal.submit_video(url, MOTIONS[i % len(MOTIONS)], frames)
+        except FalError as exc:
+            log.warning("niveau 3, plan %d non soumis : %s", i, exc)
+
+    shots2, files2, cost2 = level2_assets(fal, base, workdir)
+    total += cost2
+    n2 = sum(1 for s in shots2 if s.get("cutout"))
+    v2 = renderer.render_composition("LevelReel", _level_props(shots2, "NIVEAU 2 · 2,5D"), files2,
+                                     workdir / "niveau2.mp4", workdir, "n2")
+    per2 = klein.price * 2
+    client.send_video(chat_id, v2, f"🅱️ NIVEAU 2 — personnage détouré animé ({n2}/{len(shots2)} plans détourés)\n"
+                                   f"≈ {per2:.3f} $ par plan · ≈ {per2 * 14:.2f} $ pour une partie de 14 plans")
+
+    spent_before = getattr(fal, "spent", 0.0)
+    clips = fal.poll_videos(jobs, workdir) if jobs else {}
+    clip_cost = getattr(fal, "spent", 0.0) - spent_before
+    total += clip_cost
+    shots3, files3 = [], {}
+    for i, img in enumerate(base.images):
+        name = f"img{i}{img.suffix}"
+        shot, files3[name] = {"image": name}, img
+        if str(i) in clips:
+            shot["video"], files3[f"clip{i}.mp4"] = f"clip{i}.mp4", clips[str(i)]
+        shots3.append(shot)
+    if not clips:
+        client.send_message(chat_id, "⚠️ Niveau 3 : aucune animation IA n'a abouti.")
+        return total
+    v3 = renderer.render_composition("LevelReel", _level_props(shots3, "NIVEAU 3 · ANIMATION IA"), files3,
+                                     workdir / "niveau3.mp4", workdir, "n3")
+    per_clip = clip_cost / max(1, len(clips))
+    client.send_video(chat_id, v3, f"🅲 NIVEAU 3 — chaque plan animé par IA (LTX-2.3, {len(clips)}/{len(shots3)} plans)\n"
+                                   f"≈ {klein.price + per_clip:.3f} $ par plan · ≈ {(klein.price + per_clip) * 14:.2f} $ "
+                                   f"pour une partie de 14 plans\n"
+                                   f"Mixte (niveau 2 + 3 plans forts en IA) ≈ {per2 * 14 + per_clip * 3:.2f} $ par partie")
     return total

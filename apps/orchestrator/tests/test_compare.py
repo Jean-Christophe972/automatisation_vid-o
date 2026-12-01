@@ -96,3 +96,52 @@ def test_fal_run_and_telegram_album_requests(tmp_path):
     tg.send_photos(1, imgs, "légende")
     body = sent[0].content.decode("latin-1")
     assert "sendMediaGroup" in str(sent[0].url) and "attach://p2" in body
+
+
+class LevelFal(FakeFal):
+    def __init__(self, broken=(), clips_ok=True):
+        super().__init__(broken)
+        self.spent, self.clips_ok, self.submitted = 0.0, clips_ok, []
+
+    def run(self, model, body, out, price=0.0):
+        r = super().run(model, body, out, price)
+        self.spent += price
+        return r
+
+    def submit_video(self, url, prompt, frames):
+        self.submitted.append((url, prompt, frames))
+        return {"frames": frames}
+
+    def poll_videos(self, jobs, out_dir, timeout_s=0):
+        if not self.clips_ok:
+            return {}
+        self.spent += 0.06 * len(jobs)
+        done = {}
+        for k in jobs:
+            p = out_dir / f"anim_{k}.mp4"
+            p.write_bytes(b"mp4")
+            done[k] = p
+        return done
+
+
+def test_levels_sends_level2_then_level3(tmp_path):
+    fal, renderer, client = LevelFal(), FakeRenderer(), FakeClient()
+    total = compare.run_levels(fal, renderer, client, 1, tmp_path)
+    assert [s[0] for s in client.sent] == ["video", "video"]
+    assert "NIVEAU 2" in client.sent[0][1] and "NIVEAU 3" in client.sent[1][1] and "Mixte" in client.sent[1][1]
+    (c2, p2, f2), (c3, p3, f3) = renderer.calls
+    assert c2 == c3 == "LevelReel"
+    assert all(s.get("plate") and s.get("cutout") and s.get("motion") for s in p2["shots"])
+    assert all(s.get("video") for s in p3["shots"]) and set(f3) >= {s["video"] for s in p3["shots"]}
+    assert len(fal.submitted) == len(compare.SHOTS)
+    assert total > 0
+
+
+def test_levels_survive_cutout_and_animation_failures(tmp_path):
+    fal = LevelFal(broken=[compare.CUTOUT_MODEL], clips_ok=False)
+    renderer, client = FakeRenderer(), FakeClient()
+    compare.run_levels(fal, renderer, client, 1, tmp_path)
+    p2 = renderer.calls[0][1]
+    assert all("cutout" not in s for s in p2["shots"])          # repli : caméra seule
+    assert client.sent[0][0] == "video" and "0/4 plans détourés" in client.sent[0][1]
+    assert client.sent[-1] == ("message", "⚠️ Niveau 3 : aucune animation IA n'a abouti.")
