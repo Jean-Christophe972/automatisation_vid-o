@@ -3,6 +3,7 @@ import { VIDEO } from "./config";
 import { MascotSheet } from "./scenes/MascotSheet";
 import { RigSheet } from "./scenes/RigSheet";
 import { SceneTest } from "./scenes/SceneTest";
+import { IllustratedPart, type IllustratedPartProps } from "./story/IllustratedPart";
 import { ImageReel, type ImageReelProps } from "./story/ImageReel";
 import { LevelReel, type LevelReelProps } from "./story/LevelReel";
 import { SAMPLE } from "./story/sample";
@@ -63,6 +64,18 @@ export const RemotionRoot: React.FC = () => {
         durationInFrames={10 * VIDEO.fps}
         calculateMetadata={({ props }: { props: LevelReelProps }) => ({
           durationInFrames: Math.max(1, Math.round(Math.max(1, props.shots.length) * props.seconds_per_shot * VIDEO.fps)),
+        })}
+      />
+      <Composition
+        id="IllustratedPart"
+        component={IllustratedPart}
+        defaultProps={{ part: 1, parts_total: 2, title: "", hook: "Et si demain…", audio: "none", duration_s: 5, shots: [], words: [] } as IllustratedPartProps}
+        fps={VIDEO.fps}
+        width={VIDEO.width}
+        height={VIDEO.height}
+        durationInFrames={5 * VIDEO.fps}
+        calculateMetadata={({ props }: { props: IllustratedPartProps }) => ({
+          durationInFrames: Math.max(1, Math.ceil(props.duration_s * VIDEO.fps)),
         })}
       />
       <Still id="MascotSheet" component={MascotSheet} width={1536} height={1024} />

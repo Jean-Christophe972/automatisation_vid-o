@@ -117,14 +117,16 @@ def test_real_remotion_render(tmp_path):
         assert p.video.is_file() and p.qa.passed, p.qa.summary()
 
 
-def test_story_renderer_defaults_to_remotion(monkeypatch):
+def test_story_renderer_defaults_to_illustrated(monkeypatch):
     from contentmachine.api import story_renderer
     monkeypatch.delenv("STORY_RENDERER", raising=False)
-    assert story_renderer() == "remotion"
+    assert story_renderer() == "illustre"
     monkeypatch.setenv("STORY_RENDERER", "FAL")
     assert story_renderer() == "fal"
+    monkeypatch.setenv("STORY_RENDERER", "vectoriel")
+    assert story_renderer() == "vectoriel"
     monkeypatch.setenv("STORY_RENDERER", "n'importe quoi")
-    assert story_renderer() == "remotion"
+    assert story_renderer() == "illustre"
 
 
 def test_word_range_follows_voice_speed(monkeypatch):

@@ -200,14 +200,22 @@ def send_voice_samples(chat_id: int) -> None:
 
 
 def story_renderer() -> str:
-    """« remotion » (défaut, v0.6 : seule la voix coûte) ou « fal » (v0.5 : images et animation IA)."""
-    return "fal" if (config.get("STORY_RENDERER") or "remotion").strip().lower() == "fal" else "remotion"
+    """Rendu des histoires (variable STORY_RENDERER) :
+    « illustre » (défaut, v0.7 : illustrations IA animées en 2,5D, ~0,3 $ par partie),
+    « vectoriel » (v0.6 : stickman dessiné en code, seule la voix coûte), « fal » (v0.5 : animation IA)."""
+    v = (config.get("STORY_RENDERER") or "illustre").strip().lower()
+    if v == "fal":
+        return "fal"
+    if v in ("vectoriel", "vector", "remotion"):
+        return "vectoriel"
+    return "illustre"
 
 
 def send_cartoon_review(chat_id: int, subject: str | None) -> None:
     """/histoire : histoire en 2 parties, chaque partie envoyée pour validation."""
     from .cartoon import make_two_parts as make_fal
     from .fal import FalClient, FalError
+    from .illustrated import make_two_parts as make_illustrated
     from .stickman import make_two_parts as make_remotion
     from .gemini import GeminiClient, GeminiError
     from .pipeline import StoryTooLong
@@ -222,7 +230,8 @@ def send_cartoon_review(chat_id: int, subject: str | None) -> None:
     try:
         from .elevenlabs import ElevenLabsVoice, enabled as eleven_enabled
 
-        remotion = story_renderer() == "remotion"
+        mode = story_renderer()
+        remotion = mode == "vectoriel"
         gem = GeminiClient()
         fal = None if remotion else FalClient()
         voice = ElevenLabsVoice(fallback=gem) if eleven_enabled() else gem
@@ -231,7 +240,9 @@ def send_cartoon_review(chat_id: int, subject: str | None) -> None:
             try:
                 # dossier conservé : les vidéos validées serviront à la publication
                 tmp = tempfile.mkdtemp(prefix="cm-story-")
-                if remotion:
+                if mode == "illustre":
+                    result = make_illustrated(gem, voice, fal, subject, avoid=_recent_subjects, out_dir=Path(tmp))
+                elif remotion:
                     result = make_remotion(gem, voice, subject, avoid=_recent_subjects, out_dir=Path(tmp))
                 else:
                     result = make_fal(gem, voice, fal, subject, avoid=_recent_subjects, out_dir=Path(tmp))
@@ -240,7 +251,9 @@ def send_cartoon_review(chat_id: int, subject: str | None) -> None:
                 client.send_message(chat_id, f"📖 {st['title']}\n\n— PARTIE 1 —\n{st['part1']}\n\n"
                                              f"— PARTIE 2 —\n{st['part2']}"[:4000])
                 for pr in result.parts:
-                    anim = f"{pr.shots} plans" if remotion else f"{pr.animated}/{pr.shots} plans animés"
+                    anim = (f"{pr.shots} plans" if remotion else
+                            f"{pr.animated}/{pr.shots} plans animés en 2,5D" if mode == "illustre" else
+                            f"{pr.animated}/{pr.shots} plans animés")
                     info = (f"✔️ Contrôle qualité : {pr.qa.summary()}\n🎬 {anim}"
                             f" · voix {pr.voice_s:.0f} s" + (f" (débit x{pr.tempo:.2f})" if abs(pr.tempo - 1) > 0.005
                                                              else ""))
@@ -252,7 +265,7 @@ def send_cartoon_review(chat_id: int, subject: str | None) -> None:
                     review = store.create("stories", str(pr.video), cap)
                     client.send_for_review(chat_id, pr.video, review.id, f"{cap}\n\n{info}")
                 if not remotion:
-                    client.send_message(chat_id, f"💶 Coût fal de cette histoire : {result.cost_usd:.2f} $")
+                    client.send_message(chat_id, f"💶 Coût des images de cette histoire : {result.cost_usd:.2f} $")
                 break
             except StoryTooLong:
                 continue
@@ -343,12 +356,13 @@ def handle_command(cmd: Command, background: BackgroundTasks) -> None:
         background.add_task(send_test_review, cmd.chat_id)
     elif cmd.name == "histoire":
         subject = cmd.args.strip() or None
-        if story_renderer() == "fal" and not config.get("FAL_KEY"):
+        if story_renderer() != "vectoriel" and not config.get("FAL_KEY"):
             client.send_message(cmd.chat_id, "⚠️ FAL_KEY manquante dans Railway : impossible de dessiner et "
                                              "d'animer les scènes.")
             return
-        delay = "voix et animation : compte 3 à 6 minutes" if story_renderer() == "remotion" \
-            else "voix, dessins et animation IA : compte 15 à 30 minutes"
+        delay = {"vectoriel": "voix et animation : compte 3 à 6 minutes",
+                 "illustre": "voix, illustrations et animation : compte 6 à 10 minutes"}.get(
+            story_renderer(), "voix, dessins et animation IA : compte 15 à 30 minutes")
         client.send_message(cmd.chat_id, "✍️ J'écris l'histoire" + (f" « {subject} »" if subject else "")
                             + f" en 2 parties, puis {delay}…")
         background.add_task(send_cartoon_review, cmd.chat_id, subject)

@@ -188,7 +188,7 @@ def test_histoire_command_parses_subject(monkeypatch):
         c.post("/telegram/webhook", headers=hook, json=msg)
         assert calls == [(int(CHAT), "et si les chats parlaient")]
         monkeypatch.delenv("FAL_KEY")
-        monkeypatch.delenv("STORY_RENDERER")                         # mode Remotion (défaut) : FAL_KEY inutile
+        monkeypatch.setenv("STORY_RENDERER", "vectoriel")            # mode vectoriel : FAL_KEY inutile
         c.post("/telegram/webhook", headers=hook, json=msg)
     assert calls == [(int(CHAT), "et si les chats parlaient")] * 2
     assert fake.methods() == ["sendMessage"] * 3

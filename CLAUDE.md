@@ -32,6 +32,12 @@ Partie 2 : rappel express de la partie 1 (5 s max) → le drama monte → retour
 - Personnages : rig SVG articulé (tête, torse, bras, jambes), poses réutilisables, expressions simples, animés dans Remotion avec easing.
 - Décors : bibliothèque générée une seule fois par IA (cuisine, rue, chambre, bureau, banque, plage…), réutilisée d'une histoire à l'autre, style cohérent.
 - Interdit : stickmen en traits bruts générés de zéro (rendu jugé trop pauvre). Pas d'IA vidéo payante pour les stickmen.
+- DIRECTION DU 01/12 (remplace le rendu vectoriel, jugé « très moche » en production) : chaque plan est une
+  illustration IA FLUX.2 klein 4B edit (fal) avec la mascotte en référence (assets/characters/mascotte_ref.png),
+  style épuré (aplats, décors simples) ; animation « niveau 2 » = décor vidé + personnages détourés (BiRefNet)
+  animés en 2,5D par Remotion (composition IllustratedPart). ~0,02 $ par plan, ~0,3 $ par partie.
+  Niveau 3 (animation IA LTX par plan) écarté pour l'instant : plus cher et instable ; à réévaluer sur 1-2 moments
+  forts si les vues suivent. Comparatifs : /comparer (modèles d'images), /niveaux (2,5D vs IA).
 
 ## Stack
 - apps/orchestrator : Python FastAPI (bot Telegram, scénario, voix, contrôle qualité), déployé sur Railway (projet melodious-essence).
@@ -40,10 +46,11 @@ Partie 2 : rappel express de la partie 1 (5 s max) → le drama monte → retour
 - Voix off : ElevenLabs (modèle Flash par défaut pour économiser les crédits), Gemini TTS en secours. Kokoro écarté.
   Jamais de consigne de style envoyée à la voix (elle la lisait à voix haute).
 - Sous-titres : mots surlignés au rythme de la voix ; cible Whisper via l'API Groq.
-- Images : fal (FLUX), uniquement pour enrichir la bibliothèque de décors.
+- Images : fal, FLUX.2 klein 4B edit pour chaque plan (mascotte en référence) + BiRefNet pour le détourage.
 - À venir : Postgres (jobs, vidéos, stats), Redis (file de tâches), stockage Cloudflare R2.
 - Pas de GPU sur Railway : tout ce qui demande un GPU passe par une API.
-- Budget cible : environ 13 à 20 $/mois hors abonnement ElevenLabs.
+- Budget : ~0,6 $ d'images par histoire (2 parties) en plus de la voix ; à 3 histoires/jour ≈ 55 $/mois
+  (au-dessus de l'objectif initial de 13-20 $/mois, accepté pour la qualité ; à surveiller).
 
 ## Pipeline du compte A
 sujet → histoire orale complète en 2 parties (validée) → découpage en plans mot pour mot (poses, expressions, décor de la bibliothèque, bulles)

@@ -71,7 +71,7 @@ const chunk = (words: Word[], maxChars = 22): Word[][] => {
   return out;
 };
 
-const wrap = (text: string, maxChars: number): string[] => {
+export const wrap = (text: string, maxChars: number): string[] => {
   const lines: string[] = [];
   let cur = "";
   for (const w of text.split(/\s+/)) {
@@ -83,9 +83,9 @@ const wrap = (text: string, maxChars: number): string[] => {
   return cur ? [...lines, cur] : lines;
 };
 
-const stroke = { stroke: T.ink, paintOrder: "stroke" as const, strokeLinejoin: "round" as const };
+export const stroke = { stroke: T.ink, paintOrder: "stroke" as const, strokeLinejoin: "round" as const };
 
-const Subtitles: React.FC<{ words: Word[]; t: number }> = ({ words, t }) => {
+export const Subtitles: React.FC<{ words: Word[]; t: number }> = ({ words, t }) => {
   const groups = chunk(words);
   const g = groups.find((c) => c[0].start <= t && t < c[c.length - 1].end + 0.2);
   if (!g) return null;
@@ -100,7 +100,7 @@ const Subtitles: React.FC<{ words: Word[]; t: number }> = ({ words, t }) => {
   );
 };
 
-const Pill: React.FC<{ y: number; text: string; bg: string; fg: string; size?: number }> = ({ y, text, bg, fg, size = 44 }) => {
+export const Pill: React.FC<{ y: number; text: string; bg: string; fg: string; size?: number }> = ({ y, text, bg, fg, size = 44 }) => {
   const w = text.length * size * 0.62 + 70;
   return (
     <g>

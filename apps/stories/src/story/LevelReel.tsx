@@ -10,8 +10,8 @@ export type LevelShot = {
   plate?: string; // décor sans personnage (niveau 2)
   cutout?: string; // personnages détourés, fond transparent (niveau 2)
   video?: string; // clip animé par IA (niveau 3)
-  motion?: "amazed" | "jump" | "shake" | "tired";
-  fx?: "sparkles" | "speed" | "zzz" | "confetti";
+  motion?: "idle" | "amazed" | "jump" | "shake" | "tired" | "walk" | "talk";
+  fx?: "none" | "sparkles" | "speed" | "zzz" | "confetti";
 };
 
 export type LevelReelProps = {
@@ -25,8 +25,8 @@ export type LevelReelProps = {
 const FADE = 8;
 const cover = { position: "absolute" as const, inset: 0, width: "100%", height: "100%", objectFit: "cover" as const };
 
-const Fx: React.FC<{ kind?: LevelShot["fx"]; f: number }> = ({ kind, f }) => {
-  if (!kind) return null;
+export const Fx: React.FC<{ kind?: LevelShot["fx"]; f: number }> = ({ kind, f }) => {
+  if (!kind || kind === "none") return null;
   const items = Array.from({ length: 14 }, (_, i) => i);
   if (kind === "speed") {
     return (
@@ -68,8 +68,14 @@ const Fx: React.FC<{ kind?: LevelShot["fx"]; f: number }> = ({ kind, f }) => {
 };
 
 // Mouvement du personnage détouré (niveau 2), en plus du mouvement de caméra commun.
-const charMotion = (m: LevelShot["motion"], f: number) => {
+export const charMotion = (m: LevelShot["motion"], f: number) => {
   switch (m) {
+    case "idle":
+      return `translate(0px, ${Math.sin(f / 14) * 5}px) scale(${1 + Math.sin(f / 14) * 0.006})`;
+    case "walk":
+      return `translate(${Math.sin(f / 8) * 14}px, ${-Math.abs(Math.sin(f / 4)) * 14}px) rotate(${Math.sin(f / 8) * 1.2}deg)`;
+    case "talk":
+      return `translate(0px, ${Math.sin(f / 5) * 4}px) rotate(${Math.sin(f / 9) * 1.4}deg)`;
     case "jump": {
       const ph = (f % 22) / 22;
       const y = -Math.sin(ph * Math.PI) * 70;
@@ -87,7 +93,7 @@ const charMotion = (m: LevelShot["motion"], f: number) => {
   }
 };
 
-const Shot: React.FC<{ s: LevelShot; i: number; len: number }> = ({ s, i, len }) => {
+export const Shot: React.FC<{ s: LevelShot; i: number; len: number }> = ({ s, i, len }) => {
   const f = useCurrentFrame();
   const k = Easing.inOut(Easing.sin)(Math.min(1, f / len));
   const opacity = interpolate(f, [0, FADE], [0, 1], { extrapolateRight: "clamp" });
