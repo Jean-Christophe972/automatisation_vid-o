@@ -7,6 +7,9 @@ import { TABAC } from "../sets/tabac";
 import { LUXE } from "../sets/luxe";
 import { PENTHOUSE } from "../sets/penthouse";
 import { VOITURE } from "../sets/voiture";
+import { PLAGE } from "../sets/plage";
+import { BOITE } from "../sets/boite";
+import { CAFE } from "../sets/cafe";
 import { SALON } from "../sets/salon";
 import { STREET } from "../sets/street";
 
@@ -229,5 +232,57 @@ export const DECORS: Record<string, DecorInfo> = {
     framingDist: { wide: 3.0, medium: 2.3, close: 1.8, face: 1.35 },
     aimDy: -0.32,
     wide: { y: 1.05, tilt: -5 },
+  },
+  plage: {
+    layers: PLAGE,
+    modes: ["day", "night"],
+    light: {
+      // jour : grand soleil en haut à gauche ; ombres franches vers la droite
+      day: { from: "left", warm: "#fff0c8", cool: "#c4c4e6", shadowDir: [0.45, 0.89], shadowStrength: 0.55 },
+      // « night » = coucher de soleil : contre-jour orangé, ambiance rose
+      night: { from: "right", warm: "#ffb36b", cool: "#8a6aa8", ambient: "#efc6cc", shadowDir: [0.05, 1], shadowStrength: 0.5 },
+    },
+    clear: { day: "#9fd3ec", night: "#e7a58a" },
+    laneZ: -6.3,
+    spots: { horsChampGauche: [-2.2, -6.3], serviette: [-1.75, -6.6], gauche: [-0.9, -6.3], centre: [0.3, -6.1], parasol: [1.9, -7.4], droite: [1.4, -6.4], horsChampDroite: [2.3, -6.3] },
+    charX: [-2.5, 2.5],
+    camX: [-1.0, 1.0],
+    wide: { y: 1.6, tilt: -3 },
+  },
+  boite: {
+    layers: BOITE,
+    modes: ["day", "night"],
+    light: {
+      // « day » : lumières de service, salle vide
+      day: { from: "left", warm: "#f1ecf6", cool: "#9d97c4", ambient: "#d6d2e6", shadowDir: [0.1, 0.99], shadowStrength: 0.35 },
+      // « night » : la fête, néons magenta à droite et cyan à gauche
+      night: { from: "right", warm: "#ff8ad9", cool: "#3a3a9a", ambient: "#c9b4ee", shadowDir: [-0.4, 0.92], shadowStrength: 0.5 },
+    },
+    clear: { day: "#2a2540", night: "#140f28" },
+    laneZ: -6.3,
+    spots: { horsChampGauche: [-2.2, -6.3], gauche: [-0.9, -6.4], centre: [0.3, -6.1], droite: [1.4, -6.4], horsChampDroite: [2.3, -6.3] },
+    extras: { night: [{ cast: "crush", pose: "danser", expression: "joie", at: [-1.35, -7.5] }] },
+    charX: [-2.5, 2.5],
+    camX: [-0.9, 0.9],
+    wide: { y: 1.5, tilt: -2 },
+  },
+  cafe: {
+    layers: CAFE,
+    modes: ["day", "night"],
+    light: {
+      day: { from: "left", warm: "#ffe6c2", cool: "#c9c2ea", shadowDir: [0.25, 0.97], shadowStrength: 0.5 },
+      // soir : guirlande et vitrines chaudes derrière
+      night: { from: "left", warm: "#ffc98a", cool: "#55559c", ambient: "#b9b0de", shadowDir: [0.1, 0.99], shadowStrength: 0.45 },
+    },
+    clear: { day: "#b6d8e4", night: "#1f2147" },
+    laneZ: -6.4,
+    spots: { horsChampGauche: [-2.2, -6.4], gauche: [-1.1, -6.4], chaiseGauche: [-0.42, -7.45], centre: [0.3, -6.2], chaiseDroite: [1.02, -7.45], droite: [1.6, -6.4], horsChampDroite: [2.3, -6.4] },
+    extras: {
+      day: [{ cast: "figurant3", pose: "regarderTelephone", expression: "neutre", at: [-2.3, -9.0] }],
+      night: [{ cast: "figurant3", pose: "regarderTelephone", expression: "fatigue", at: [-2.3, -9.0] }],
+    },
+    charX: [-2.5, 2.5],
+    camX: [-0.8, 0.9],
+    wide: { y: 1.5, tilt: -2 },
   },
 };

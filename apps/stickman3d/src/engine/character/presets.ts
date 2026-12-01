@@ -201,8 +201,8 @@ export const POSES = {
   /** assis à une table, de trois quarts vers la droite (mirror pour la gauche) : avant-bras posés sur la table */
   assisTable: {
     turn: 0.6, pelvis: [0, 46], torso: 5, head: -2,
-    armA: { target: [23, -12], bend: -1, hand: "relaxed", handAngle: -5 },
-    armB: { target: [27, -10], bend: -1, hand: "relaxed", handAngle: 0 },
+    armA: { target: [23, -5], bend: -1, hand: "relaxed", handAngle: -5 },
+    armB: { target: [27, -3], bend: -1, hand: "relaxed", handAngle: 0 },
     legA: { target: [22, 6], bend: 1 },
     legB: { target: [27, 6], bend: 1 },
   },

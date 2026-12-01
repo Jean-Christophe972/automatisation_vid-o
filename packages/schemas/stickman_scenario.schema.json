@@ -120,7 +120,14 @@
         "salon",
         "chambre",
         "openspace",
-        "banque"
+        "banque",
+        "tabac",
+        "luxe",
+        "penthouse",
+        "voiture",
+        "plage",
+        "boite",
+        "cafe"
       ]
     },
     "duration": {
@@ -190,6 +197,9 @@
         "spot": {
           "type": "string",
           "description": "point nommé du décor (gauche, centre, droite, canape, lit…)"
+        },
+        "mirror": {
+          "type": "boolean"
         }
       }
     },
@@ -376,8 +386,10 @@
     "time": {
       "enum": [
         "day",
-        "night"
-      ]
+        "night",
+        "rain"
+      ],
+      "description": "rain : rue seulement ; night = coucher de soleil à la plage, fête à la boîte"
     },
     "others": {
       "type": "array",
@@ -413,6 +425,9 @@
               "left",
               "right"
             ]
+          },
+          "mirror": {
+            "type": "boolean"
           }
         }
       }

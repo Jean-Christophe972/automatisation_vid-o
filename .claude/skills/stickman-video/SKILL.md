@@ -36,8 +36,8 @@ Les listes exactes font foi dans le code : `src/engine/character/presets.ts` (PO
 
 | Élément | Valeurs |
 |---|---|
-| decor (+ `time`) | `street` (jour), `salon`, `chambre`, `openspace`, `banque` (jour et `night`) |
-| points (`spot`) | communs : `horsChampGauche`, `gauche`, `centre`, `droite`, `horsChampDroite` ; salon : `canape` (pose `assisFace`) ; chambre : `lit` (pose `dormir`) ; open space : `machineCafe` ; banque : `file`, `guichet`, `coffre` |
+| decor (+ `time`) | `street` (day, night, rain), `salon`, `chambre`, `openspace`, `banque`, `tabac`, `luxe` (magasin), `penthouse` (appartement de luxe), `voiture`, `plage` (night = coucher de soleil), `boite` (night = fête), `cafe` (terrasse) — tous en day et night |
+| points (`spot`) | communs : `horsChampGauche`, `gauche`, `centre`, `droite`, `horsChampDroite` ; salon : `canape` (pose `assisFace`) ; chambre : `lit` (pose `dormir`) ; open space : `machineCafe` ; banque : `file`, `guichet`, `coffre` ; tabac : `comptoir` ; luxe : `vitrine`, `miroir` ; penthouse : `canape`, `baie` ; voiture : `conducteur` (pose `conduire`, `mirror: true`) ; plage : `serviette`, `parasol` ; café : `chaiseGauche` (pose `assisTable`) et `chaiseDroite` (pose `assisTable`, `mirror: true`) |
 | pose | debout, attente, marche (action walk), pointe, brasCroises, surpris, assisFace, assis, allonge, dormir, courir, sautJoie, danser, tomberGenoux, panique, haussement, reflexion, telephoneOreille, regarderTelephone, compterBillets, applaudir, pouce, signeMain, cacherVisage, effondre, victoire ; `mirror: true` pour l'inverser |
 | expression | neutre, joie, surprise, colere, malice, sourireEnCoin, sceptique, triste, pleurs, peur, degout, amoureux, chocExtreme, fatigue, gene, fierte, larmesDeJoie, dort |
 | outfit (personnage joué) | `base` (héros) ou un personnage : crush, ami, patron, parent, guichetier, riche, agent, figurant1-3 ; tenues du héros : casquette, lunettes, bureau |
@@ -54,7 +54,7 @@ masquage des plans trop proches de la caméra. Voix par défaut : Hugo (ElevenLa
 
 Exemple complet à deux personnages avec objets et effets : `scenarios/demo_ticket.json`.
 Rendu : ajouter `--crf=26` si le disque est juste (vidéo ~10× plus légère, qualité suffisante pour TikTok).
-Limites actuelles : décors 5 à 12 du brief à venir. Si un élément manque, l'ajouter au moteur (une fois, réutilisable), le montrer sur
+Pour un plan à deux (café, dialogue) : `camera: { framing: "medium", with: "<id>" }`. Si un élément manque, l'ajouter au moteur (une fois, réutilisable), le montrer sur
 une planche, le faire valider, puis seulement l'utiliser.
 
 ## Règles de mise en scène
