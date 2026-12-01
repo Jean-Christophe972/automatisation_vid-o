@@ -39,7 +39,7 @@ void main() {
   vec3 soft = (c0 * 4.0 + tx(vUv + vec2(px.x, 0.0)) + tx(vUv - vec2(px.x, 0.0)) + tx(vUv + vec2(0.0, px.y)) + tx(vUv - vec2(0.0, px.y))) / 8.0;
   vec3 wide = disc(vUv, 5.0);
   float Y = luma(soft);
-  Y = Y + 0.6 * (Y - luma(wide));
+  Y = Y + 0.42 * (Y - luma(wide));
   vec3 cr = disc(vUv + vec2(2.0 * px.x, 0.0), 2.2);
   vec3 cg = disc(vUv, 2.2);
   vec3 cb = disc(vUv - vec2(2.0 * px.x, 0.0), 2.2);
@@ -48,9 +48,7 @@ void main() {
   // marbrure lente
   float mott = vnoise(vUv * vec2(5.0, 9.0) + vec2(uTime * 0.11, uTime * 0.07)) - 0.5;
   col *= 1.0 + mott * 0.05;
-  // bloom
-  vec3 bl = disc(vUv, 10.0);
-  col += max(bl - 0.72, 0.0) * 0.4;
+  // (pas de bloom : il faisait un halo autour de la tête blanche du personnage)
   // ton chaud + noirs relevés vers le brun
   col *= vec3(1.03, 1.0, 0.94);
   col = vec3(0.09, 0.055, 0.035) + col * (1.0 - vec3(0.09, 0.055, 0.035));

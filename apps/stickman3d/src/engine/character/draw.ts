@@ -265,6 +265,29 @@ export const drawCharacter = (s: Svg, o: DrawOpts) => {
     drawHand(id, ar, spec, far);
   };
 
+  /** haut du bras seul, redessiné par-dessus (bras croisés) */
+  const drawUpperArm = (id: "A" | "B", ar: Limb) => {
+    const tb = tube([ar.root, lerpV(ar.root, ar.mid, 0.5), ar.mid], (t) => BODY.sleeve[0] - t * 0.8);
+    const poly = Tp(tb.poly);
+    s.shape(poly, { seed: `${seed}up${id}`, fill: outfit.sweat, noLine: true, cut: 0.5, misreg: 1.2 });
+    tubeShade(tb, 0.34);
+    s.outline(poly, { seed: `${seed}upO${id}`, w: LW.body, smooth: true, gaps: 0.12 });
+  };
+
+  /** col roulé bas, devant la base de la tête : ancre la tête dans le sweat */
+  const drawCollarFront = () => {
+    const outer = quad(TP(-14.5, 37.2), TP(0, 31.8), TP(14.5, 37.2), 16);
+    const top = quad(TP(12.6, 42.6), TP(0, 38.6), TP(-12.6, 42.6), 16);
+    const band = [...outer, ...top];
+    const pp = Tp(band);
+    s.shape(pp, { seed: `${seed}rollc`, fill: outfit.sweatDark, noLine: true, smooth: true, cut: 0.4, misreg: 0.9 });
+    s.clipped(pp, () => {
+      shadeFill(Tp([TP(5, 46), TP(30, 46), TP(30, 30), TP(7, 30)]), 0.36);
+      s.dashRow(T(TP(-11, 39.6)), T(TP(11, 39.6)), { n: 11, len: u(3.2), w: LW.fine * 0.9, opacity: 0.4, seed: `${seed}rollrib` });
+    });
+    s.outline(pp, { seed: `${seed}rollcO`, w: LW.body * 0.85, smooth: true, gaps: 0.1 });
+  };
+
   // ----- mains -----
   const drawHand = (id: string, ar: Limb, spec: ArmSpec, far: boolean) => {
     const shape = spec.hand ?? "relaxed";
@@ -310,16 +333,28 @@ export const drawCharacter = (s: Svg, o: DrawOpts) => {
       line([[7.4, 1.4], [9.0, 2.2]], `k2${id}`);
       line([[2.2, 3.4], [5.0, 3.0], [7.2, 1.0]], `th${id}`, LW.fine * 1.6);
     } else if (shape === "pointViewer") {
-      // index pointé vers la caméra : poing vu de face + bout du doigt rond en avant
-      part(ellV(H(4.2, 0), 5.4 * hs, 5.0 * hs, rot([1, 0], ang), rot([0, th], ang), 24), `fist${id}`);
-      line([[1.5, 3.6], [4.6, 3.8], [7.2, 2.2]], `th${id}`, LW.fine * 1.6);
-      line([[2.0, -3.4], [3.6, -2.2]], `k1${id}`);
-      const tip = H(5.2, -0.6);
-      const tipPts = ellV(tip, 3.4 * hs, 3.2 * hs, [1, 0], [0, 1], 20);
+      // index pointé vers la caméra : poing, puis doigt en raccourci dont le bout (plus proche) est plus gros
+      part(ellV(H(4.2, 0.6), 5.2 * hs, 4.8 * hs, rot([1, 0], ang), rot([0, th], ang), 24), `fist${id}`);
+      line([[1.2, 3.8], [4.4, 4.2], [6.8, 2.8]], `th${id}`, LW.fine * 1.6);
+      line([[6.9, -0.4], [8.3, 0.6]], `k1${id}`);
+      const base = H(6.2, -2.4);
+      const tipC = H(9.8, -4.6);
+      const finger = tube([base, tipC], (t) => (2.6 + t * 1.0) * hs).poly;
+      part(finger, `index${id}`);
+      const tipPts = ellV(tipC, 2.15 * hs, 2.05 * hs, [1, 0], [0, 1], 18);
       part(tipPts, `tip${id}`);
-      const nail = ellV(add(tip, [0.4 * hs, 0.9 * hs]), 1.7 * hs, 1.3 * hs, [1, 0], [0, 1], 14);
+      const nail = ellV(add(tipC, mul(sub(tipC, base), 0.12)), 1.25 * hs, 0.95 * hs, [1, 0], [0, 1], 12);
       s.fill(Tp(nail), "#f2d6cc");
       s.outline(Tp(nail), { seed: `${seed}nail${id}`, w: LW.fine * 1.1, smooth: true });
+      // pli de la phalange
+      const mid = lerpV(base, tipC, 0.45);
+      const nn = rot(mul(sub(tipC, base), 1 / (len(sub(tipC, base)) || 1)), Math.PI / 2);
+      s.stroke(Tp([add(mid, mul(nn, 1.1 * hs)), add(mid, mul(nn, -0.2 * hs))]), { w: LW.fine * 1.2, seed: `${seed}phal${id}`, opacity: 0.8 });
+      // traits d'insistance autour du bout du doigt
+      [-40, 0, 40].forEach((a, k) => {
+        const d = rot(mul(sub(tipC, base), 1 / (len(sub(tipC, base)) || 1)), a * DEG);
+        s.stroke(Tp([add(tipC, mul(d, 4.6 * hs)), add(tipC, mul(d, 7.6 * hs))]), { w: LW.fine * 1.6, seed: `${seed}emph${id}${k}`, taper: [0.2, 0.5] });
+      });
     }
   };
 
@@ -493,7 +528,7 @@ export const drawCharacter = (s: Svg, o: DrawOpts) => {
       poly = [...upper, ...lower.slice(1, -1)];
       if (e.open < 0.08) {
         s.stroke(Tp(upper.map(M)), { w: LW.face * 1.1, seed: `${seed}mouthC`, taper: [0.18, 0.18], pressure: 0.3 });
-        if (Math.abs(e.smile) > 0.25) {
+        if (Math.abs(e.smile) > 0.45) {
           const sg = Math.sign(e.smile);
           [L, R].forEach((c, k) => {
             const dx = k === 0 ? -1 : 1;
@@ -537,7 +572,9 @@ export const drawCharacter = (s: Svg, o: DrawOpts) => {
   drawTorso();
   outfit.accessories.filter((a) => a.layer === "torso").forEach((a) => a.draw(ctx));
   armList.filter(isFront).forEach((a) => drawArm(a.id, a.limb, a.spec, false));
+  if (o.pose.tuckB) drawUpperArm("A", sol.arms.A);
   drawHead();
+  drawCollarFront();
   outfit.accessories.filter((a) => a.layer === "head").forEach((a) => a.draw(ctx));
 };
 
@@ -549,10 +586,30 @@ export interface Box {
   y1: number;
 }
 
-export const characterSvg = (o: Omit<DrawOpts, "origin"> & { box: Box }): { svg: string; w: number; h: number } => {
+export const characterSvg = (o: Omit<DrawOpts, "origin"> & { box: Box; light?: boolean }): { svg: string; w: number; h: number } => {
   const w = Math.round((o.box.x1 - o.box.x0) * o.S);
   const h = Math.round((o.box.y1 - o.box.y0) * o.S);
   const s = new Svg(w, h, o.S / SCREEN_PX_PER_CM);
   drawCharacter(s, { ...o, origin: [-o.box.x0 * o.S, o.box.y1 * o.S] });
-  return { svg: s.toString(), w, h };
+  return { svg: o.light === false ? s.toString() : litSvg(s, o.box, o.S), w, h };
+};
+
+/**
+ * Lumière de la rue sur tout le personnage (masquée par sa silhouette) :
+ * lumière chaude venant de la gauche, côté droit teinté du bleu-violet des ombres du décor,
+ * et pieds un peu plus sombres (rebond du sol), pour qu'il appartienne à la scène.
+ */
+const litSvg = (s: Svg, box: Box, S: number): string => {
+  const w = Math.round((box.x1 - box.x0) * S);
+  const h = Math.round((box.y1 - box.y0) * S);
+  const defs = `${s.defs.join("")}
+<g id="chBody">${s.parts.join("")}</g>
+<mask id="chMask" mask-type="alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="${w}" height="${h}"><use href="#chBody"/></mask>
+<linearGradient id="chSide" x1="0" y1="0" x2="1" y2="0.18">
+  <stop offset="0" stop-color="#ffe6c2"/><stop offset="0.42" stop-color="#fff1df"/><stop offset="0.62" stop-color="#e9e3f6"/><stop offset="1" stop-color="#c9c2ea"/>
+</linearGradient>
+<linearGradient id="chFloor" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#ffffff"/><stop offset="0.62" stop-color="#ffffff"/><stop offset="1" stop-color="#d3cdea"/>
+</linearGradient>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><defs>${defs}</defs><use href="#chBody"/><g mask="url(#chMask)" style="mix-blend-mode:multiply"><rect width="${w}" height="${h}" fill="url(#chSide)"/><rect width="${w}" height="${h}" fill="url(#chFloor)"/></g></svg>`;
 };

@@ -7,8 +7,8 @@ import { INK } from "../ink/ink";
 
 export const EXPRESSIONS = {
   neutre: {
-    eyeMode: "open", eyeOpen: 0.96, eyeScale: 1, pupil: 1, look: [0, 0], lid: 0, lowerLid: 0,
-    browY: 0, browTilt: 0, browArch: 0.35, smile: 0.18, open: 0, width: 6, round: 0, teeth: "none", tongue: false, blush: 0, mark: "none",
+    eyeMode: "open", eyeOpen: 0.7, eyeScale: 1, pupil: 1.05, look: [0, 0], lid: -4, lowerLid: 0.08,
+    browY: -1.2, browTilt: -0.05, browArch: 0.12, smile: 0.26, open: 0, width: 6, round: 0, teeth: "none", tongue: false, blush: 0, mark: "none",
   },
   joie: {
     eyeMode: "happy", eyeOpen: 1, eyeScale: 1, pupil: 1, look: [0, 0], lid: 0, lowerLid: 0,
@@ -62,10 +62,12 @@ const STAND_LEGS = { legA: { target: [-8.5, 6] as V, bend: -1 as const }, legB: 
 
 export const POSES = {
   debout: {
-    turn: 0.06, pelvis: [0, 60], torso: 0, head: 0,
-    armA: { target: [-4.5, -40], bend: -1, hand: "relaxed" },
-    armB: { target: [4.5, -40], bend: 1, hand: "relaxed" },
-    ...STAND_LEGS,
+    turn: 0.1, pelvis: [2.2, 59.5], torso: -2.5, head: 4, hipTilt: 7, shoulderTilt: -5,
+    armA: { target: [-3.5, -41.5], bend: -1, hand: "relaxed" },
+    armB: { target: [6.5, -35.5], bend: 1, hand: "relaxed", handAngle: -78 },
+    // jambe d'appui (B) tendue, jambe libre (A) genou relâché, pied un peu en avant
+    legA: { target: [-11.5, 7], bend: -1, foot: 6 },
+    legB: { target: [7.5, 6], bend: 1 },
   },
   pointe: {
     turn: 0.05, pelvis: [0, 60], torso: -3, head: 7,
@@ -78,8 +80,9 @@ export const POSES = {
   },
   brasCroises: {
     turn: 0.04, pelvis: [0, 60], torso: -2.5, head: -5,
-    armA: { target: [27, -16], bend: -1, hand: "hidden" },
-    armB: { target: [-26.5, -13.5], bend: 1, hand: "relaxed", handAngle: 168, thumb: 1 },
+    tuckB: true,
+    armA: { target: [26.5, -14.5], bend: -1, hand: "hidden" },
+    armB: { target: [-27, -11.5], bend: 1, hand: "hidden" },
     legA: { target: [-10.5, 6], bend: -1 },
     legB: { target: [10.5, 6], bend: 1 },
   },
@@ -105,15 +108,17 @@ export const walkPose = (phase: number, facing: 1 | -1 = 1, stride = 30): Pose =
   const fa = foot(p);
   const fb = foot(p + 0.5);
   const bob = Math.cos(p * Math.PI * 4) * 1.6;
-  const swing = Math.sin(p * Math.PI * 2);
+  // le pied A est devant à la phase 0, derrière à 0,6 : balancier en cosinus
+  const swing = Math.cos(p * Math.PI * 2);
   const f = facing;
   return {
     turn: 0.72 * f,
     pelvis: [0, 59 + bob],
     torso: 5 * f,
     head: -3 * f,
-    armA: { target: [f * swing * 13, -38 + Math.abs(swing) * 3], bend: (f === 1 ? -1 : 1) as 1 | -1, hand: "relaxed" },
-    armB: { target: [-f * swing * 13, -38 + Math.abs(swing) * 3], bend: (f === 1 ? -1 : 1) as 1 | -1, hand: "relaxed" },
+    // balancier : le bras A recule quand la jambe A avance (et inversement)
+    armA: { target: [-f * swing * 14, -38 + Math.abs(swing) * 3.5], bend: (f === 1 ? -1 : 1) as 1 | -1, hand: "relaxed" },
+    armB: { target: [f * swing * 14, -38 + Math.abs(swing) * 3.5], bend: (f === 1 ? -1 : 1) as 1 | -1, hand: "relaxed" },
     legA: { target: [f * fa.x, fa.y], bend: f, foot: fa.ang },
     legB: { target: [f * fb.x, fb.y], bend: f, foot: fb.ang },
     squash: Math.cos(p * Math.PI * 4) * 0.012,
@@ -124,7 +129,7 @@ export const walkPose = (phase: number, facing: 1 | -1 = 1, stride = 30): Pose =
 
 export const OUTFIT_BASE: Outfit = {
   name: "sweat",
-  skin: "#f8f3e8",
+  skin: "#f4ede0",
   sweat: "#3f6f6a",
   sweatDark: "#2f5652",
   pants: "#34364b",

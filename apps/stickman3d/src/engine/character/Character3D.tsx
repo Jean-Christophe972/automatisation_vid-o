@@ -1,5 +1,5 @@
 import { useThree } from "@react-three/fiber";
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { continueRender, delayRender } from "remotion";
 import * as THREE from "three";
 import { loadSvgTexture } from "../scenes/Layer";
@@ -76,14 +76,19 @@ export const Character3D: React.FC<CharacterProps> = ({ at, shadowDir = [0.14, 0
       alive = false;
     };
   }, [svg, w, h, gl]);
+  const prev = useRef<THREE.Texture | null>(null);
   useEffect(() => {
     if (!state) return;
+    // la texture précédente (image d'avant) n'est plus utilisée
+    if (prev.current && prev.current !== state.tex) prev.current.dispose();
+    prev.current = state.tex;
     advance(performance.now());
     continueRender(state.handle);
   }, [state, advance]);
   const contact = useMemo(contactTexture, []);
   const contactMat = useMemo(() => shadowMaterial(contact, 0.5), [contact]);
   const castMat = useMemo(() => (state ? shadowMaterial(state.tex, 0.55) : null), [state]);
+  useEffect(() => () => castMat?.dispose(), [castMat]);
   if (!state || !castMat) return null;
 
   const W = (BOX.x1 - BOX.x0) / 100;

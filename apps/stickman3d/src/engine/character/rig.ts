@@ -71,6 +71,12 @@ export interface Pose {
   legB: LegSpec;
   /** écrasement / étirement global (0 = neutre ; +0,1 = étiré) */
   squash?: number;
+  /** déhanché : bascule de la ligne des hanches (degrés, positif : hanche droite de l'écran plus haute) */
+  hipTilt?: number;
+  /** bascule de la ligne des épaules (degrés), en général opposée aux hanches */
+  shoulderTilt?: number;
+  /** redessiner le haut du bras A par-dessus le bras B (bras croisés : main B cachée dessous) */
+  tuckB?: boolean;
 }
 
 export type EyeMode = "open" | "happy" | "closed";
@@ -155,8 +161,10 @@ export const solve = (pose: Pose): Solved => {
   const neck = add(P, mul(up, BODY.torso));
   const wf = 0.42 + 0.58 * cosT;
   const shift = -sinT * 2.5;
-  const shoulder = (side: -1 | 1): V => add(add(neck, mul(up, -6)), mul(right, side * (BODY.shoulderHalf - 1.5) * wf + shift));
-  const hip = (side: -1 | 1): V => add(P, mul(right, side * BODY.hipHalf * (0.5 + 0.5 * cosT) + shift * 0.6));
+  const sTilt = Math.sin((pose.shoulderTilt ?? 0) * DEG);
+  const hTilt = Math.sin((pose.hipTilt ?? 0) * DEG);
+  const shoulder = (side: -1 | 1): V => add(add(neck, mul(up, -6 + side * sTilt * BODY.shoulderHalf * wf)), mul(right, side * (BODY.shoulderHalf - 1.5) * wf + shift));
+  const hip = (side: -1 | 1): V => add(P, add(mul(right, side * BODY.hipHalf * (0.5 + 0.5 * cosT) + shift * 0.6), mul(up, side * hTilt * BODY.hipHalf * 1.6)));
 
   const hth = th + pose.head * DEG;
   const hup: V = [Math.sin(hth), Math.cos(hth)];
