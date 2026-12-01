@@ -64,8 +64,11 @@ export const skyLayer: LayerSpec = {
     const sx = X(-21);
     const sy = Y(67);
     s.defs.push(`<radialGradient id="halo"><stop offset="0" stop-color="#fdf6dc" stop-opacity="0.75"/><stop offset="0.45" stop-color="#fbf1d2" stop-opacity="0.3"/><stop offset="1" stop-color="#fbf1d2" stop-opacity="0"/></radialGradient>`);
-    s.raw(`<circle cx="${sx}" cy="${sy}" r="${M(5.2) * 3.4}" fill="url(#halo)"/>`);
-    s.shape(ellipsePts(sx, sy, M(5.2), M(5.2), 16), { seed: "sun", fill: PAL.sun, w: 2.4, smooth: true });
+    // pas de soleil la nuit ni sous la pluie (ciel couvert)
+    if (mode === "day") {
+      s.raw(`<circle cx="${sx}" cy="${sy}" r="${M(5.2) * 3.4}" fill="url(#halo)"/>`);
+      s.shape(ellipsePts(sx, sy, M(5.2), M(5.2), 16), { seed: "sun", fill: PAL.sun, w: 2.4, smooth: true });
+    }
     // nuages
     cloud(s, X(-4), Y(74), M(26), M(5.5), "c1");
     cloud(s, X(22), Y(58), M(20), M(4.2), "c2");

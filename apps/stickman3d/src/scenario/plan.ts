@@ -329,14 +329,16 @@ const FRAMING: Record<Framing, { dist: number; y: number; aim: number; follow: n
 const framePose = (R: Resolved, key: CameraKey, charX: number, charZ: number): CameraPose => {
   const f = FRAMING[key.framing];
   const z = charZ;
+  const dist = R.decor.framingDist?.[key.framing] ?? f.dist;
   const cx = clamp(charX * f.follow + (key.offsetX ?? 0), R.decor.camX[0], R.decor.camX[1]);
   if (key.framing === "wide") {
     // plan d'ensemble : visée parallèle (pas de rotation), légère contre-plongée vers les toits
     const w = R.decor.wide ?? { y: f.y, tilt: 5 };
-    const zc = R.decor.laneZ + f.dist;
+    const zc = R.decor.laneZ + dist;
     return { position: [cx, w.y, zc], target: [cx, w.y + Math.tan((w.tilt * Math.PI) / 180) * 10, zc - 10], fov: 46 };
   }
-  return { position: [cx, f.y, z + f.dist], target: [clamp(charX, R.decor.charX[0], R.decor.charX[1]), f.aim, z], fov: 46 };
+  const dy = R.decor.aimDy ?? 0;
+  return { position: [cx, f.y + dy, z + dist], target: [clamp(charX, R.decor.charX[0], R.decor.charX[1]), f.aim + dy, z], fov: 46 };
 };
 
 const lerp3 = (a: [number, number, number], b: [number, number, number], u: number): [number, number, number] => [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u];

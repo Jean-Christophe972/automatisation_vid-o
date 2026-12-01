@@ -4,6 +4,9 @@ import { CHAMBRE } from "../sets/chambre";
 import { OPENSPACE } from "../sets/openspace";
 import { BANQUE } from "../sets/banque";
 import { TABAC } from "../sets/tabac";
+import { LUXE } from "../sets/luxe";
+import { PENTHOUSE } from "../sets/penthouse";
+import { VOITURE } from "../sets/voiture";
 import { SALON } from "../sets/salon";
 import { STREET } from "../sets/street";
 
@@ -42,7 +45,11 @@ export interface DecorInfo {
   /** hauteur du sol sous le personnage (m) : lit, estrade… (0 par défaut) */
   floorAt?: (x: number, z: number) => number;
   /** plan large : hauteur de caméra et inclinaison (degrés, + = vers le haut) */
-  wide?: { y: number; tilt: number };
+  wide?: { y: number; tilt: number; dist?: number };
+  /** distances de caméra propres au décor (petits espaces : voiture) */
+  framingDist?: Partial<Record<"wide" | "medium" | "close" | "face", number>>;
+  /** décalage vertical de la visée et de la caméra (m) : personnage assis (voiture) */
+  aimDy?: number;
 }
 
 /**
@@ -166,10 +173,61 @@ export const DECORS: Record<string, DecorInfo> = {
     },
     clear: { day: "#e3e0d8", night: "#1f2147" },
     laneZ: -6.3,
-    spots: { horsChampGauche: [-2.1, -6.3], gauche: [-0.9, -6.4], comptoir: [-0.9, -7.25], centre: [0.3, -6.1], droite: [1.4, -6.5], horsChampDroite: [2.2, -6.3] },
-    extras: { day: [{ cast: "patron", pose: "attente", expression: "malice", at: [-1.3, -8.35] }], night: [{ cast: "patron", pose: "attente", expression: "fatigue", at: [-1.3, -8.35] }] },
+    spots: { horsChampGauche: [-2.1, -6.3], gauche: [-0.9, -6.4], comptoir: [-0.55, -7.25], centre: [0.3, -6.1], droite: [1.4, -6.5], horsChampDroite: [2.2, -6.3] },
+    extras: { day: [{ cast: "patron", pose: "attente", expression: "malice", at: [-1.85, -8.35] }], night: [{ cast: "patron", pose: "attente", expression: "fatigue", at: [-1.85, -8.35] }] },
     charX: [-2.3, 2.3],
     camX: [-0.8, 0.9],
+    wide: { y: 1.5, tilt: -7 },
+  },
+  luxe: {
+    layers: LUXE,
+    modes: ["day", "night"],
+    light: {
+      // jour : lumière dorée des niches et du lustre
+      day: { from: "right", warm: "#ffdc9e", cool: "#c9bfe0", shadowDir: [-0.2, 0.98], shadowStrength: 0.4 },
+      // soir : boutique fermée, seuls les spots dorés des niches et de la vitrine
+      night: { from: "left", warm: "#ffc070", cool: "#4f4a8c", ambient: "#b3aad8", shadowDir: [0.3, 0.95], shadowStrength: 0.5 },
+    },
+    clear: { day: "#efe2c6", night: "#221f42" },
+    laneZ: -6.3,
+    spots: { horsChampGauche: [-2.2, -6.3], gauche: [-0.9, -6.4], vitrine: [-1.1, -7.15], centre: [0.2, -6.1], miroir: [0.0, -8.4], droite: [1.4, -6.5], horsChampDroite: [2.3, -6.3] },
+    extras: { day: [{ cast: "figurant2", pose: "attente", expression: "sourireEnCoin", at: [-1.7, -8.25] }] },
+    charX: [-2.4, 2.4],
+    camX: [-0.8, 0.9],
+    wide: { y: 1.5, tilt: -5 },
+  },
+  penthouse: {
+    layers: PENTHOUSE,
+    modes: ["day", "night"],
+    light: {
+      // jour : grand soleil par la baie vitrée, derrière ; ombres vers la caméra
+      day: { from: "left", warm: "#fff1d6", cool: "#c4c8ea", shadowDir: [0.15, 0.99], shadowStrength: 0.45 },
+      // nuit : lampe arc dorée à gauche, reflets bleus de la piscine
+      night: { from: "left", warm: "#ffc98a", cool: "#4a5fa8", ambient: "#a9b0e0", shadowDir: [0.4, 0.92], shadowStrength: 0.5 },
+    },
+    clear: { day: "#bfe0ee", night: "#161a3e" },
+    laneZ: -6.4,
+    spots: { horsChampGauche: [-2.2, -6.4], gauche: [-0.9, -6.5], canape: [-1.55, -7.75], centre: [0.3, -6.1], baie: [1.6, -9.0], droite: [1.4, -6.5], horsChampDroite: [2.3, -6.4] },
+    charX: [-2.5, 2.5],
+    camX: [-0.9, 0.9],
     wide: { y: 1.5, tilt: -3 },
+  },
+  voiture: {
+    layers: VOITURE,
+    modes: ["day", "night"],
+    light: {
+      // jour : lumière du pare-brise, devant lui (à gauche) ; pas de sol visible, donc pas d'ombre portée
+      day: { from: "left", warm: "#fff1d6", cool: "#b9bde0", shadowDir: [0.2, 0.98], shadowStrength: 0 },
+      // nuit : lueur bleue du tableau de bord, réverbères qui passent
+      night: { from: "left", warm: "#9fb8ff", cool: "#3f3f86", ambient: "#a9b0e0", shadowDir: [0.2, 0.98], shadowStrength: 0 },
+    },
+    clear: { day: "#bfe0ee", night: "#161a3e" },
+    laneZ: -4.6,
+    spots: { conducteur: [0.0, -4.6] },
+    charX: [-1.0, 1.0],
+    camX: [-0.5, 0.5],
+    framingDist: { wide: 3.0, medium: 2.3, close: 1.8, face: 1.35 },
+    aimDy: -0.32,
+    wide: { y: 1.05, tilt: -5 },
   },
 };

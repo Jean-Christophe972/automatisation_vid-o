@@ -89,7 +89,7 @@ export const Character3D: React.FC<CharacterProps> = ({ at, y = 0, shadowDir = [
     continueRender(state.handle);
   }, [state, advance]);
   const contact = useMemo(contactTexture, []);
-  const contactMat = useMemo(() => shadowMaterial(contact, 0.5), [contact]);
+  const contactMat = useMemo(() => shadowMaterial(contact, Math.min(0.5, shadowStrength)), [contact, shadowStrength]);
   const castMat = useMemo(() => (state ? shadowMaterial(state.tex, shadowStrength) : null), [state, shadowStrength]);
   useEffect(() => () => castMat?.dispose(), [castMat]);
   if (!state || !castMat) return null;
