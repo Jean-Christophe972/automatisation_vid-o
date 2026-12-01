@@ -1,0 +1,35 @@
+{
+  "id": "test_carte",
+  "decor": "street",
+  "duration": 8.5,
+  "voices": [
+    { "id": "test_carte", "text": "Et si demain… ta carte bancaire était illimitée ?", "at": 0.3 }
+  ],
+  "character": { "x": 0.5, "pose": "debout", "expression": "neutre", "facing": "camera" },
+  "actions": [
+    { "at": 0.3, "do": "expression", "expression": "malice", "dur": 0.3 },
+    { "at": { "word": "carte" }, "do": "pose", "pose": "pointe", "spring": true },
+    { "at": { "word": "illimitée" }, "do": "pose", "pose": "surpris", "dur": 0.15 },
+    { "at": { "word": "illimitée" }, "do": "react", "kind": "jump" },
+    { "at": { "word": "illimitée" }, "do": "expression", "expression": "joie", "dur": 0.1 },
+    { "at": 4.6, "do": "walk", "to": -0.9 },
+    { "at": 4.6, "do": "expression", "expression": "neutre", "dur": 0.3 },
+    { "at": 7.0, "do": "turn", "to": "camera", "dur": 0.35 },
+    { "at": 7.3, "do": "pose", "pose": "brasCroises", "dur": 0.3 },
+    { "at": 7.3, "do": "expression", "expression": "colere", "dur": 0.12 },
+    { "at": 7.3, "do": "react", "kind": "flinch" }
+  ],
+  "camera": [
+    { "at": 0, "framing": "medium" },
+    { "at": 1.5, "framing": "close", "ease": "cut", "offsetX": -0.4 },
+    { "at": 3.2, "framing": "face", "ease": "fast" },
+    { "at": 4.6, "framing": "wide", "ease": "cut" },
+    { "at": 7.0, "framing": "medium", "ease": "smooth" },
+    { "at": 7.3, "framing": "close", "ease": "cut", "offsetX": 0.3 }
+  ],
+  "effects": [
+    { "at": { "word": "illimitée" }, "type": "flash" },
+    { "at": { "word": "illimitée" }, "type": "punch", "amount": 0.2, "dur": 0.9 },
+    { "at": 7.3, "type": "shake" }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "proto",
+  "decor": "street",
+  "duration": 10,
+  "outfit": "base",
+  "voices": [
+    { "id": "proto", "text": "Et toi… si demain, tout ce que tu touches devenait de l'or ?", "at": 4.85 }
+  ],
+  "character": { "x": -2.1, "pose": "debout", "expression": "neutre", "facing": "right" },
+  "actions": [
+    { "at": 0, "do": "walk", "to": 0.18 },
+    { "at": 3.05, "do": "turn", "to": "camera", "dur": 0.5 },
+    { "at": 3.6, "do": "pose", "pose": "surpris", "dur": 0.18 },
+    { "at": 3.62, "do": "react", "kind": "surprise" },
+    { "at": 3.62, "do": "expression", "expression": "surprise", "dur": 0.1 },
+    { "at": 4.5, "do": "pose", "pose": "pointe", "spring": true },
+    { "at": 4.5, "do": "expression", "expression": "malice", "dur": 0.25 },
+    { "at": { "word": "touches" }, "do": "jab" }
+  ],
+  "camera": [
+    { "at": 0, "framing": "wide" },
+    { "at": 10, "framing": "medium" }
+  ],
+  "effects": []
+}

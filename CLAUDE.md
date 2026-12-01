@@ -47,7 +47,7 @@ Partie 2 : rappel express de la partie 1 (5 s max) → le drama monte → retour
 - apps/stickman3d : NOUVEAU moteur (Remotion 4 + @remotion/three + React Three Fiber), rendu 1080x1920, 30 fps.
   engine/ink (kit de trait fait main), engine/scenes (plans SVG → textures 3D), engine/character (rig, poses, expressions,
   anim, lip-sync), engine/captions, engine/finish (passe vieux dessin animé), sets/ (décors), compositions/.
-  Rendus : `--gl=angle`, hors sandbox, sortie dans renders/stickman3d/. Prototype validé : composition Proto10s.
+  Rendus : `--gl=angle`, hors sandbox, sortie dans renders/stickman3d/. Une vidéo = un scenario.json (prototype : scenarios/proto.json).
 - apps/stories : ancien moteur Remotion (style A, v0.6), remplacé par apps/stickman3d ; à retirer quand le pipeline aura basculé.
 - LLM : scénario actuellement Gemini (story2.py) ; cible : modèles peu coûteux via OpenRouter ou Groq (variable LLM_MODEL).
 - Voix off : ElevenLabs (modèle Flash par défaut pour économiser les crédits), Gemini TTS en secours. Kokoro écarté.
@@ -102,8 +102,9 @@ Moteur stickman 3D (branche `stickman3d`) :
 1. Kit de trait + décor rue en 6 plans 3D (fait, validé).
 2. Personnage universel : rig, planche d'expressions et de poses, calques de tenue (fait, validé).
 3. Prototype 10 s : marche pieds verrouillés, surprise, pointé, voix ElevenLabs, lèvres, sous-titres (fait, validé le 01/12).
-4. Moteur piloté par scenario.json (schéma strict + composition générique + presets caméra), pour que Claude ne
-   remplisse plus qu'un JSON par vidéo (voir .claude/skills/stickman-video/SKILL.md). À FAIRE.
+4. Moteur piloté par scenario.json (fait le 01/12) : apps/stickman3d/scenarios/<id>.json, schéma
+   packages/schemas/stickman_scenario.schema.json, validation src/scenario/validate.ts, composition « Scenario »,
+   commande `node scripts/make.mjs scenarios/<id>.json` (voix + rendu + images clés). Mode d'emploi : skill stickman-video.
 5. Compléter la bibliothèque : 12 poses et 8 expressions du brief, autres décors (cuisine, chambre, bureau, banque, plage).
 6. Police embarquée (rendu identique sur Railway), Docker, branchement sur l'orchestrateur, puis fusion dans main.
 Ensuite : Postgres, publisher, clipper, métriques.

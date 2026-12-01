@@ -86,7 +86,25 @@ export const POSES = {
     legA: { target: [-10.5, 6], bend: -1 },
     legB: { target: [10.5, 6], bend: 1 },
   },
+  /** face caméra, bras le long du corps (état neutre après un demi-tour) */
+  attente: {
+    turn: 0.04, pelvis: [0, 59.5], torso: 0, head: 3,
+    armA: { target: [-3, -42.3], bend: -1, hand: "relaxed" },
+    armB: { target: [3, -42.3], bend: 1, hand: "relaxed" },
+    legA: { target: [-9, 6], bend: -1 },
+    legB: { target: [9, 6], bend: 1 },
+  },
+  /** surpris : recul du buste, mains ouvertes écartées */
+  surpris: {
+    turn: 0.02, pelvis: [0, 61], torso: -4, head: -6,
+    armA: { target: [-15, -29], bend: -1, hand: "open" },
+    armB: { target: [15, -29], bend: 1, hand: "open" },
+    legA: { target: [-9.5, 6], bend: -1 },
+    legB: { target: [9.5, 6], bend: 1 },
+  },
 } satisfies Record<string, Pose>;
+
+export type PoseName = keyof typeof POSES;
 
 /**
  * Cycle de marche (vue de trois quarts), pieds verrouillés au sol pendant l'appui.

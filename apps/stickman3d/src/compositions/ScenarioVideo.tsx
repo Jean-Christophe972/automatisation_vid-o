@@ -1,0 +1,55 @@
+import { ThreeCanvas } from "@remotion/three";
+import React, { useMemo } from "react";
+import { AbsoluteFill, Audio, CalculateMetadataFunction, Sequence, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { Captions } from "../engine/captions/Captions";
+import { CameraRig } from "../engine/camera/CameraRig";
+import { VoiceData } from "../engine/character/anim";
+import { Character3D } from "../engine/character/Character3D";
+import { FinishPass } from "../engine/finish/FinishPass";
+import { SetView } from "../engine/scenes/SetView";
+import { cameraAt, characterAt, flashAt, FPS, resolveScenario } from "../scenario/plan";
+import { Scenario } from "../scenario/types";
+import { validateScenario } from "../scenario/validate";
+
+export type ScenarioProps = Scenario & { _voices?: Record<string, VoiceData>; finish?: boolean } & Record<string, unknown>;
+
+/** Charge les voix, vérifie le scénario (erreur claire avant tout rendu) et fixe la durée. */
+export const calculateScenarioMetadata: CalculateMetadataFunction<ScenarioProps> = async ({ props }) => {
+  const voices: Record<string, VoiceData> = {};
+  for (const v of props.voices ?? []) {
+    const r = await fetch(staticFile(`voice/${v.id}.json`));
+    if (r.ok) voices[v.id] = await r.json();
+  }
+  const { errors, warnings } = validateScenario(props, voices);
+  warnings.forEach((w) => console.warn(`[scénario ${props.id}] ${w}`));
+  if (errors.length) throw new Error(`Scénario « ${props.id} » invalide :\n- ${errors.join("\n- ")}`);
+  return { durationInFrames: Math.round(props.duration * FPS), props: { ...props, _voices: voices } };
+};
+
+/** Composition générique : toute vidéo du compte A est un scenario.json rendu par ce composant. */
+export const ScenarioVideo: React.FC<ScenarioProps> = (props) => {
+  const frame = useCurrentFrame();
+  const { width, height } = useVideoConfig();
+  const R = useMemo(() => resolveScenario(props, props._voices ?? {}), [props]);
+  const t = frame / FPS;
+  const ch = characterAt(R, t);
+  const cam = cameraAt(R, t, ch.x);
+  const flash = flashAt(R, t);
+  return (
+    <AbsoluteFill style={{ backgroundColor: R.decor.clear }}>
+      <ThreeCanvas width={width} height={height} flat linear gl={{ antialias: true, preserveDrawingBuffer: true }} onCreated={({ gl }) => gl.setClearColor(R.decor.clear)}>
+        <CameraRig pose={cam} />
+        <SetView layers={R.decor.layers} />
+        <Character3D at={[ch.x, R.decor.laneZ]} pose={ch.pose} expr={ch.expr} outfit={ch.outfit} seed={`b${Math.floor(frame / 4)}`} />
+        {props.finish === false ? null : <FinishPass />}
+      </ThreeCanvas>
+      {R.voices.map((v) => (
+        <Sequence key={v.id} from={Math.round(v.at * FPS)}>
+          <Audio src={staticFile(`voice/${v.id}.mp3`)} volume={v.volume} />
+        </Sequence>
+      ))}
+      {props.captions?.hide ? null : R.voices.map((v) => <Captions key={v.id} words={v.words} start={Math.round(v.at * FPS)} y={props.captions?.y ?? 300} />)}
+      {flash > 0 ? <AbsoluteFill style={{ backgroundColor: "#fffaf0", opacity: flash }} /> : null}
+    </AbsoluteFill>
+  );
+};

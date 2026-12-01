@@ -5,8 +5,8 @@ import * as THREE from "three";
 import { loadSvgTexture } from "../scenes/Layer";
 import { Box, characterSvg, DrawOpts } from "./draw";
 
-/** px de texture par cm : assez pour un plan rapproché (dolly-in x2) */
-const TEX_PX_PER_CM = 7;
+/** px de texture par cm : assez pour le cadrage « face » (caméra à 1,9 m) */
+const TEX_PX_PER_CM = 10;
 const BOX: Box = { x0: -75, x1: 75, y0: -6, y1: 178 };
 
 const SHADE = new THREE.Color("#7a72bf");
