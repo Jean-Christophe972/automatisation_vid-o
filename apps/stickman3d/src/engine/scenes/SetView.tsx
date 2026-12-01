@@ -2,14 +2,15 @@ import React from "react";
 import { LayerMesh, useSetTextures } from "./Layer";
 import { LayerSpec, Mode } from "./types";
 
-export const SetView: React.FC<{ layers: LayerSpec[]; mode?: Mode }> = ({ layers, mode = "day" }) => {
+/** cameraZ : les plans verticaux à moins de 1,3 m devant la caméra (ou derrière elle) sont masqués, sinon ils envahiraient l'image */
+export const SetView: React.FC<{ layers: LayerSpec[]; mode?: Mode; cameraZ?: number }> = ({ layers, mode = "day", cameraZ }) => {
   const textures = useSetTextures(layers, mode);
   if (!textures) return null;
   return (
     <>
-      {layers.map((l, i) => (
-        <LayerMesh key={l.name} spec={l} tex={textures[i]} />
-      ))}
+      {layers.map((l, i) =>
+        cameraZ !== undefined && l.placement.kind === "vertical" && l.placement.z > cameraZ - 1.3 ? null : <LayerMesh key={l.name} spec={l} tex={textures[i]} />,
+      )}
     </>
   );
 };

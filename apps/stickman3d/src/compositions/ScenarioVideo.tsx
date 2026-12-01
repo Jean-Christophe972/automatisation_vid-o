@@ -9,6 +9,10 @@ import { FinishPass } from "../engine/finish/FinishPass";
 import { SetView } from "../engine/scenes/SetView";
 import { cameraAt, characterAt, flashAt, FPS, resolveScenario } from "../scenario/plan";
 import { characterOrder } from "../scenario/decors";
+import { CAST } from "../engine/character/cast";
+import { EXPRESSIONS, POSES } from "../engine/character/presets";
+import { Expression, Pose } from "../engine/character/rig";
+import { Outfit } from "../engine/character/draw";
 import { Scenario } from "../scenario/types";
 import { validateScenario } from "../scenario/validate";
 
@@ -41,8 +45,23 @@ export const ScenarioVideo: React.FC<ScenarioProps> = (props) => {
     <AbsoluteFill style={{ backgroundColor: clear }}>
       <ThreeCanvas width={width} height={height} flat linear gl={{ antialias: true, preserveDrawingBuffer: true }} onCreated={({ gl }) => gl.setClearColor(clear)}>
         <CameraRig pose={cam} />
-        <SetView layers={R.decor.layers} mode={R.mode} />
+        <SetView layers={R.decor.layers} mode={R.mode} cameraZ={cam.position[2]} />
         <Character3D at={[ch.x, ch.z]} y={R.decor.floorAt?.(ch.x, ch.z) ?? 0} pose={ch.pose} expr={ch.expr} outfit={ch.outfit} light={R.light} order={characterOrder(R.decor.layers, ch.z)} shadowDir={R.light.shadowDir} shadowStrength={R.light.shadowStrength} seed={`b${Math.floor(frame / 4)}`} />
+        {(R.decor.extras?.[R.mode] ?? []).map((e, i) => (
+          <Character3D
+            key={`extra${i}`}
+            at={e.at}
+            y={e.y ?? 0}
+            pose={(POSES as Record<string, Pose>)[e.pose]}
+            expr={(EXPRESSIONS as Record<string, Expression>)[e.expression]}
+            outfit={(CAST as Record<string, Outfit>)[e.cast]}
+            light={R.light}
+            order={characterOrder(R.decor.layers, e.at[1])}
+            shadowDir={R.light.shadowDir}
+            shadowStrength={R.light.shadowStrength * 0.8}
+            seed={`extra${i}`}
+          />
+        ))}
         {props.finish === false ? null : <FinishPass />}
       </ThreeCanvas>
       {R.voices.map((v) => (

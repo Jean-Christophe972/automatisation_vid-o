@@ -1,6 +1,7 @@
 import { Light } from "../engine/character/draw";
 import { LayerSpec, Mode } from "../engine/scenes/types";
 import { CHAMBRE } from "../sets/chambre";
+import { OPENSPACE } from "../sets/openspace";
 import { SALON } from "../sets/salon";
 import { STREET } from "../sets/street";
 
@@ -9,6 +10,15 @@ export interface DecorLight extends Light {
   /** direction de l'ombre portée au sol (x, z) */
   shadowDir: [number, number];
   shadowStrength: number;
+}
+
+/** figurant fixe d'un décor (collègues, clients…) : un personnage de la distribution, posé une fois pour toutes */
+export interface Extra {
+  cast: string;
+  pose: string;
+  expression: string;
+  at: [number, number];
+  y?: number;
 }
 
 export interface DecorInfo {
@@ -25,6 +35,8 @@ export interface DecorInfo {
   charX: [number, number];
   /** positions x autorisées pour la caméra : au-delà, on verrait le bord du décor */
   camX: [number, number];
+  /** figurants fixes, par moment de la journée */
+  extras?: Partial<Record<Mode, Extra[]>>;
   /** hauteur du sol sous le personnage (m) : lit, estrade… (0 par défaut) */
   floorAt?: (x: number, z: number) => number;
   /** plan large : hauteur de caméra et inclinaison (degrés, + = vers le haut) */
@@ -87,5 +99,30 @@ export const DECORS: Record<string, DecorInfo> = {
     charX: [-2.2, 2.2],
     camX: [-0.7, 0.9],
     wide: { y: 1.45, tilt: -5 },
+  },
+  openspace: {
+    layers: OPENSPACE,
+    modes: ["day", "night"],
+    light: {
+      // jour : néons au plafond et grande baie vitrée derrière ; ombres courtes vers la caméra
+      day: { from: "left", warm: "#fff3dc", cool: "#c4c8ea", shadowDir: [0.12, 0.99], shadowStrength: 0.4 },
+      // soirée : étage vide, un néon et les écrans ; lumière froide
+      night: { from: "right", warm: "#c4d4ff", cool: "#55559c", ambient: "#b0b2e2", shadowDir: [-0.35, 0.94], shadowStrength: 0.45 },
+    },
+    clear: { day: "#c3e0ee", night: "#1f2147" },
+    laneZ: -6.3,
+    spots: { horsChampGauche: [-2.1, -6.3], gauche: [-0.75, -6.4], machineCafe: [-1.35, -6.95], centre: [0.3, -6.1], droite: [1.35, -6.4], horsChampDroite: [2.2, -6.3] },
+    extras: {
+      day: [
+        // deux collègues debout dans l'allée du fond (visibles entre le coin café, le héros et le tableau),
+        // une collègue assise à son poste à droite
+        { cast: "figurant1", pose: "regarderTelephone", expression: "neutre", at: [-0.42, -9.35] },
+        { cast: "figurant3", pose: "telephoneOreille", expression: "sceptique", at: [1.28, -9.35] },
+        { cast: "figurant2", pose: "assisFace", expression: "joie", at: [2.3, -9.15] },
+      ],
+    },
+    charX: [-2.3, 2.3],
+    camX: [-0.8, 0.9],
+    wide: { y: 1.5, tilt: -4 },
   },
 };

@@ -122,7 +122,8 @@
       "enum": [
         "street",
         "salon",
-        "chambre"
+        "chambre",
+        "openspace"
       ]
     },
     "duration": {
