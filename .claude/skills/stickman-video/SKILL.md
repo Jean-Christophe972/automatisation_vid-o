@@ -41,16 +41,20 @@ Les listes exactes font foi dans le code : `src/engine/character/presets.ts` (PO
 | pose | debout, attente, marche (action walk), pointe, brasCroises, surpris, assisFace, assis, allonge, dormir, courir, sautJoie, danser, tomberGenoux, panique, haussement, reflexion, telephoneOreille, regarderTelephone, compterBillets, applaudir, pouce, signeMain, cacherVisage, effondre, victoire ; `mirror: true` pour l'inverser |
 | expression | neutre, joie, surprise, colere, malice, sourireEnCoin, sceptique, triste, pleurs, peur, degout, amoureux, chocExtreme, fatigue, gene, fierte, larmesDeJoie, dort |
 | outfit (personnage joué) | `base` (héros) ou un personnage : crush, ami, patron, parent, guichetier, riche, agent, figurant1-3 ; tenues du héros : casquette, lunettes, bureau |
-| actions | `walk {to: x ou spot}`, `turn`, `pose`, `expression`, `react {surprise/jump/flinch}`, `jab`, `blink`, `look`, `outfit` |
+| actions | `walk {to: x ou spot}`, `turn`, `pose`, `expression`, `react {surprise/jump/flinch}`, `jab`, `blink`, `look`, `outfit`, `hold {hand: left/right, item}`, `wear {item}` ; chaque action peut viser un personnage avec `who` |
+| objets (`hold`) | phone, bills, card, ticket, keys, glass, coffee, suitcase, bag (null = main vide) |
+| accessoires (`wear`) | couronne, lunettesSoleil, lunettes, casquette, cravate, costume (null = tout retirer) |
+| plusieurs personnages | `others: [{ id, outfit: "ami", spot, pose, expression, facing }]` ; voix : `who` (et `voice` pour une autre voix ElevenLabs) ; caméra : `who` et `with` (plan à deux) |
 | camera.framing | `wide`, `medium`, `close`, `face` ; `offsetX` pour varier l'angle ; `ease: cut` pour couper |
-| effects | `punch`, `flash`, `shake` |
+| effects | `punch`, `flash`, `shake`, `money` (pluie de billets), `confetti`, `sparks` (étincelles de choc), `thought {item: argent/coeur/question/idee}`, `speedlines`, `symbol {item: exclamation/question/coeur/colere/idee}` ; `who` pour les effets posés sur une tête |
 
 Automatique, ne pas l'écrire : lèvres sur la voix, sous-titres, clignements, respiration, regard dans le sens de la marche,
 lumière du décor sur le personnage (côté, teintes, ombre au sol), figurants du décor (collègues, guichetier, agent),
 masquage des plans trop proches de la caméra. Voix par défaut : Hugo (ElevenLabs), réglée dans scripts/voice.mjs.
 
-Limites actuelles : un seul personnage joué par scénario (les autres sont des figurants fixes du décor) ;
-décors 5 à 12 du brief à venir. Si un élément manque, l'ajouter au moteur (une fois, réutilisable), le montrer sur
+Exemple complet à deux personnages avec objets et effets : `scenarios/demo_ticket.json`.
+Rendu : ajouter `--crf=26` si le disque est juste (vidéo ~10× plus légère, qualité suffisante pour TikTok).
+Limites actuelles : décors 5 à 12 du brief à venir. Si un élément manque, l'ajouter au moteur (une fois, réutilisable), le montrer sur
 une planche, le faire valider, puis seulement l'utiliser.
 
 ## Règles de mise en scène

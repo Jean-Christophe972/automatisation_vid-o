@@ -348,3 +348,21 @@ export const NAME_BADGE: Accessory = {
     strokes(c, [[[-11.5, 28], [-6.5, 28]]], "nbL", "#3a55bf", 1.6, 0.9, "torso");
   },
 };
+
+/** couronne dorée à pointes et pierres (posée sur le haut du crâne, légèrement de travers) */
+export const CROWN: Accessory = {
+  name: "couronne",
+  layer: "head",
+  draw: (c) => {
+    const base = BODY.headRy * 0.78;
+    const pts = face(c, [[-17, base - 1], [17, base + 1.5], [19, base + 14], [11, base + 8], [5, base + 17], [-1, base + 8.5], [-7, base + 16], [-13, base + 7], [-19, base + 12]]);
+    ink(c, pts, "#e9b94f", "crown", { smooth: false, shade: 0.4 });
+    ink(c, face(c, [[-17.5, base - 1.5], [17.5, base + 1.2], [17.5, base + 4.6], [-17.5, base + 2]]), "#c4932f", "crownBand", { smooth: false, w: 3, shade: 0.3 });
+    ([[-9, base + 1.6, "#cc4431"], [0, base + 2.4, "#3a55bf"], [9, base + 3.2, "#4d9a5b"]] as Array<[number, number, string]>).forEach(([x, y, col], i) =>
+      ink(c, Array.from({ length: 10 }, (_, k) => c.F(x + Math.cos((k / 10) * 6.283) * 1.6, y + Math.sin((k / 10) * 6.283) * 1.4)), col, `gem${i}`, { w: 1.6, shade: 0 }),
+    );
+    [[5, base + 17], [-7, base + 16], [19, base + 14], [-19, base + 12]].forEach(([x, y], i) =>
+      ink(c, Array.from({ length: 8 }, (_, k) => c.F(x + Math.cos((k / 8) * 6.283) * 1.3, y + Math.sin((k / 8) * 6.283) * 1.3)), "#fff0b3", `tip${i}`, { w: 1.4, shade: 0 }),
+    );
+  },
+};

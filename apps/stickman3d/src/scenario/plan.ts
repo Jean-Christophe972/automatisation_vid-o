@@ -5,7 +5,8 @@ import { blinkAt, cleanWords, lerpPose, mouthAt, speak, VoiceData, VoiceWord } f
 import { Outfit } from "../engine/character/draw";
 import { EXPRESSIONS, mixExpr, OUTFITS, POSES, walkPose } from "../engine/character/presets";
 import { CAST } from "../engine/character/cast";
-import { ArmSpec, Expression, LegSpec, Pose, V } from "../engine/character/rig";
+import { WEAR } from "../engine/character/wear";
+import { ArmSpec, Expression, HandShape, LegSpec, Pose, V } from "../engine/character/rig";
 import { DECORS, DecorInfo, DecorLight } from "./decors";
 import { Action, CameraKey, Effect, Facing, Framing, Scenario, TimeRef } from "./types";
 
@@ -84,22 +85,44 @@ interface WalkPlan {
 
 type RAction = Action & { t: number; start: number; walk?: WalkPlan };
 
+/** un personnage animé : le principal (« main ») ou un autre (dialogues) */
+export interface ActorDef {
+  id: string;
+  outfit: string;
+  x?: number;
+  spot?: string;
+  pose?: string;
+  expression?: string;
+  facing?: Facing;
+}
+
+export interface ActorPlan {
+  def: ActorDef;
+  start: [number, number];
+  actions: RAction[];
+  blinks: number[];
+}
+
 export interface Resolved {
   sc: Scenario;
   decor: DecorInfo;
   mode: "day" | "night";
   light: DecorLight;
-  start: [number, number];
-  voices: Array<{ id: string; at: number; data: VoiceData; words: VoiceWord[]; volume: number }>;
-  actions: RAction[];
+  actors: ActorPlan[];
+  voices: Array<{ id: string; at: number; data: VoiceData; words: VoiceWord[]; volume: number; who: string }>;
   camera: Array<CameraKey & { t: number }>;
   effects: Array<Effect & { t: number }>;
-  blinks: number[];
 }
 
-/** position de départ du personnage : point nommé du décor ou x sur la voie par défaut */
-export const startOf = (sc: Scenario, decor: DecorInfo): [number, number] =>
-  sc.character.spot ? decor.spots[sc.character.spot] : [sc.character.x ?? 0, decor.laneZ];
+/** tous les personnages : le principal puis les autres */
+export const actorDefs = (sc: Scenario): ActorDef[] => [
+  { id: "main", outfit: sc.outfit ?? "base", ...sc.character },
+  ...(sc.others ?? []),
+];
+
+/** position de départ d'un personnage : point nommé du décor ou x sur la voie par défaut */
+export const startOf = (def: { x?: number; spot?: string }, decor: DecorInfo): [number, number] =>
+  def.spot ? decor.spots[def.spot] : [def.x ?? 0, decor.laneZ];
 
 export const resolveTime = (ref: TimeRef, sc: Scenario, voices: Record<string, VoiceData>): number => {
   if (typeof ref === "number") return ref;
@@ -130,54 +153,57 @@ const lead = (a: Action) => (a.do === "react" ? 0.15 : 0);
 export const resolveScenario = (sc: Scenario, voiceData: Record<string, VoiceData>): Resolved => {
   const decor = DECORS[sc.decor];
   const T = (r: TimeRef) => resolveTime(r, sc, voiceData);
-  const actions: RAction[] = sc.actions
+  const all: RAction[] = sc.actions
     .map((a) => ({ ...a, t: T(a.at) }))
     .map((a) => ({ ...a, start: a.t - lead(a) }))
     .sort((a, b) => a.start - b.start);
-  // position de départ et trajets de marche, dans l'ordre
-  const start = startOf(sc, decor);
-  let [x, z] = start;
-  for (const a of actions) {
-    if (a.do !== "walk") continue;
-    const [tx, tz] = typeof a.to === "string" ? decor.spots[a.to] : [a.to, z];
-    const D = Math.max(0.01, Math.hypot(tx - x, tz - z));
-    const v = a.speed ?? 0.95;
-    const ta = Math.min(0.35, D / v / 3);
-    const td = Math.min(0.9, D / v / 2);
-    const dur = D / v + ta / 2 + td / 2;
-    a.walk = { t0: a.t, t1: a.t + dur, x0: x, x1: tx, z0: z, z1: tz, D, dir: tx >= x ? 1 : -1, v, ta, td, phase0: STOP_PHASE - ((D / DIST_PER_CYCLE) % 1) };
-    x = tx;
-    z = tz;
-  }
-  const voices = sc.voices.map((v) => ({ id: v.id, at: v.at, data: voiceData[v.id], words: cleanWords(voiceData[v.id].words), volume: v.volume ?? 1 }));
-  // clignements automatiques toutes les ~3 s (pas pendant une réaction)
-  const blinks: number[] = [];
-  const reacts = actions.filter((a) => a.do === "react").map((a) => a.t);
-  let b = 1.2;
-  let i = 0;
-  while (b < sc.duration - 0.3) {
-    if (!reacts.some((r) => Math.abs(r - b) < 0.45)) blinks.push(b);
-    b += 2.6 + ((Math.sin(++i * 12.9898) * 43758.5453) % 1 + 1) % 1;
-  }
-  actions.filter((a) => a.do === "blink").forEach((a) => blinks.push(a.t));
+  const actors = actorDefs(sc).map((def, ai): ActorPlan => {
+    const actions = all.filter((a) => (a.who ?? "main") === def.id);
+    // position de départ et trajets de marche, dans l'ordre
+    const start = startOf(def, decor);
+    let [x, z] = start;
+    for (const a of actions) {
+      if (a.do !== "walk") continue;
+      const [tx, tz] = typeof a.to === "string" ? decor.spots[a.to] : [a.to, z];
+      const D = Math.max(0.01, Math.hypot(tx - x, tz - z));
+      const v = a.speed ?? 0.95;
+      const ta = Math.min(0.35, D / v / 3);
+      const td = Math.min(0.9, D / v / 2);
+      const dur = D / v + ta / 2 + td / 2;
+      a.walk = { t0: a.t, t1: a.t + dur, x0: x, x1: tx, z0: z, z1: tz, D, dir: tx >= x ? 1 : -1, v, ta, td, phase0: STOP_PHASE - ((D / DIST_PER_CYCLE) % 1) };
+      x = tx;
+      z = tz;
+    }
+    // clignements automatiques toutes les ~3 s (pas pendant une réaction), décalés d'un personnage à l'autre
+    const blinks: number[] = [];
+    const reacts = actions.filter((a) => a.do === "react").map((a) => a.t);
+    let b = 1.2 + ai * 0.9;
+    let i = ai * 7;
+    while (b < sc.duration - 0.3) {
+      if (!reacts.some((r) => Math.abs(r - b) < 0.45)) blinks.push(b);
+      b += 2.6 + ((Math.sin(++i * 12.9898) * 43758.5453) % 1 + 1) % 1;
+    }
+    actions.filter((a) => a.do === "blink").forEach((a) => blinks.push(a.t));
+    return { def, start, actions, blinks: blinks.sort((p, q) => p - q) };
+  });
+  const voices = sc.voices.map((v) => ({ id: v.id, at: v.at, data: voiceData[v.id], words: cleanWords(voiceData[v.id].words), volume: v.volume ?? 1, who: v.who ?? "main" }));
   const mode = sc.time ?? "day";
   return {
     sc,
     decor,
     mode,
     light: (decor.light[mode] ?? decor.light.day)!,
-    start,
+    actors,
     voices,
-    actions,
     camera: sc.camera.map((c) => ({ ...c, t: T(c.at) })).sort((a, b) => a.t - b.t),
     effects: (sc.effects ?? []).map((e) => ({ ...e, t: T(e.at) })),
-    blinks: blinks.sort((p, q) => p - q),
   };
 };
 
 // ---------- personnage à l'instant t ----------
 
 export interface CharState {
+  id: string;
   x: number;
   z: number;
   pose: Pose;
@@ -185,16 +211,19 @@ export interface CharState {
   outfit: Outfit;
 }
 
-export const characterAt = (R: Resolved, t: number): CharState => {
-  const c = R.sc.character;
+export const characterAt = (R: Resolved, t: number, id = "main"): CharState => {
+  const A = R.actors.find((a) => a.def.id === id) ?? R.actors[0];
+  const c = A.def;
   const startFacing: Facing = c.facing ?? "camera";
   let p: Pose = named(c.pose ?? "debout");
   if (startFacing !== "camera") p = withFacing(p, startFacing);
-  let [x, z] = R.start;
+  let [x, z] = A.start;
   let walking = false;
-  let outfitName = R.sc.outfit ?? "base";
+  let outfitName = c.outfit;
+  const holds: { left?: string | null; right?: string | null } = {};
+  let wears: string[] = [];
 
-  for (const a of R.actions) {
+  for (const a of A.actions) {
     if (a.start > t) break;
     switch (a.do) {
       case "walk": {
@@ -265,24 +294,33 @@ export const characterAt = (R: Resolved, t: number): CharState => {
       case "outfit":
         outfitName = a.outfit;
         break;
+      case "hold":
+        holds[a.hand] = a.item;
+        break;
+      case "wear":
+        wears = a.item === null ? [] : [...wears.filter((w) => w !== a.item), a.item];
+        break;
       default:
         break;
     }
   }
+  // objets tenus : remplacent la main du côté demandé (left = bras A, à gauche de l'écran)
+  if (holds.left !== undefined) p = { ...p, armA: { ...p.armA, hand: (holds.left ?? "relaxed") as HandShape } };
+  if (holds.right !== undefined) p = { ...p, armB: { ...p.armB, hand: (holds.right ?? "relaxed") as HandShape } };
   if (!walking) {
-    const br = Math.sin(t * 2.4);
+    const br = Math.sin(t * 2.4 + (id === "main" ? 0 : 1.7));
     p = { ...p, pelvis: [p.pelvis[0], p.pelvis[1] + br * 0.5], torso: p.torso + br * 0.6 };
   }
 
   // ----- expression -----
   let e: Expression = (EXPRESSIONS as Record<string, Expression>)[c.expression ?? "neutre"];
-  for (const a of R.actions) {
+  for (const a of A.actions) {
     if (a.start > t) break;
     if (a.do === "expression") e = mixExpr(e, (EXPRESSIONS as Record<string, Expression>)[a.expression], ease(t, a.t, a.t + (a.dur ?? 0.15)));
   }
   // regard : devant lui quand il est de trois quarts, vers nous de face ; « look » explicite par-dessus
   e = { ...e, look: [clamp(e.look[0] + p.turn * 0.45, -1, 1), e.look[1]] };
-  for (const a of R.actions) {
+  for (const a of A.actions) {
     if (a.start > t) break;
     if (a.do === "look") {
       const k = ease(t, a.t, a.t + (a.dur ?? 0.2));
@@ -290,12 +328,13 @@ export const characterAt = (R: Resolved, t: number): CharState => {
     }
   }
   for (const v of R.voices) {
-    if (t >= v.at && t <= v.at + v.data.duration + 0.1) e = speak(e, mouthAt(v.data, t - v.at));
+    if (v.who === id && t >= v.at && t <= v.at + v.data.duration + 0.1) e = speak(e, mouthAt(v.data, t - v.at));
   }
-  const b = blinkAt(t, R.blinks);
+  const b = blinkAt(t, A.blinks);
   if (b < 1 && e.eyeMode === "open") e = b < 0.12 ? { ...e, eyeMode: "closed" } : { ...e, eyeOpen: e.eyeOpen * b };
 
-  return { x, z, pose: p, expr: e, outfit: ({ ...CAST, ...OUTFITS } as Record<string, Outfit>)[outfitName] };
+  const base = ({ ...CAST, ...OUTFITS } as Record<string, Outfit>)[outfitName];
+  return { id, x, z, pose: p, expr: e, outfit: wears.reduce((o, w) => WEAR[w]?.(o) ?? o, base) };
 };
 
 // ---------- caméra ----------
@@ -322,17 +361,23 @@ const framePose = (R: Resolved, key: CameraKey, charX: number, charZ: number): C
 
 const lerp3 = (a: [number, number, number], b: [number, number, number], u: number): [number, number, number] => [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u];
 
-export const cameraAt = (R: Resolved, t: number, charX: number, charZ: number = R.decor.laneZ): CameraPose => {
+export const cameraAt = (R: Resolved, t: number, posOf: (who: string) => [number, number]): CameraPose => {
   const keys = R.camera;
   let i = 0;
   while (i + 1 < keys.length && keys[i + 1].t <= t) i++;
   const k0 = keys[i];
   const k1 = keys[i + 1];
-  let pose = framePose(R, k0, charX, charZ);
+  const aim = (k: CameraKey): [number, number] => {
+    const a = posOf(k.who ?? "main");
+    if (!k.with) return a;
+    const b = posOf(k.with);
+    return [(a[0] + b[0]) / 2, Math.max(a[1], b[1])];
+  };
+  let pose = framePose(R, k0, ...aim(k0));
   if (k1 && k1.ease !== "cut") {
     const e = k1.ease === "fast" ? Easing.inOut(Easing.cubic) : Easing.inOut(Easing.sin);
     const u = ease(t, k0.t, k1.t, e);
-    const p1 = framePose(R, k1, charX, charZ);
+    const p1 = framePose(R, k1, ...aim(k1));
     pose = { position: lerp3(pose.position, p1.position, u), target: lerp3(pose.target, p1.target, u), fov: pose.fov + (p1.fov - pose.fov) * u };
   }
   // effets de caméra

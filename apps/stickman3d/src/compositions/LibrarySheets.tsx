@@ -6,6 +6,7 @@ import { EXPRESSIONS, mixExpr, OUTFITS, POSES, walkPose } from "../engine/charac
 import { speak } from "../engine/character/anim";
 import { Expression, Pose, V } from "../engine/character/rig";
 import { CAST } from "../engine/character/cast";
+import { WEAR } from "../engine/character/wear";
 
 const uri = (svg: string) => `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
 const FONT = "Avenir Next, Futura, sans-serif";
@@ -147,6 +148,40 @@ export const CastSheet: React.FC = () => (
     <Grid cols={6}>
       {CAST_LIST.map(([label, outfit, pose, expr]) => (
         <Fig key={label} label={label} outfit={outfit} pose={pose} expr={expr} S={2.55} box={{ x0: -62, x1: 62, y0: -3, y1: 188 }} w={300} h={500} />
+      ))}
+    </Grid>
+  </Sheet>
+);
+
+// ---------- accessoires ----------
+const withHand = (pose: Pose, arm: Pose["armB"]): Pose => ({ ...pose, armB: arm });
+const SHOW = (hand: HandShapeName, handAngle = 0): Pose => withHand(POSES.debout, { target: [16, -15], bend: -1, hand, handAngle, thumb: 1 });
+const UPRIGHT = (hand: HandShapeName): Pose => withHand(POSES.debout, { target: [13, -19], bend: -1, hand, handAngle: 40 });
+const HANG = (hand: HandShapeName): Pose => withHand(POSES.debout, { target: [6, -41], bend: 1, hand });
+type HandShapeName = NonNullable<Pose["armB"]["hand"]>;
+
+const ACC_LIST: Array<[string, Pose, Expression, Outfit?]> = [
+  ["Téléphone", POSES.regarderTelephone, { ...N, look: [0, -0.8] }],
+  ["Liasse de billets", POSES.compterBillets, EXPRESSIONS.sourireEnCoin],
+  ["Carte bancaire", SHOW("card", 10), EXPRESSIONS.malice],
+  ["Ticket de loto", SHOW("ticket", 10), EXPRESSIONS.surprise],
+  ["Clés de voiture", HANG("keys"), EXPRESSIONS.fierte],
+  ["Verre (champagne)", UPRIGHT("glass"), EXPRESSIONS.joie],
+  ["Café", UPRIGHT("coffee"), EXPRESSIONS.fatigue],
+  ["Valise", HANG("suitcase"), N],
+  ["Sac de luxe", HANG("bag"), EXPRESSIONS.fierte],
+  ["Lunettes de soleil", POSES.pouce, EXPRESSIONS.sourireEnCoin, WEAR.lunettesSoleil(OUTFITS.base)],
+  ["Casquette", POSES.debout, EXPRESSIONS.joie, WEAR.casquette(OUTFITS.base)],
+  ["Couronne", POSES.victoire, EXPRESSIONS.fierte, WEAR.couronne(OUTFITS.base)],
+  ["Costume", POSES.debout, EXPRESSIONS.malice, WEAR.costume(OUTFITS.base)],
+  ["Cravate", POSES.debout, N, WEAR.cravate(OUTFITS.base)],
+];
+
+export const AccessoriesSheet: React.FC = () => (
+  <Sheet title="Accessoires (14) · tenus en main ou portés">
+    <Grid cols={7}>
+      {ACC_LIST.map(([label, pose, expr, outfit]) => (
+        <Fig key={label} label={label} pose={pose} expr={expr} outfit={outfit} S={2.25} box={{ x0: -55, x1: 60, y0: -3, y1: 186 }} w={262} h={440} />
       ))}
     </Grid>
   </Sheet>

@@ -29,7 +29,9 @@ export const BODY = {
   leg: [10.6, 9] as [number, number],
 };
 
-export type HandShape = "relaxed" | "open" | "fist" | "point" | "pointViewer" | "hidden" | "thumbUp" | "phone" | "bills";
+export type HandShape = "relaxed" | "open" | "fist" | "point" | "pointViewer" | "hidden" | "thumbUp" | "phone" | "bills"
+  // objets tenus (bibliothèque étape 2)
+  | "card" | "ticket" | "keys" | "glass" | "coffee" | "suitcase" | "bag";
 
 export interface ArmSpec {
   /** position du poignet, relative à l'épaule, dans le repère du torse (cm) */

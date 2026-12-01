@@ -8,6 +8,7 @@ import { Character3D } from "../engine/character/Character3D";
 import { FinishPass } from "../engine/finish/FinishPass";
 import { SetView } from "../engine/scenes/SetView";
 import { cameraAt, characterAt, flashAt, FPS, resolveScenario } from "../scenario/plan";
+import { drawEffects, EffectsOverlay } from "../engine/effects/Overlay";
 import { characterOrder } from "../scenario/decors";
 import { CAST } from "../engine/character/cast";
 import { EXPRESSIONS, POSES } from "../engine/character/presets";
@@ -37,8 +38,28 @@ export const ScenarioVideo: React.FC<ScenarioProps> = (props) => {
   const { width, height } = useVideoConfig();
   const R = useMemo(() => resolveScenario(props, props._voices ?? {}), [props]);
   const t = frame / FPS;
-  const ch = characterAt(R, t);
-  const cam = cameraAt(R, t, ch.x, ch.z);
+  // tous les personnages animés (le principal, puis les autres)
+  const states = R.actors.map((a) => characterAt(R, t, a.def.id));
+  const posOf = (who: string): [number, number] => {
+    const c = states.find((x) => x.id === who) ?? states[0];
+    return [c.x, c.z];
+  };
+  const cam = cameraAt(R, t, posOf);
+  // effets : la tête de chaque personnage, en coordonnées du monde
+  const headOf = (who: string): [number, number, number] => {
+    const c = states.find((x) => x.id === who) ?? states[0];
+    const floor = R.decor.floorAt?.(c.x, c.z) ?? 0;
+    const h = (c.outfit.shape?.height ?? 1) * (c.pose.pelvis[1] + 67) / 100;
+    return [c.x, floor + h, c.z];
+  };
+  const fxSvg = drawEffects(
+    R.effects.filter((e) => !["punch", "shake", "flash"].includes(e.type)).map((e) => ({ ...e, head: headOf(e.who ?? "main") })),
+    t,
+    cam,
+    width,
+    height,
+    FPS,
+  );
   const clear = R.decor.clear[R.mode] ?? "#000000";
   const flash = flashAt(R, t);
   return (
@@ -46,7 +67,21 @@ export const ScenarioVideo: React.FC<ScenarioProps> = (props) => {
       <ThreeCanvas width={width} height={height} flat linear gl={{ antialias: true, preserveDrawingBuffer: true }} onCreated={({ gl }) => gl.setClearColor(clear)}>
         <CameraRig pose={cam} />
         <SetView layers={R.decor.layers} mode={R.mode} cameraZ={cam.position[2]} />
-        <Character3D at={[ch.x, ch.z]} y={R.decor.floorAt?.(ch.x, ch.z) ?? 0} pose={ch.pose} expr={ch.expr} outfit={ch.outfit} light={R.light} order={characterOrder(R.decor.layers, ch.z)} shadowDir={R.light.shadowDir} shadowStrength={R.light.shadowStrength} seed={`b${Math.floor(frame / 4)}`} />
+        {states.map((ch) => (
+          <Character3D
+            key={ch.id}
+            at={[ch.x, ch.z]}
+            y={R.decor.floorAt?.(ch.x, ch.z) ?? 0}
+            pose={ch.pose}
+            expr={ch.expr}
+            outfit={ch.outfit}
+            light={R.light}
+            order={characterOrder(R.decor.layers, ch.z)}
+            shadowDir={R.light.shadowDir}
+            shadowStrength={R.light.shadowStrength}
+            seed={`${ch.id}b${Math.floor(frame / 4)}`}
+          />
+        ))}
         {(R.decor.extras?.[R.mode] ?? []).map((e, i) => (
           <Character3D
             key={`extra${i}`}
@@ -69,6 +104,7 @@ export const ScenarioVideo: React.FC<ScenarioProps> = (props) => {
           <Audio src={staticFile(`voice/${v.id}.mp3`)} volume={v.volume} />
         </Sequence>
       ))}
+      <EffectsOverlay svg={fxSvg} />
       {props.captions?.hide ? null : R.voices.map((v) => <Captions key={v.id} words={v.words} start={Math.round(v.at * FPS)} y={props.captions?.y ?? 300} />)}
       {flash > 0 ? <AbsoluteFill style={{ backgroundColor: "#fffaf0", opacity: flash }} /> : null}
     </AbsoluteFill>

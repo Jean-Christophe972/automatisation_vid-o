@@ -105,12 +105,8 @@
       ]
     },
     "outfit": {
-      "enum": [
-        "base",
-        "casquette",
-        "lunettes",
-        "bureau"
-      ]
+      "type": "string",
+      "description": "base, casquette, lunettes, bureau ou un personnage de la distribution"
     }
   },
   "properties": {
@@ -133,7 +129,7 @@
       "maximum": 180
     },
     "outfit": {
-      "$ref": "#/$defs/outfit"
+      "type": "string"
     },
     "voices": {
       "type": "array",
@@ -162,6 +158,13 @@
             "type": "number",
             "minimum": 0,
             "maximum": 1
+          },
+          "who": {
+            "type": "string"
+          },
+          "voice": {
+            "type": "string",
+            "description": "identifiant de voix ElevenLabs (défaut : Hugo)"
           }
         }
       }
@@ -212,7 +215,9 @@
               "jab",
               "blink",
               "look",
-              "outfit"
+              "outfit",
+              "hold",
+              "wear"
             ]
           },
           "to": {
@@ -255,6 +260,19 @@
           "dur": {
             "type": "number",
             "minimum": 0
+          },
+          "who": {
+            "type": "string",
+            "description": "personnage concerné : main (défaut) ou l'id d'un personnage de others"
+          },
+          "hand": {
+            "enum": [
+              "left",
+              "right"
+            ]
+          },
+          "item": {
+            "description": "hold : phone, bills, card, ticket, keys, glass, coffee, suitcase, bag (null = main vide) ; wear : couronne, lunettesSoleil, lunettes, casquette, cravate, costume (null = tout retirer)"
           }
         }
       }
@@ -290,6 +308,13 @@
           },
           "offsetX": {
             "type": "number"
+          },
+          "who": {
+            "type": "string"
+          },
+          "with": {
+            "type": "string",
+            "description": "plan à deux : vise entre who et ce personnage"
           }
         }
       }
@@ -311,7 +336,13 @@
             "enum": [
               "punch",
               "shake",
-              "flash"
+              "flash",
+              "money",
+              "confetti",
+              "sparks",
+              "thought",
+              "speedlines",
+              "symbol"
             ]
           },
           "dur": {
@@ -319,6 +350,13 @@
           },
           "amount": {
             "type": "number"
+          },
+          "item": {
+            "type": "string",
+            "description": "thought : argent, coeur, question, idee ; symbol : exclamation, question, coeur, colere, idee"
+          },
+          "who": {
+            "type": "string"
           }
         }
       }
@@ -340,6 +378,44 @@
         "day",
         "night"
       ]
+    },
+    "others": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "outfit"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "outfit": {
+            "type": "string"
+          },
+          "x": {
+            "type": "number"
+          },
+          "spot": {
+            "type": "string"
+          },
+          "pose": {
+            "type": "string"
+          },
+          "expression": {
+            "type": "string"
+          },
+          "facing": {
+            "enum": [
+              "camera",
+              "left",
+              "right"
+            ]
+          }
+        }
+      }
     }
   }
 }

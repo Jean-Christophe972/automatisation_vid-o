@@ -397,6 +397,83 @@ export const drawCharacter = (s: Svg, o: DrawOpts) => {
       }
       part(ellV(H(2.6, 0.4), 4.0 * hs, 4.6 * hs, rot([1, 0], ang), rot([0, th], ang), 20), `palm${id}`);
       part(tube([H(3.6, 3.6), H(8.2, 3.2)], () => 2.6 * hs).poly, `grip${id}`);
+    } else if (shape === "card" || shape === "ticket") {
+      // carte bancaire ou ticket de loto, pincé entre le pouce et les doigts
+      // objets grossis ×1,5 : lisibles à l'échelle du personnage (exagération de dessin animé)
+      const L0 = 3;
+      const len = (shape === "card" ? 9 : 12) * 1.5;
+      const wid = (shape === "card" ? 5.6 : 7.4) * 1.5;
+      const it = Hp([[L0, -wid / 2], [L0 + len, -wid / 2], [L0 + len, wid / 2], [L0, wid / 2]]);
+      const ip = Tp(it);
+      s.shape(ip, { seed: `${seed}${shape}${id}`, fill: shape === "card" ? "#3a55bf" : "#f6f1e3", noLine: true, cut: 0.2, misreg: 0.5 });
+      s.clipped(ip, () => {
+        if (shape === "card") {
+          s.fill(Tp(Hp([[L0, -wid / 2 + 1.2], [L0 + len, -wid / 2 + 1.2], [L0 + len, -wid / 2 + 2.2], [L0, -wid / 2 + 2.2]])), "#2b3f8f");
+          s.fill(Tp(Hp([[L0 + 8.4, 0.4], [L0 + 10.8, 0.4], [L0 + 10.8, 2.4], [L0 + 8.4, 2.4]])), "#e9b94f");
+          s.fill(Tp(Hp([[L0, wid / 2 - 0.8], [L0 + len, wid / 2 - 0.8], [L0 + len, wid / 2], [L0, wid / 2]])), "#e9b94f", 0.8);
+        } else {
+          for (let gx = 0; gx < 4; gx++)
+            for (let gy = 0; gy < 3; gy++) {
+              const bx = L0 + 2.1 + gx * 3.75;
+              const by = -wid / 2 + 1.8 + gy * 2.85;
+              s.outline(Tp(Hp([[bx, by], [bx + 2.5, by], [bx + 2.5, by + 2], [bx, by + 2]])), { seed: `${seed}tk${id}${gx}${gy}`, w: LW.fine * 0.7, color: "#cc4431", lineOpacity: 0.8 });
+              if ((gx * 3 + gy) % 4 === 1) s.stroke(Tp(Hp([[bx + 0.3, by + 0.3], [bx + 2.2, by + 1.7]])), { w: LW.fine, seed: `${seed}tx${id}${gx}${gy}`, color: INK });
+            }
+        }
+      });
+      s.outline(ip, { seed: `${seed}${shape}O${id}`, w: LW.body * 0.7 });
+      part(ellV(H(2.6, 0.4), 4.0 * hs, 4.6 * hs, rot([1, 0], ang), rot([0, th], ang), 20), `palm${id}`);
+      part(tube([H(3.6, 3.6), H(7.4, 2.6)], () => 2.6 * hs).poly, `grip${id}`);
+    } else if (shape === "glass" || shape === "coffee" || shape === "suitcase" || shape === "bag" || shape === "keys") {
+      // objets tenus droits (verre, café) ou qui pendent (valise, sac, clés) : dessinés à la verticale du poing
+      const fc = H(4.6, 0);
+      const big = shape === "glass" || shape === "coffee" || shape === "keys" ? 1.5 : 1;
+      const at = (x: number, y: number): V => add(fc, [x * hs * big, y * hs * big]);
+      const ink = (pts: V[], fill: string, key: string, w = LW.body * 0.8, smooth = false) => {
+        const pp = Tp(pts);
+        s.shape(pp, { seed: `${seed}${key}${id}`, fill, noLine: true, smooth, cut: 0.3, misreg: 0.6 });
+        // moitié côté ombre (opposée à la lumière du décor)
+        const sx = TO_SHADE[0] > 0 ? 1 : -1;
+        s.clipped(pp, () => shadeFill(Tp([at(sx * 1, 60), at(sx * 60, 60), at(sx * 60, -60), at(sx * 1, -60)]), 0.35));
+        s.outline(pp, { seed: `${seed}${key}O${id}`, w, smooth });
+      };
+      if (shape === "glass") {
+        // flûte de champagne : pied tenu dans le poing
+        s.stroke(Tp([at(0, -3), at(0, 11)]), { w: LW.fine * 1.6, seed: `${seed}stem${id}`, color: "#cfe6f2" });
+        ink([at(-2.6, 26), at(2.6, 26), at(2.0, 14), at(0, 11), at(-2.0, 14)], "#d9eef7", "flute", LW.body * 0.6);
+        s.fill(Tp([at(-2.2, 23), at(2.2, 23), at(1.8, 14.5), at(0, 12), at(-1.8, 14.5)]), "#f1cf6a", 0.9);
+        [[0.5, 16], [-0.6, 19], [0.8, 21]].forEach(([bx, by], k) => s.fill(Tp(ellV(at(bx, by), 0.45, 0.45, [1, 0], [0, 1], 8)), "#fff6d0", 0.9));
+      } else if (shape === "coffee") {
+        ink([at(-4.2, 9), at(4.2, 9), at(3.2, -6), at(-3.2, -6)], "#f4ecdb", "cupC");
+        ink([at(-3.9, 4), at(3.9, 4), at(3.5, -1.5), at(-3.5, -1.5)], "#b97a45", "sleeve", LW.fine * 1.4);
+        ink([at(-4.7, 11.2), at(4.7, 11.2), at(4.5, 9), at(-4.5, 9)], "#e9e2d4", "lid", LW.fine * 1.6);
+      } else if (shape === "suitcase") {
+        s.stroke(Tp([at(-4, -2), at(-4, 1.5), at(4, 1.5), at(4, -2)]), { w: LW.body, seed: `${seed}handle${id}`, color: "#3a2418" });
+        ink([at(-21, -3), at(21, -3), at(21, -36), at(-21, -36)], "#9a5a34", "case", LW.body);
+        [-12, 12].forEach((sx, k) => ink([at(sx - 1.6, -3), at(sx + 1.6, -3), at(sx + 1.6, -36), at(sx - 1.6, -36)], "#6e3f24", `strap${k}`, LW.fine * 1.4));
+        [-13, 11].forEach((sx, k) => ink([at(sx, -12), at(sx + 2.4, -12), at(sx + 2.4, -15), at(sx, -15)], "#e9b94f", `buckle${k}`, LW.fine * 1.2));
+      } else if (shape === "bag") {
+        s.stroke(Tp([at(-7, -13), at(-6, -2), at(0, 2), at(6, -2), at(7, -13)]), { w: LW.body * 0.9, seed: `${seed}bagH${id}`, color: "#5a1f28" });
+        const bag = [at(-11, -13), at(11, -13), at(14, -34), at(-14, -34)];
+        ink(bag, "#8f2d3a", "bag", LW.body);
+        s.clipped(Tp(bag), () => {
+          for (let k = -3; k <= 3; k++) {
+            s.stroke(Tp([at(k * 6 - 10, -13), at(k * 6 + 10, -34)]), { w: LW.fine, seed: `${seed}q1${id}${k}`, color: "#6e1f2b", opacity: 0.8 });
+            s.stroke(Tp([at(k * 6 + 10, -13), at(k * 6 - 10, -34)]), { w: LW.fine, seed: `${seed}q2${id}${k}`, color: "#6e1f2b", opacity: 0.8 });
+          }
+        });
+        ink([at(-2.4, -14), at(2.4, -14), at(2.4, -18), at(-2.4, -18)], "#e9b94f", "clasp", LW.fine * 1.3);
+      } else {
+        // clés de voiture : anneau, deux clés, boîtier (sans logo)
+        s.outline(Tp(ellV(at(0, -5.5), 2.2, 2.2, [1, 0], [0, 1], 14)), { seed: `${seed}ring${id}`, w: LW.fine * 1.6, smooth: true, color: "#8a90a6" });
+        ink([at(-1.2, -7.5), at(0.2, -7.5), at(0.4, -15), at(-1.0, -15)], "#c9ced9", "key1", LW.fine * 1.3);
+        ink([at(0.8, -7.2), at(2.4, -7.6), at(4.6, -13.5), at(3.2, -14)], "#e9b94f", "key2", LW.fine * 1.3);
+        ink([at(-5.6, -7.4), at(-1.8, -7.4), at(-1.6, -14.5), at(-5.8, -14.5)], "#2c2a33", "fob", LW.fine * 1.5, true);
+        [-11, -13].forEach((y, k) => s.fill(Tp(ellV(at(-3.7, y + 2), 0.8, 0.6, [1, 0], [0, 1], 8)), "#8a90a6"));
+      }
+      part(ellV(H(4.6, 0), 4.9 * hs, 4.5 * hs, rot([1, 0], ang), rot([0, th], ang), 22), `fist${id}`);
+      line([[7.6, -1.2], [9.2, -0.2]], `k1${id}`);
+      line([[7.4, 1.4], [9.0, 2.2]], `k2${id}`);
     } else if (shape === "pointViewer") {
       // index pointé vers la caméra : poing, puis doigt en raccourci dont le bout (plus proche) est plus gros
       part(ellV(H(4.2, 0.6), 5.2 * hs, 4.8 * hs, rot([1, 0], ang), rot([0, th], ang), 24), `fist${id}`);

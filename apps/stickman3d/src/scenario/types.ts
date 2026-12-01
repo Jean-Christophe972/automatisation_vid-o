@@ -12,11 +12,15 @@ export interface VoiceLine {
   /** début de la réplique (s) */
   at: number;
   volume?: number;
+  /** qui parle (synchro des lèvres) : "main" (défaut) ou l'id d'un autre personnage */
+  who?: string;
+  /** voix ElevenLabs (identifiant) ; défaut : la voix du compte (Hugo) */
+  voice?: string;
 }
 
 export type Facing = "camera" | "left" | "right";
 
-export type Action =
+export type Action = (
   /** marche jusqu'à x (m), pieds verrouillés ; s'arrête de lui-même en fin de trajet */
   | { at: TimeRef; do: "walk"; to: number | string; speed?: number }
   /** se tourne (camera = face à nous ; left/right = de trois quarts) */
@@ -32,7 +36,15 @@ export type Action =
   /** direction du regard, x et y entre -1 et 1 */
   | { at: TimeRef; do: "look"; look: [number, number]; dur?: number }
   /** change de tenue (calques) */
-  | { at: TimeRef; do: "outfit"; outfit: string };
+  | { at: TimeRef; do: "outfit"; outfit: string }
+  /** prend un objet dans une main (left/right = côté de l'écran) ; item null = main vide */
+  | { at: TimeRef; do: "hold"; hand: "left" | "right"; item: string | null }
+  /** enfile un accessoire (couronne, lunettesSoleil, lunettes, casquette, cravate, costume) ; item null = les retire tous */
+  | { at: TimeRef; do: "wear"; item: string | null }
+) & {
+  /** personnage concerné : "main" (défaut) ou l'id d'un personnage de « others » */
+  who?: string;
+};
 
 export type Framing = "wide" | "medium" | "close" | "face";
 
@@ -44,14 +56,38 @@ export interface CameraKey {
   ease?: "smooth" | "fast" | "cut";
   /** décalage latéral de la caméra (m), pour varier les angles */
   offsetX?: number;
+  /** personnage suivi par ce cadrage (défaut : main) */
+  who?: string;
+  /** plan à deux : la caméra vise entre « who » et ce personnage */
+  with?: string;
 }
 
 export interface Effect {
   at: TimeRef;
-  /** punch : zoom sec qui tient puis relâche ; shake : secousse ; flash : éclair blanc */
-  type: "punch" | "shake" | "flash";
+  /**
+   * punch : zoom sec qui tient puis relâche ; shake : secousse ; flash : éclair blanc ;
+   * money : pluie de billets ; confetti ; sparks : étincelles de choc autour de la tête ;
+   * thought : bulle de pensée (item : argent, coeur, question, idee) ; speedlines : lignes de vitesse ;
+   * symbol : petit symbole au-dessus de la tête (item : exclamation, question, coeur, colere, idee)
+   */
+  type: "punch" | "shake" | "flash" | "money" | "confetti" | "sparks" | "thought" | "speedlines" | "symbol";
   dur?: number;
   amount?: number;
+  item?: string;
+  /** personnage concerné (effets placés sur la tête) */
+  who?: string;
+}
+
+/** autre personnage animé de la scène (même format que character, avec un id et un personnage de la distribution) */
+export interface Actor {
+  id: string;
+  /** personnage de la distribution (crush, ami, patron…) ou tenue */
+  outfit: string;
+  x?: number;
+  spot?: string;
+  pose?: string;
+  expression?: string;
+  facing?: Facing;
 }
 
 export interface Scenario {
@@ -65,6 +101,8 @@ export interface Scenario {
   time?: "day" | "night";
   /** position de départ : x (m) ou un point nommé du décor (spot) */
   character: { x?: number; spot?: string; pose?: string; expression?: string; facing?: Facing };
+  /** autres personnages animés (dialogues) */
+  others?: Actor[];
   actions: Action[];
   camera: CameraKey[];
   effects?: Effect[];

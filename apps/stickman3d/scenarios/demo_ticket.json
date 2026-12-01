@@ -1,0 +1,301 @@
+{
+  "id": "demo_ticket",
+  "decor": "salon",
+  "duration": 8.5,
+  "voices": [
+    {
+      "id": "demo_ami",
+      "who": "ami",
+      "voice": "mvhJVdVoTWVUtL4keT7W",
+      "text": "Alors, t'as vérifié ton ticket ?",
+      "at": 0.4
+    },
+    {
+      "id": "demo_heros",
+      "text": "Attends… J'ai gagné ! J'AI GAGNÉ !",
+      "at": 2.6
+    }
+  ],
+  "character": {
+    "spot": "centre",
+    "pose": "debout",
+    "expression": "neutre",
+    "facing": "camera"
+  },
+  "others": [
+    {
+      "id": "ami",
+      "outfit": "ami",
+      "pose": "debout",
+      "expression": "sourireEnCoin",
+      "facing": "left",
+      "x": 1.2
+    }
+  ],
+  "actions": [
+    {
+      "at": 0,
+      "do": "hold",
+      "hand": "right",
+      "item": "ticket"
+    },
+    {
+      "at": 0,
+      "do": "pose",
+      "pose": "debout",
+      "dur": 0.1
+    },
+    {
+      "at": 1.9,
+      "do": "look",
+      "look": [
+        0.6,
+        -0.5
+      ],
+      "dur": 0.2
+    },
+    {
+      "at": {
+        "word": "gagné",
+        "voice": "demo_heros"
+      },
+      "do": "pose",
+      "pose": "surpris",
+      "dur": 0.15
+    },
+    {
+      "at": {
+        "word": "gagné",
+        "voice": "demo_heros"
+      },
+      "do": "react",
+      "kind": "surprise"
+    },
+    {
+      "at": {
+        "word": "gagné",
+        "voice": "demo_heros"
+      },
+      "do": "expression",
+      "expression": "chocExtreme",
+      "dur": 0.1
+    },
+    {
+      "at": {
+        "word": "gagné",
+        "voice": "demo_heros"
+      },
+      "do": "look",
+      "look": [
+        0,
+        0
+      ],
+      "dur": 0.1
+    },
+    {
+      "at": {
+        "word": "gagné",
+        "voice": "demo_heros",
+        "nth": 2
+      },
+      "do": "pose",
+      "pose": "sautJoie",
+      "dur": 0.15
+    },
+    {
+      "at": {
+        "word": "gagné",
+        "voice": "demo_heros",
+        "nth": 2
+      },
+      "do": "react",
+      "kind": "jump"
+    },
+    {
+      "at": {
+        "word": "gagné",
+        "voice": "demo_heros",
+        "nth": 2
+      },
+      "do": "expression",
+      "expression": "larmesDeJoie",
+      "dur": 0.1
+    },
+    {
+      "at": {
+        "word": "gagné",
+        "voice": "demo_heros",
+        "nth": 2
+      },
+      "do": "hold",
+      "hand": "right",
+      "item": null
+    },
+    {
+      "who": "ami",
+      "at": {
+        "word": "gagné",
+        "voice": "demo_heros"
+      },
+      "do": "expression",
+      "expression": "chocExtreme",
+      "dur": 0.1
+    },
+    {
+      "who": "ami",
+      "at": {
+        "word": "gagné",
+        "voice": "demo_heros"
+      },
+      "do": "react",
+      "kind": "flinch"
+    },
+    {
+      "at": 6.2,
+      "do": "wear",
+      "item": "couronne"
+    },
+    {
+      "at": 6.2,
+      "do": "pose",
+      "pose": "victoire",
+      "spring": true
+    },
+    {
+      "at": 6.2,
+      "do": "expression",
+      "expression": "fierte",
+      "dur": 0.2
+    },
+    {
+      "who": "ami",
+      "at": 6.4,
+      "do": "expression",
+      "expression": "amoureux",
+      "dur": 0.2
+    },
+    {
+      "who": "ami",
+      "at": 6.4,
+      "do": "pose",
+      "pose": "applaudir",
+      "dur": 0.25
+    }
+  ],
+  "camera": [
+    {
+      "at": 0,
+      "framing": "medium",
+      "with": "ami"
+    },
+    {
+      "at": 1.9,
+      "framing": "close",
+      "ease": "cut"
+    },
+    {
+      "at": {
+        "word": "gagné",
+        "voice": "demo_heros"
+      },
+      "framing": "face",
+      "ease": "fast"
+    },
+    {
+      "at": {
+        "word": "gagné",
+        "voice": "demo_heros",
+        "nth": 2
+      },
+      "framing": "medium",
+      "ease": "cut",
+      "with": "ami"
+    },
+    {
+      "at": 6.2,
+      "framing": "wide",
+      "ease": "cut"
+    },
+    {
+      "at": 8.5,
+      "framing": "medium",
+      "with": "ami"
+    }
+  ],
+  "effects": [
+    {
+      "at": 1.95,
+      "type": "symbol",
+      "item": "question"
+    },
+    {
+      "at": {
+        "word": "gagné",
+        "voice": "demo_heros"
+      },
+      "type": "sparks"
+    },
+    {
+      "at": {
+        "word": "gagné",
+        "voice": "demo_heros"
+      },
+      "type": "punch",
+      "amount": 0.16,
+      "dur": 0.6
+    },
+    {
+      "at": {
+        "word": "gagné",
+        "voice": "demo_heros",
+        "nth": 2
+      },
+      "type": "flash"
+    },
+    {
+      "at": {
+        "word": "gagné",
+        "voice": "demo_heros",
+        "nth": 2
+      },
+      "type": "money",
+      "dur": 3
+    },
+    {
+      "at": {
+        "word": "gagné",
+        "voice": "demo_heros",
+        "nth": 2
+      },
+      "type": "speedlines",
+      "dur": 0.6
+    },
+    {
+      "at": {
+        "word": "gagné",
+        "voice": "demo_heros",
+        "nth": 2
+      },
+      "type": "shake",
+      "dur": 0.4
+    },
+    {
+      "who": "ami",
+      "at": 4.9,
+      "type": "thought",
+      "item": "argent",
+      "dur": 1.4
+    },
+    {
+      "at": 6.2,
+      "type": "confetti",
+      "dur": 2.3
+    },
+    {
+      "who": "ami",
+      "at": 6.5,
+      "type": "symbol",
+      "item": "coeur"
+    }
+  ]
+}

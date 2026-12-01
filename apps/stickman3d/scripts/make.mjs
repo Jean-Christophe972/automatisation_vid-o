@@ -24,7 +24,7 @@ for (const v of sc.voices ?? []) {
   const same = existsSync(json) && existsSync(mp3) && JSON.parse(readFileSync(json, "utf8")).text === v.text;
   if (!same) {
     console.log(`voix « ${v.id} » : génération…`);
-    execFileSync(process.execPath, [path.join(here, "voice.mjs"), v.id, v.text], { stdio: "inherit" });
+    execFileSync(process.execPath, [path.join(here, "voice.mjs"), v.id, v.text, ...(v.voice ? ["--voice", v.voice] : [])], { stdio: "inherit" });
   }
 }
 
