@@ -5,6 +5,7 @@ import { characterSvg, DrawOpts, Outfit } from "../engine/character/draw";
 import { EXPRESSIONS, mixExpr, OUTFITS, POSES, walkPose } from "../engine/character/presets";
 import { speak } from "../engine/character/anim";
 import { Expression, Pose, V } from "../engine/character/rig";
+import { CAST } from "../engine/character/cast";
 
 const uri = (svg: string) => `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
 const FONT = "Avenir Next, Futura, sans-serif";
@@ -122,6 +123,30 @@ export const ExpressionsSheet: React.FC = () => (
     <Grid cols={6} title="Mélanges et synchro des lèvres">
       {MIX_LIST.map(([label, expr]) => (
         <Fig key={label} label={label} pose={FRONT} expr={expr} S={3.1} box={BUST} w={300} h={340} />
+      ))}
+    </Grid>
+  </Sheet>
+);
+
+const CAST_LIST: Array<[string, Outfit, Pose, Expression]> = [
+  ["Héros", CAST.heros, POSES.debout, N],
+  ["La crush", CAST.crush, POSES.signeMain, EXPRESSIONS.joie],
+  ["Le meilleur ami", CAST.ami, POSES.pouce, EXPRESSIONS.sourireEnCoin],
+  ["Le patron", CAST.patron, POSES.brasCroises, EXPRESSIONS.colere],
+  ["Le parent", CAST.parent, POSES.haussement, EXPRESSIONS.triste],
+  ["Le guichetier", CAST.guichetier, POSES.attente, { ...EXPRESSIONS.malice, look: [0, 0] }],
+  ["Le riche arrogant", CAST.riche, POSES.pointe, EXPRESSIONS.fierte],
+  ["L'agent de sécurité", CAST.agent, POSES.brasCroises, EXPRESSIONS.sceptique],
+  ["Figurant 1", CAST.figurant1, POSES.regarderTelephone, { ...N, look: [0, -0.8] }],
+  ["Figurant 2", CAST.figurant2, POSES.telephoneOreille, EXPRESSIONS.joie],
+  ["Figurant 3", CAST.figurant3, POSES.debout, EXPRESSIONS.sceptique],
+];
+
+export const CastSheet: React.FC = () => (
+  <Sheet title="Personnages secondaires · même squelette, même trait">
+    <Grid cols={6}>
+      {CAST_LIST.map(([label, outfit, pose, expr]) => (
+        <Fig key={label} label={label} outfit={outfit} pose={pose} expr={expr} S={2.55} box={{ x0: -62, x1: 62, y0: -3, y1: 188 }} w={300} h={500} />
       ))}
     </Grid>
   </Sheet>

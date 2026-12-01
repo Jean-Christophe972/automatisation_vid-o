@@ -169,7 +169,9 @@ export const ik2 = (root: V, target: V, l1: number, l2: number, bend: number): {
   return { mid, end, angle: bendAngle };
 };
 
-export const solve = (pose: Pose): Solved => {
+/** shape.width : carrure (1 = héros) */
+export const solve = (pose: Pose, shape: { width?: number } = {}): Solved => {
+  const bw = shape.width ?? 1;
   const turn = clamp(pose.turn, -1, 1);
   const cosT = Math.cos((turn * Math.PI) / 2);
   const sinT = Math.sin((turn * Math.PI) / 2);
@@ -184,8 +186,8 @@ export const solve = (pose: Pose): Solved => {
   const sTilt = Math.sin((pose.shoulderTilt ?? 0) * DEG);
   const shrug = pose.shrug ?? 0;
   const hTilt = Math.sin((pose.hipTilt ?? 0) * DEG);
-  const shoulder = (side: -1 | 1): V => add(add(neck, mul(up, -6 + shrug + side * sTilt * BODY.shoulderHalf * wf)), mul(right, side * (BODY.shoulderHalf - 1.5) * wf + shift));
-  const hip = (side: -1 | 1): V => add(P, add(mul(right, side * BODY.hipHalf * (0.5 + 0.5 * cosT) + shift * 0.6), mul(up, side * hTilt * BODY.hipHalf * 1.6)));
+  const shoulder = (side: -1 | 1): V => add(add(neck, mul(up, -6 + shrug + side * sTilt * BODY.shoulderHalf * wf)), mul(right, side * (BODY.shoulderHalf * bw - 1.5) * wf + shift));
+  const hip = (side: -1 | 1): V => add(P, add(mul(right, side * BODY.hipHalf * bw * (0.5 + 0.5 * cosT) + shift * 0.6), mul(up, side * hTilt * BODY.hipHalf * 1.6)));
 
   const hth = th + pose.head * DEG;
   const hup: V = [Math.sin(hth), Math.cos(hth)];

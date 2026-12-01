@@ -2,6 +2,7 @@
 import { VoiceData } from "../engine/character/anim";
 import { EXPRESSIONS, OUTFITS, POSES } from "../engine/character/presets";
 import { DECORS } from "./decors";
+import { CAST } from "../engine/character/cast";
 import { resolveTime } from "./plan";
 import { Scenario, TimeRef } from "./types";
 
@@ -20,7 +21,7 @@ export const validateScenario = (sc: Scenario, voices: Record<string, VoiceData>
   if (!sc.id || !/^[a-z0-9_-]+$/i.test(sc.id)) errors.push("id : obligatoire, lettres/chiffres/tirets uniquement.");
   if (!(sc.decor in DECORS)) errors.push(`decor « ${sc.decor} » inconnu. Disponibles : ${list(DECORS)}.`);
   if (!(sc.duration > 0 && sc.duration <= 180)) errors.push("duration : entre 0 et 180 s.");
-  known("tenue", sc.outfit, OUTFITS, "outfit");
+  known("tenue", sc.outfit, { ...CAST, ...OUTFITS }, "outfit");
   known("pose", sc.character?.pose, POSES, "character.pose");
   known("expression", sc.character?.expression, EXPRESSIONS, "character.expression");
   if (sc.character?.facing && !FACINGS.includes(sc.character.facing)) errors.push(`character.facing : ${FACINGS.join(" | ")}.`);
@@ -54,7 +55,7 @@ export const validateScenario = (sc: Scenario, voices: Record<string, VoiceData>
     time(a.at, where);
     if (a.do === "pose") known("pose", a.pose, POSES, where);
     if (a.do === "expression") known("expression", a.expression, EXPRESSIONS, where);
-    if (a.do === "outfit") known("tenue", a.outfit, OUTFITS, where);
+    if (a.do === "outfit") known("tenue", a.outfit, { ...CAST, ...OUTFITS }, where);
     if (a.do === "turn" && !FACINGS.includes(a.to)) errors.push(`${where} : to = ${FACINGS.join(" | ")}.`);
     if (a.do === "walk" && decor && (a.to < decor.charX[0] || a.to > decor.charX[1])) errors.push(`${where} : to = ${a.to} hors du décor (${decor.charX[0]} à ${decor.charX[1]}).`);
     if (a.do === "react" && !["surprise", "jump", "flinch"].includes(a.kind)) errors.push(`${where} : kind = surprise | jump | flinch.`);

@@ -28,12 +28,18 @@ export interface Outfit {
   shoes: string;
   sole: string;
   accessories: Accessory[];
+  /** haut : sweat (col roulé, bords côtelés) ou chemise/veste (bords nets) */
+  top?: "sweat" | "shirt";
+  /** silhouette : taille, carrure, ventre (1 / 1 / 0 = héros) */
+  shape?: { height?: number; width?: number; belly?: number };
+  /** cils (personnages féminins) */
+  lashes?: boolean;
 }
 
 export interface Accessory {
   name: string;
   /** "torso" : par-dessus le sweat, sous les bras ; "head" : par-dessus la tête et le visage */
-  layer: "torso" | "head";
+  layer: "torso" | "head" | "behindHead";
   draw: (c: DrawCtx) => void;
 }
 
@@ -143,11 +149,16 @@ export interface DrawOpts {
 }
 
 export const drawCharacter = (s: Svg, o: DrawOpts) => {
-  const sol = solve(o.pose);
+  const shp = o.outfit.shape ?? {};
+  const bw = shp.width ?? 1;
+  const bh = shp.height ?? 1;
+  const belly = shp.belly ?? 0;
+  const isSweat = (o.outfit.top ?? "sweat") === "sweat";
+  const sol = solve(o.pose, { width: bw });
   const { outfit, expr } = o;
   const seed = o.seed ?? "c";
   const sq = o.pose.squash ?? 0;
-  const T = (v: V): P => [o.origin[0] + v[0] * (1 - sq * 0.45) * o.S, o.origin[1] - v[1] * (1 + sq) * o.S];
+  const T = (v: V): P => [o.origin[0] + v[0] * (1 - sq * 0.45) * o.S * bh, o.origin[1] - v[1] * (1 + sq) * o.S * bh];
   const Tp = (pts: V[]) => pts.map(T);
   const shadeFill = (pts: P[], op = 0.5) => s.fill(pts, SHADE, op, ` style="mix-blend-mode:multiply"`);
   o.under?.(s, T, s.k);
@@ -262,7 +273,7 @@ export const drawCharacter = (s: Svg, o: DrawOpts) => {
       s.shape(cp, { seed: `${seed}cuff${id}`, fill: outfit.sweatDark, noLine: true, cut: 0.3, misreg: 0.8 });
       const mid = cuff.center[Math.floor(cuff.center.length / 2)];
       const nm = cuff.normals[Math.floor(cuff.center.length / 2)];
-      s.clipped(cp, () => s.dashRow(T(add(mid, mul(nm, -(w1 + 1) / 2))), T(add(mid, mul(nm, (w1 + 1) / 2))), { n: 5, len: u(1.4), w: LW.fine * 0.9, opacity: 0.45, seed: `${seed}rib${id}` }));
+      if (isSweat) s.clipped(cp, () => s.dashRow(T(add(mid, mul(nm, -(w1 + 1) / 2))), T(add(mid, mul(nm, (w1 + 1) / 2))), { n: 5, len: u(1.4), w: LW.fine * 0.9, opacity: 0.45, seed: `${seed}rib${id}` }));
       s.outline(cp, { seed: `${seed}cuffO${id}`, w: LW.body * 0.75, smooth: true });
     }
     drawHand(id, ar, spec, far);
@@ -397,7 +408,8 @@ export const drawCharacter = (s: Svg, o: DrawOpts) => {
     [6.6, 39.6], [3, 37.6], [0, 37], [-3, 37.6], [-6.6, 39.6], [-13, 38.4], [-16.6, 33], [-15.8, 22], [-15.6, 8],
   ];
   const drawTorso = () => {
-    const pts = torsoPts.map(([x, y]) => TP(x, y));
+    // ventre : le milieu du torse s'élargit
+    const pts = torsoPts.map(([x, y]) => TP(x * bw * (1 + belly * 0.34 * Math.max(0, 1 - Math.abs(y - 11) / 20)), y));
     const pp = Tp(pts);
     s.shape(pp, { seed: `${seed}torso`, fill: outfit.sweat, noLine: true, smooth: true, cut: 0.6, misreg: 1.4 });
     s.clipped(pp, () => {
@@ -405,12 +417,14 @@ export const drawCharacter = (s: Svg, o: DrawOpts) => {
       shadeFill(Tp([TP(9.5, 41), TP(12, 22), TP(10.5, 4), TP(9.5, -9), TP(30, -9), TP(30, 41)]), 0.32);
       // ombre portée de la tête sur la poitrine
       shadeFill(Tp(ellV(TP(1.5, 36.5), 13 * wf, 4.6, right, up, 24)), 0.45);
-      // bas côtelé
-      const hem = Tp([TP(-16, -1.6), TP(16, -1.6), TP(16, -9), TP(-16, -9)]);
-      s.fill(hem, outfit.sweatDark);
-      shadeFill(Tp([TP(6, -1.6), TP(16, -1.6), TP(16, -9), TP(6, -9)]), 0.35);
-      s.dashRow(T(TP(-14, -2.4)), T(TP(14, -2.4)), { n: 16, len: u(3.6), w: LW.fine * 0.9, opacity: 0.4, seed: `${seed}hemrib` });
-      s.stroke(Tp([TP(-15, -1.6), TP(15, -1.6)]), { w: LW.fine * 1.5, seed: `${seed}hemL`, opacity: 0.8 });
+      // bas côtelé (sweat seulement)
+      if (isSweat) {
+        const hem = Tp([TP(-16 * bw, -1.6), TP(16 * bw, -1.6), TP(16 * bw, -9), TP(-16 * bw, -9)]);
+        s.fill(hem, outfit.sweatDark);
+        shadeFill(Tp([TP(6, -1.6), TP(16 * bw, -1.6), TP(16 * bw, -9), TP(6, -9)]), 0.35);
+        s.dashRow(T(TP(-14 * bw, -2.4)), T(TP(14 * bw, -2.4)), { n: 16, len: u(3.6), w: LW.fine * 0.9, opacity: 0.4, seed: `${seed}hemrib` });
+        s.stroke(Tp([TP(-15 * bw, -1.6), TP(15 * bw, -1.6)]), { w: LW.fine * 1.5, seed: `${seed}hemL`, opacity: 0.8 });
+      }
       // plis
       s.stroke(Tp([TP(-11.5, 29), TP(-9, 26.5), TP(-6.5, 25)]), { w: LW.fine * 1.2, seed: `${seed}pl1`, color: INK_FINE, opacity: 0.6, taper: [0.2, 0.6] });
       s.stroke(Tp([TP(11.5, 29), TP(9, 26.5), TP(6.5, 25)]), { w: LW.fine * 1.2, seed: `${seed}pl2`, color: INK_FINE, opacity: 0.6, taper: [0.2, 0.6] });
@@ -418,6 +432,7 @@ export const drawCharacter = (s: Svg, o: DrawOpts) => {
       s.stroke(Tp([TP(3, 1.2), TP(6.5, 2.4), TP(9, 2)]), { w: LW.fine * 1.1, seed: `${seed}pl4`, color: INK_FINE, opacity: 0.5, taper: [0.3, 0.5] });
     });
     s.outline(pp, { seed: `${seed}torsoO`, w: LW.body, smooth: true, gaps: 0.12 });
+    if (!isSweat) return;
     // col côtelé
     const outer = quad(TP(-7.2, 39.8), TP(0, 35.4), TP(7.2, 39.8), 14);
     const inner = quad(TP(5.4, 40.8), TP(0, 37.8), TP(-5.4, 40.8), 14);
@@ -615,6 +630,15 @@ export const drawCharacter = (s: Svg, o: DrawOpts) => {
       }
     });
     s.outline(scl, { seed: `${seed}sclO${id}`, w: LW.face, smooth: true, gaps: 0.06 });
+    if (outfit.lashes) {
+      const yTop = e.eyeOpen < 1 ? -ry + 2 * ry * clamp(e.eyeOpen, 0, 1) : ry;
+      [0, 1, 2].forEach((k) => {
+        const a = (0.15 + k * 0.17) * Math.PI;
+        const x0 = side * Math.cos(a) * rx;
+        const y0 = Math.min(yTop, Math.sin(a) * ry);
+        s.stroke(Tp([E(x0, y0), E(x0 + side * (1.6 + k * 0.2), y0 + 2.1 - k * 0.3)]), { w: LW.fine * 1.5, seed: `${seed}lash${id}${k}`, taper: [0.1, 0.7] });
+      });
+    }
     if ((e.bags ?? 0) > 0) {
       const pts: V[] = [];
       for (let k = 0; k <= 10; k++) {
@@ -700,10 +724,11 @@ export const drawCharacter = (s: Svg, o: DrawOpts) => {
   legList.forEach((l) => drawLeg(l.id, l.limb, l.spec, turned && !l.limb.near));
   drawTorso();
   outfit.accessories.filter((a) => a.layer === "torso").forEach((a) => a.draw(ctx));
+  outfit.accessories.filter((a) => a.layer === "behindHead").forEach((a) => a.draw(ctx));
   armList.filter((a) => isFront(a) && !a.spec.overHead).forEach((a) => drawArm(a.id, a.limb, a.spec, false));
   if (o.pose.tuckB) drawUpperArm("A", sol.arms.A);
   drawHead();
-  drawCollarFront();
+  if (isSweat) drawCollarFront();
   outfit.accessories.filter((a) => a.layer === "head").forEach((a) => a.draw(ctx));
   armList.filter((a) => a.spec.overHead).forEach((a) => drawArm(a.id, a.limb, a.spec, false));
 };

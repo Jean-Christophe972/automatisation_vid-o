@@ -4,6 +4,7 @@ import { CameraPose } from "../engine/camera/CameraRig";
 import { blinkAt, cleanWords, lerpPose, mouthAt, speak, VoiceData, VoiceWord } from "../engine/character/anim";
 import { Outfit } from "../engine/character/draw";
 import { EXPRESSIONS, mixExpr, OUTFITS, POSES, walkPose } from "../engine/character/presets";
+import { CAST } from "../engine/character/cast";
 import { ArmSpec, Expression, LegSpec, Pose, V } from "../engine/character/rig";
 import { DECORS, DecorInfo } from "./decors";
 import { Action, CameraKey, Effect, Facing, Framing, Scenario, TimeRef } from "./types";
@@ -274,7 +275,7 @@ export const characterAt = (R: Resolved, t: number): CharState => {
   const b = blinkAt(t, R.blinks);
   if (b < 1 && e.eyeMode === "open") e = b < 0.12 ? { ...e, eyeMode: "closed" } : { ...e, eyeOpen: e.eyeOpen * b };
 
-  return { x, pose: p, expr: e, outfit: (OUTFITS as Record<string, Outfit>)[outfitName] };
+  return { x, pose: p, expr: e, outfit: ({ ...CAST, ...OUTFITS } as Record<string, Outfit>)[outfitName] };
 };
 
 // ---------- caméra ----------
