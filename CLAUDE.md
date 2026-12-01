@@ -1,4 +1,4 @@
-# Content Machine — « Et si demain… » & clips gaming (v3, 30 nov. 2026)
+# Content Machine — « Et si demain… » & clips gaming (v4, 1er déc. 2026)
 
 ## Objectif
 Comptes TikTok + YouTube Shorts à thème, production automatisée, validation humaine en 1 clic sur Telegram.
@@ -18,7 +18,9 @@ On veut se démarquer des contenus faits vite : niche claire, personnage récurr
 
 ## Compte A — concept éditorial
 - Un personnage récurrent auquel on s'identifie : un stickman ordinaire, un peu fauché, avec un prénom et une petite manie (à définir).
-  Mascotte validée le 30/11 : grosse tête ronde blanche, casquette orange, grands yeux, membres et t-shirt noirs. Prénom et manie encore à définir.
+  Personnage universel validé le 01/12 (remplace la mascotte à casquette orange) : grosse tête ronde blanche, contour encré,
+  grands yeux expressifs, col roulé bas, sweat uni sarcelle, pantalon sombre, aucun accessoire par défaut.
+  Tenues et accessoires uniquement en calques selon le thème. Prénom et manie encore à définir.
 - Chaque histoire : un rêve « Et si demain… » qui tourne au cauchemar (tout ce que tu touches devient de l'argent, carte bancaire illimitée, ta crush est amoureuse de toi, super-pouvoir, loto…).
 - On peut s'inspirer de concepts connus (roi Midas…), avec notre touche : humour, situations du quotidien.
 
@@ -26,31 +28,38 @@ On veut se démarquer des contenus faits vite : niche claire, personnage récurr
 Partie 1 : hook « Et si demain… ? » dans les 2 premières secondes → le rêve et l'euphorie → premiers problèmes, de plus en plus graves → cliffhanger fort, texte final « Partie 2 → ».
 Partie 2 : rappel express de la partie 1 (5 s max) → le drama monte → retournement final → question au public (« Toi, tu aurais fait quoi ? »).
 
-### Direction artistique
-- Style VERROUILLÉ le 30/11 : A · Stick Figure Story (cartoon coloré, contours nets, couleurs vives), choisi parmi 3 styles testés
-  (Whiteboard et Paper Cut-out écartés, code retiré). Thème : apps/stories/src/styles/theme.ts.
-- Personnages : rig SVG articulé (tête, torse, bras, jambes), poses réutilisables, expressions simples, animés dans Remotion avec easing.
-- Décors : bibliothèque générée une seule fois par IA (cuisine, rue, chambre, bureau, banque, plage…), réutilisée d'une histoire à l'autre, style cohérent.
-- Interdit : stickmen en traits bruts générés de zéro (rendu jugé trop pauvre). Pas d'IA vidéo payante pour les stickmen.
-- DIRECTION DU 01/12 (remplace le rendu vectoriel, jugé « très moche » en production) : chaque plan est une
-  illustration IA FLUX.2 klein 4B edit (fal) avec la mascotte en référence (assets/characters/mascotte_ref.png),
-  style épuré (aplats, décors simples) ; animation « niveau 2 » = décor vidé + personnages détourés (BiRefNet)
-  animés en 2,5D par Remotion (composition IllustratedPart). ~0,02 $ par plan, ~0,3 $ par partie.
-  Niveau 3 (animation IA LTX par plan) écarté pour l'instant : plus cher et instable ; à réévaluer sur 1-2 moments
-  forts si les vues suivent. Comparatifs : /comparer (modèles d'images), /niveaux (2,5D vs IA).
+### Direction artistique (VERROUILLÉE le 01/12, remplace le style A, le rig v0.6 et les illustrations Flux v0.7)
+- Tout est dessiné EN CODE dans le style cartoon encré et coloré du test Napoléon : traits à l'encre d'épaisseur variable,
+  faits main (pression, bouts effilés, coins qui débordent, repasses, petites cassures), aplats découpés et décalés,
+  ombres bleu-violet à bord dur, lumière chaude venant de la gauche, finition « vieux dessin animé » (grain, couleurs décalées).
+- Décors : 4 à 6 plans de profondeur dessinés en SVG (ciel, fond, façades, sol, premier plan) posés à leur vraie
+  distance dans une scène 3D ; la caméra bouge entre eux → vraie parallaxe (vérifiée par mesure le 01/12).
+  Pas de pack Kenney, pas de low-poly, rien de cubique, pas de GLB. Premier décor : la rue (apps/stickman3d/src/sets/street).
+- Personnage : rig 2D articulé (tête, torse, bras/avant-bras/mains, cuisses/tibias/pieds), IK, rotation face↔profil,
+  expressions paramétriques mélangeables, synchro labiale, posé en 3D comme un plan face caméra avec ombre portée au sol.
+- Mouvements de caméra : translations (travelling, dolly, grue) ; une rotation décale tout le plan de la même façon et casse
+  l'effet de parallaxe, donc orbites limitées et autour du personnage. La caméra ne sort jamais du décor.
+- Interdit : stickmen en traits bruts générés de zéro, IA vidéo ou IA image pour les personnages et les décors de ce compte
+  (direction Flux abandonnée pour le compte A).
 
 ## Stack
 - apps/orchestrator : Python FastAPI (bot Telegram, scénario, voix, contrôle qualité), déployé sur Railway (projet melodious-essence).
-- apps/stories : Remotion (Node 24 / React / TypeScript), rendu 1080x1920, 30 fps. Appelé par l'orchestrateur avec un JSON par partie.
+- apps/stickman3d : NOUVEAU moteur (Remotion 4 + @remotion/three + React Three Fiber), rendu 1080x1920, 30 fps.
+  engine/ink (kit de trait fait main), engine/scenes (plans SVG → textures 3D), engine/character (rig, poses, expressions,
+  anim, lip-sync), engine/captions, engine/finish (passe vieux dessin animé), sets/ (décors), compositions/.
+  Rendus : `--gl=angle`, hors sandbox, sortie dans renders/stickman3d/. Prototype validé : composition Proto10s.
+- apps/stories : ancien moteur Remotion (style A, v0.6), remplacé par apps/stickman3d ; à retirer quand le pipeline aura basculé.
 - LLM : scénario actuellement Gemini (story2.py) ; cible : modèles peu coûteux via OpenRouter ou Groq (variable LLM_MODEL).
 - Voix off : ElevenLabs (modèle Flash par défaut pour économiser les crédits), Gemini TTS en secours. Kokoro écarté.
+  Endpoint « with-timestamps » (apps/stickman3d/scripts/voice.mjs) : temps par caractère → sous-titres et lèvres.
+  Clé et voix dans .env (ELEVENLABS_API_KEY, ELEVENLABS_VOICE_ID ; voix par défaut « Liam », à remplacer par une voix FR native).
+  La clé locale n'a pas la permission voices_read.
   Jamais de consigne de style envoyée à la voix (elle la lisait à voix haute).
 - Sous-titres : mots surlignés au rythme de la voix ; cible Whisper via l'API Groq.
-- Images : fal, FLUX.2 klein 4B edit pour chaque plan (mascotte en référence) + BiRefNet pour le détourage.
+- Images : plus d'IA image pour le compte A (tout en code). fal/FLUX reste disponible pour d'autres usages.
 - À venir : Postgres (jobs, vidéos, stats), Redis (file de tâches), stockage Cloudflare R2.
 - Pas de GPU sur Railway : tout ce qui demande un GPU passe par une API.
-- Budget : ~0,6 $ d'images par histoire (2 parties) en plus de la voix ; à 3 histoires/jour ≈ 55 $/mois
-  (au-dessus de l'objectif initial de 13-20 $/mois, accepté pour la qualité ; à surveiller).
+- Budget : plus de coût d'images pour le compte A ; reste la voix ElevenLabs et l'hébergement Railway.
 
 ## Pipeline du compte A
 sujet → histoire orale complète en 2 parties (validée) → découpage en plans mot pour mot (poses, expressions, décor de la bibliothèque, bulles)
@@ -74,7 +83,9 @@ Cron nocturne : stats par vidéo → table metrics → top 10 injectés comme ex
 ## Arborescence
 ```
 apps/orchestrator/     Python : API, Telegram, scénario, voix, QA (tests dans tests/)
-apps/stories/          Remotion : compositions, rig, scènes
+apps/stickman3d/       Remotion + R3F : nouveau moteur (décors en plans, personnage encré, caméra, sous-titres)
+.claude/skills/        skill stickman-video (SKILL.md)
+apps/stories/          ancien moteur Remotion (v0.6), à retirer
 packages/schemas/      schémas JSON (storyboard)
 config/                liste blanche des sources
 renders/               vidéos rendues en local (ignoré par git)
@@ -87,15 +98,15 @@ reference/             repos d'inspiration, dont Anil-matcha/Open-AI-Micro-Drama
 - `npm run render:test` → renders/test.mp4 ; `npm run studio` pour prévisualiser.
 
 ## Ordre de travail
-Intégration Remotion (branche `remotion`) :
-A. Préparation : apps/stories + CLAUDE.md fusionné (fait).
-B. Rig du personnage (12 poses, 8 expressions) + scène test de 10 s, style A verrouillé (fait).
-C. Pont Python → Remotion (fait) : composition StoryPart pilotée par packages/schemas/story_part.json, contentmachine/stickman.py
-   (découpage LLM en poses/expressions/décors avec repli heuristique, voix normalisée, rendu, QA). Essai local :
-   `python -m contentmachine.stickman --story tests/fixtures/mensonge_story.json` (voix factice) ou `--real`.
-D. Docker (Node + Chrome) + CI qui rend une vidéo, vérification des ressources Railway (fait : la CI rend les 2 parties
-   dans l'image et passe le contrôle qualité ; service Railway limité à 8 vCPU / 8 Go, largement suffisant).
-E. Bascule de /histoire sur Remotion (fait, v0.6) ; STORY_RENDERER=fal garde l'ancien chemin LTX jusqu'à sa suppression.
-F. Production automatique : chaque nuit, N histoires générées ; le matin, un récapitulatif Telegram avec un bouton
-   par vidéo ; les vidéos validées partent aux heures prévues via les APIs officielles (Postgres, publisher).
-Ensuite : bibliothèque de 5 décors, Postgres, publisher, clipper, métriques.
+Moteur stickman 3D (branche `stickman3d`) :
+1. Kit de trait + décor rue en 6 plans 3D (fait, validé).
+2. Personnage universel : rig, planche d'expressions et de poses, calques de tenue (fait, validé).
+3. Prototype 10 s : marche pieds verrouillés, surprise, pointé, voix ElevenLabs, lèvres, sous-titres (fait, validé le 01/12).
+4. Moteur piloté par scenario.json (schéma strict + composition générique + presets caméra), pour que Claude ne
+   remplisse plus qu'un JSON par vidéo (voir .claude/skills/stickman-video/SKILL.md). À FAIRE.
+5. Compléter la bibliothèque : 12 poses et 8 expressions du brief, autres décors (cuisine, chambre, bureau, banque, plage).
+6. Police embarquée (rendu identique sur Railway), Docker, branchement sur l'orchestrateur, puis fusion dans main.
+Ensuite : Postgres, publisher, clipper, métriques.
+
+Historique (moteur v0.6 apps/stories, branche `remotion`) : A-E faits (rig style A, pont Python → Remotion, Docker + CI,
+bascule de /histoire) ; remplacé par apps/stickman3d.
