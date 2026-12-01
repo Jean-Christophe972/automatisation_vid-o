@@ -231,3 +231,30 @@ export const solve = (pose: Pose, shape: { width?: number } = {}): Solved => {
     legs: { A: leg(-1, pose.legA, nearA), B: leg(1, pose.legB, nearB) },
   };
 };
+
+// ---------- miroir ----------
+const mx = (v: V): V => [-v[0], v[1]];
+const mirrorArm = (a: ArmSpec): ArmSpec => ({
+  ...a,
+  target: mx(a.target),
+  bend: (-a.bend) as 1 | -1,
+  handAngle: a.handAngle === undefined ? undefined : 180 - a.handAngle,
+  thumb: a.thumb === undefined ? undefined : ((-a.thumb) as 1 | -1),
+});
+const mirrorLeg = (l: LegSpec): LegSpec => ({ ...l, target: mx(l.target), bend: (-l.bend) as 1 | -1 });
+/** pose inversée gauche/droite */
+export const mirrorPose = (p: Pose): Pose => ({
+  ...p,
+  turn: -p.turn,
+  pelvis: mx(p.pelvis),
+  torso: -p.torso,
+  head: -p.head,
+  hipTilt: -(p.hipTilt ?? 0),
+  shoulderTilt: -(p.shoulderTilt ?? 0),
+  armA: mirrorArm(p.armB),
+  armB: mirrorArm(p.armA),
+  legA: mirrorLeg(p.legB),
+  legB: mirrorLeg(p.legA),
+  tuckB: false,
+});
+

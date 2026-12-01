@@ -1,6 +1,7 @@
 import { ellipsePts, P, Svg } from "../../engine/ink/ink";
 import { Rand } from "../../engine/ink/rng";
-import { LayerSpec, mapper } from "../../engine/scenes/types";
+import { LayerSpec, mapper, Mode } from "../../engine/scenes/types";
+import { finishLayer } from "../../engine/scenes/night";
 import { PAL } from "./palette";
 
 const spec = {
@@ -53,7 +54,7 @@ const cloud = (s: Svg, cx: number, cy: number, w: number, h: number, seed: strin
 
 export const skyLayer: LayerSpec = {
   ...spec,
-  draw: () => {
+  draw: (mode: Mode = "day") => {
     const s = new Svg(spec.texW, spec.texH, 1.0);
     const { X, Y, M } = mapper(spec);
     s.fill([[0, 0], [spec.texW, 0], [spec.texW, spec.texH], [0, spec.texH]], PAL.sky);
@@ -71,6 +72,9 @@ export const skyLayer: LayerSpec = {
     cloud(s, X(-30), Y(51), M(18), M(3.6), "c3");
     cloud(s, X(30), Y(80), M(24), M(5), "c4");
     cloud(s, X(8), Y(46), M(14), M(2.8), "c5");
-    return s.toString();
+    return finishLayer(s, mode, { tint: "#3b3f86", rainTint: "#9ea3bf", lit: (l) => {
+        l.shape(ellipsePts(X(18), Y(92), M(4.5), M(4.5), 24), { seed: "moon", fill: "#fff3cf", w: 2.2, smooth: true });
+        l.dots({ x: 0, y: 0, w: spec.texW, h: Y(70) }, { n: 90, r: 2.4, color: "#fff7dd", opacity: 0.9, seed: "stars" });
+      } });
   },
 };

@@ -138,6 +138,20 @@ export const drawEffects = (fx: FxItem[], t: number, cam: CameraPose, W: number,
         drawIcon(s, e.item ?? "exclamation", head.x + head.scale * 0.3, head.y - head.scale * 0.55 + bob, sc * 0.16, `sy${ei}`);
         break;
       }
+      case "rain": {
+        // pluie : traits fins et obliques qui tombent vite, en boucle
+        const rr = new Rand(`rain${ei}`);
+        for (let i = 0; i < 150; i++) {
+          const x0 = rr.range(-100, W + 100);
+          const y0 = rr.range(0, H + 200);
+          const sp = rr.range(1700, 2300);
+          const len = rr.range(55, 115);
+          const y = ((y0 + u * sp) % (H + 200)) - 100;
+          const x = x0 - (y + 100) * 0.18;
+          s.stroke([[x, y], [x - len * 0.18, y + len]], { w: rr.range(1.6, 3), seed: `rn${i}`, color: "#eef2ff", opacity: 0.55, taper: [0.2, 0.3], wobble: 0 });
+        }
+        break;
+      }
       case "speedlines": {
         const rr = new Rand(`sl${ei}${Math.floor(u * fps / 2)}`);
         for (let i = 0; i < 46; i++) {

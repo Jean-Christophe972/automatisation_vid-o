@@ -3,6 +3,7 @@ import { LayerSpec, Mode } from "../engine/scenes/types";
 import { CHAMBRE } from "../sets/chambre";
 import { OPENSPACE } from "../sets/openspace";
 import { BANQUE } from "../sets/banque";
+import { TABAC } from "../sets/tabac";
 import { SALON } from "../sets/salon";
 import { STREET } from "../sets/street";
 
@@ -60,9 +61,15 @@ export const characterOrder = (layers: LayerSpec[], z: number): number => {
 export const DECORS: Record<string, DecorInfo> = {
   street: {
     layers: STREET,
-    modes: ["day"],
-    light: { day: { from: "left", warm: "#ffe6c2", cool: "#c9c2ea", shadowDir: [0.14, 0.99], shadowStrength: 0.55 } },
-    clear: { day: "#b6d8e4" },
+    modes: ["day", "night", "rain"],
+    light: {
+      day: { from: "left", warm: "#ffe6c2", cool: "#c9c2ea", shadowDir: [0.14, 0.99], shadowStrength: 0.55 },
+      // nuit : réverbère et vitrines allumées derrière, à gauche
+      night: { from: "left", warm: "#ffc98a", cool: "#5d5aa6", ambient: "#aaa8dc", shadowDir: [0.3, 0.95], shadowStrength: 0.5 },
+      // pluie : ciel couvert, lumière diffuse, ombres faibles
+      rain: { from: "left", warm: "#e9ecf6", cool: "#a7abc8", ambient: "#d3d5e4", shadowDir: [0.1, 0.99], shadowStrength: 0.22 },
+    },
+    clear: { day: "#b6d8e4", night: "#1f2147", rain: "#9ea3bf" },
     laneZ: -6.2,
     spots: { horsChampGauche: [-2.1, -6.2], gauche: [-0.9, -6.2], centre: [0.2, -6.2], droite: [1.2, -6.2], horsChampDroite: [2.1, -6.2] },
     charX: [-2.6, 2.6],
@@ -145,6 +152,22 @@ export const DECORS: Record<string, DecorInfo> = {
       ],
       night: [{ cast: "agent", pose: "brasCroises", expression: "fatigue", at: [2.45, -8.75] }],
     },
+    charX: [-2.3, 2.3],
+    camX: [-0.8, 0.9],
+    wide: { y: 1.5, tilt: -3 },
+  },
+  tabac: {
+    layers: TABAC,
+    modes: ["day", "night"],
+    light: {
+      day: { from: "left", warm: "#ffe6c2", cool: "#c4c2e6", shadowDir: [0.2, 0.98], shadowStrength: 0.45 },
+      // soir : l'enseigne rouge et l'écran des résultats éclairent
+      night: { from: "left", warm: "#ff9a8a", cool: "#55559c", ambient: "#b0aee0", shadowDir: [0.35, 0.94], shadowStrength: 0.5 },
+    },
+    clear: { day: "#e3e0d8", night: "#1f2147" },
+    laneZ: -6.3,
+    spots: { horsChampGauche: [-2.1, -6.3], gauche: [-0.9, -6.4], comptoir: [-0.9, -7.25], centre: [0.3, -6.1], droite: [1.4, -6.5], horsChampDroite: [2.2, -6.3] },
+    extras: { day: [{ cast: "patron", pose: "attente", expression: "malice", at: [-1.3, -8.35] }], night: [{ cast: "patron", pose: "attente", expression: "fatigue", at: [-1.3, -8.35] }] },
     charX: [-2.3, 2.3],
     camX: [-0.8, 0.9],
     wide: { y: 1.5, tilt: -3 },

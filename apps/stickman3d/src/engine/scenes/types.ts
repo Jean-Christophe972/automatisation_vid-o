@@ -6,7 +6,7 @@ export type Placement =
   | { kind: "ground"; x0: number; x1: number; z0: number; z1: number; y?: number };
 
 /** moment de la journée : chaque plan se dessine en version jour ou nuit */
-export type Mode = "day" | "night";
+export type Mode = "day" | "night" | "rain";
 
 export interface LayerSpec {
   name: string;
@@ -16,6 +16,8 @@ export interface LayerSpec {
   /** ordre de dessin (du plus lointain au plus proche) */
   order: number;
   draw: (mode?: Mode) => string;
+  /** plan qui défile le long de x (m/s), motif qui se répète tous les « period » mètres */
+  scroll?: { speed: number; period: number };
 }
 
 /** Convertit des mètres du plan en pixels de texture. */

@@ -1,6 +1,7 @@
 import { ellipsePts, INK_FINE, P, rect, Svg } from "../../engine/ink/ink";
 import { Rand } from "../../engine/ink/rng";
-import { LayerSpec, mapper } from "../../engine/scenes/types";
+import { LayerSpec, mapper, Mode } from "../../engine/scenes/types";
+import { finishLayer } from "../../engine/scenes/night";
 import { PAL, SHADE_OPACITY } from "./palette";
 
 const shadeFill = (s: Svg, pts: P[], op = SHADE_OPACITY) => s.fill(pts, PAL.shade, op, ` style="mix-blend-mode:multiply"`);
@@ -18,7 +19,7 @@ const roadSpec = {
 
 export const roadLayer: LayerSpec = {
   ...roadSpec,
-  draw: () => {
+  draw: (mode: Mode = "day") => {
     const s = new Svg(roadSpec.texW, roadSpec.texH, 1.3);
     const { X, Y, M } = mapper(roadSpec);
     const r = new Rand("road");
@@ -88,7 +89,7 @@ export const roadLayer: LayerSpec = {
     shadeFill(s, [[X(-16), Y(-30)], [X(-4.4), Y(-30)], [X(-1.25), Y(-8)], [X(-16), Y(-8)]], 0.5);
     // ombres des façades sur le trottoir d'en face
     shadeFill(s, rect(X(-16), Y(-30), M(32), M(0.9)), 0.35);
-    return s.toString();
+    return finishLayer(s, mode, { tint: "#4c4f92", rainTint: "#9da2bd", glows: [{ x: X(-1.3), y: Y(-27.5), rx: M(3), ry: M(2.4), color: "#ffcc7a", opacity: 0.6 }] });
   },
 };
 
@@ -102,7 +103,7 @@ const walkSpec = {
 
 export const sidewalkLayer: LayerSpec = {
   ...walkSpec,
-  draw: () => {
+  draw: (mode: Mode = "day") => {
     const s = new Svg(walkSpec.texW, walkSpec.texH, 1.1);
     const { X, Y, M } = mapper(walkSpec);
     const r = new Rand("walk");
@@ -147,6 +148,6 @@ export const sidewalkLayer: LayerSpec = {
     s.shape(ellipsePts(X(gx), Y(gz), M(0.22), M(0.22), 10), { seed: "gratec", fill: "#6e5444", w: 2.4, smooth: true });
     // grande diagonale d'ombre (même immeuble hors champ)
     shadeFill(s, [[X(-6), Y(-8.4)], [X(-1.2), Y(-8.4)], [X(-0.35), Y(-2.4)], [X(-6), Y(-2.4)]], 0.5);
-    return s.toString();
+    return finishLayer(s, mode, { tint: "#4c4f92", rainTint: "#9da2bd", glows: [{ x: X(-1.3), y: Y(-27.5), rx: M(3), ry: M(2.4), color: "#ffcc7a", opacity: 0.6 }] });
   },
 };

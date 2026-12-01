@@ -1,6 +1,7 @@
 import { INK_FINE, P, rect, Svg } from "../../engine/ink/ink";
 import { Rand } from "../../engine/ink/rng";
-import { LayerSpec, mapper } from "../../engine/scenes/types";
+import { LayerSpec, mapper, Mode } from "../../engine/scenes/types";
+import { finishLayer } from "../../engine/scenes/night";
 import { PAL } from "./palette";
 
 const spec = {
@@ -16,7 +17,7 @@ const FAR = { wall: "#bcbfe6", wallLit: "#cfcfee", roof: "#9aa1d4", line: INK_FI
 
 export const skylineLayer: LayerSpec = {
   ...spec,
-  draw: () => {
+  draw: (mode: Mode = "day") => {
     const s = new Svg(spec.texW, spec.texH, 1.33);
     const { X, Y, M } = mapper(spec);
     const lw = 2.2;
@@ -100,6 +101,6 @@ export const skylineLayer: LayerSpec = {
     s.stroke([[X(0.55), Y(37.9)], [X(1.45), Y(37.95)]], { w: 1.6, seed: "cross2", color: FAR.line, opacity: 0.7 });
 
     // oiseaux immobiles au loin (les vivants seront animés à part)
-    return s.toString();
+    return finishLayer(s, mode, { tint: "#41448c", rainTint: "#a3a8c2" });
   },
 };

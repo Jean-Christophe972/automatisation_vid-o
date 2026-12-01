@@ -24,29 +24,8 @@ const norm = (w: string) => w.toLowerCase().replace(/[^\p{L}\p{N}']/gu, "");
 
 // ---------- poses ----------
 
-const mx = (v: V): V => [-v[0], v[1]];
-const mirrorArm = (a: ArmSpec): ArmSpec => ({
-  ...a,
-  target: mx(a.target),
-  bend: (-a.bend) as 1 | -1,
-  handAngle: a.handAngle === undefined ? undefined : 180 - a.handAngle,
-  thumb: a.thumb === undefined ? undefined : ((-a.thumb) as 1 | -1),
-});
-const mirrorLeg = (l: LegSpec): LegSpec => ({ ...l, target: mx(l.target), bend: (-l.bend) as 1 | -1 });
-export const mirrorPose = (p: Pose): Pose => ({
-  ...p,
-  turn: -p.turn,
-  pelvis: mx(p.pelvis),
-  torso: -p.torso,
-  head: -p.head,
-  hipTilt: -(p.hipTilt ?? 0),
-  shoulderTilt: -(p.shoulderTilt ?? 0),
-  armA: mirrorArm(p.armB),
-  armB: mirrorArm(p.armA),
-  legA: mirrorLeg(p.legB),
-  legB: mirrorLeg(p.legA),
-  tuckB: false,
-});
+import { mirrorPose } from "../engine/character/rig";
+export { mirrorPose };
 
 /** interpolation sans borne (dépassement des ressorts) : seules les cibles des bras et le buste dépassent */
 const overshoot = (a: Pose, b: Pose, k: number): Pose => {
@@ -94,6 +73,7 @@ export interface ActorDef {
   pose?: string;
   expression?: string;
   facing?: Facing;
+  mirror?: boolean;
 }
 
 export interface ActorPlan {
@@ -106,7 +86,7 @@ export interface ActorPlan {
 export interface Resolved {
   sc: Scenario;
   decor: DecorInfo;
-  mode: "day" | "night";
+  mode: "day" | "night" | "rain";
   light: DecorLight;
   actors: ActorPlan[];
   voices: Array<{ id: string; at: number; data: VoiceData; words: VoiceWord[]; volume: number; who: string }>;
@@ -215,7 +195,7 @@ export const characterAt = (R: Resolved, t: number, id = "main"): CharState => {
   const A = R.actors.find((a) => a.def.id === id) ?? R.actors[0];
   const c = A.def;
   const startFacing: Facing = c.facing ?? "camera";
-  let p: Pose = named(c.pose ?? "debout");
+  let p: Pose = named(c.pose ?? "debout", c.mirror);
   if (startFacing !== "camera") p = withFacing(p, startFacing);
   let [x, z] = A.start;
   let walking = false;

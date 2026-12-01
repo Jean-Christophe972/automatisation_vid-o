@@ -13,8 +13,12 @@ export interface Glow {
   opacity: number;
 }
 
-export const finishLayer = (s: Svg, mode: Mode, o: { tint?: string; glows?: Glow[]; lit?: (l: Svg) => void } = {}): string => {
+export const finishLayer = (s: Svg, mode: Mode, o: { tint?: string; rainTint?: string; glows?: Glow[]; lit?: (l: Svg) => void } = {}): string => {
   if (mode === "day") return s.toString();
+  if (mode === "rain") {
+    // pluie : ciel couvert, couleurs grisées et un peu plus sombres (pas de lumières allumées)
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="${s.w}" height="${s.h}" viewBox="0 0 ${s.w} ${s.h}"><defs>${s.defs.join("")}<g id="L">${s.parts.join("")}</g><mask id="Lm" mask-type="alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="${s.w}" height="${s.h}"><use href="#L"/></mask></defs><use href="#L"/><g mask="url(#Lm)" style="mix-blend-mode:multiply"><rect width="${s.w}" height="${s.h}" fill="${o.rainTint ?? "#a9aec8"}"/></g></svg>`;
+  }
   const lit = new Svg(s.w, s.h, s.k);
   o.lit?.(lit);
   const glows = o.glows ?? [];

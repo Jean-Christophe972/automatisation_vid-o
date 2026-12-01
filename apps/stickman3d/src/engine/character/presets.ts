@@ -190,6 +190,22 @@ export const POSES = {
     legA: { target: [76, 13], bend: 1, foot: 90 },
     legB: { target: [74, 27], bend: 1, foot: 90 },
   },
+  /** au volant, de trois quarts vers la droite (mirror pour la gauche) : mains sur le volant devant soi */
+  conduire: {
+    turn: 0.6, pelvis: [0, 45], torso: -6, head: -3,
+    armA: { target: [27, 3], bend: -1, hand: "fist" },
+    armB: { target: [31, 7], bend: -1, hand: "fist" },
+    legA: { target: [24, 12], bend: 1 },
+    legB: { target: [29, 12], bend: 1 },
+  },
+  /** assis à une table, de trois quarts vers la droite (mirror pour la gauche) : avant-bras posés sur la table */
+  assisTable: {
+    turn: 0.6, pelvis: [0, 46], torso: 5, head: -2,
+    armA: { target: [23, -12], bend: -1, hand: "relaxed", handAngle: -5 },
+    armB: { target: [27, -10], bend: -1, hand: "relaxed", handAngle: 0 },
+    legA: { target: [22, 6], bend: 1 },
+    legB: { target: [27, 6], bend: 1 },
+  },
   assis: {
     turn: 0.55, pelvis: [0, 46], torso: -2, head: 4,
     armA: { target: [21, -31], bend: -1, hand: "relaxed", handAngle: -50 },

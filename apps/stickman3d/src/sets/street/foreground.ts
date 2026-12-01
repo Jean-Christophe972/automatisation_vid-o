@@ -1,6 +1,7 @@
 import { ellipsePts, inPoly, P, rect, Svg } from "../../engine/ink/ink";
 import { Rand } from "../../engine/ink/rng";
-import { LayerSpec, mapper } from "../../engine/scenes/types";
+import { LayerSpec, mapper, Mode } from "../../engine/scenes/types";
+import { finishLayer } from "../../engine/scenes/night";
 import { PAL, SHADE_OPACITY } from "./palette";
 
 const shadeFill = (s: Svg, pts: P[], op = SHADE_OPACITY) => s.fill(pts, PAL.shade, op, ` style="mix-blend-mode:multiply"`);
@@ -17,7 +18,7 @@ const spec = {
 
 export const foregroundLayer: LayerSpec = {
   ...spec,
-  draw: () => {
+  draw: (mode: Mode = "day") => {
     const s = new Svg(spec.texW, spec.texH, 0.95);
     const { X, Y, M } = mapper(spec);
     s.blurred(1.6, () => {
@@ -69,6 +70,6 @@ export const foregroundLayer: LayerSpec = {
         s.ticks({ x: X(cx - rr), y: Y(cy + rr), w: M(rr * 2), h: M(rr * 2) }, { n: 22, len: 14, angle: -40, spread: 40, color: PAL.greenDark, opacity: 0.9, w: 3, seed: `fgl${i}`, inside: inPoly(pts) });
       });
     });
-    return s.toString();
+    return finishLayer(s, mode, { tint: "#3c3a72", rainTint: "#9a9fb9" });
   },
 };

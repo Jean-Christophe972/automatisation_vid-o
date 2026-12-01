@@ -1,6 +1,7 @@
 import { ellipsePts, INK, INK_FINE, inPoly, P, rect, Svg } from "../../engine/ink/ink";
 import { Rand } from "../../engine/ink/rng";
-import { LayerSpec, mapper } from "../../engine/scenes/types";
+import { LayerSpec, mapper, Mode } from "../../engine/scenes/types";
+import { finishLayer } from "../../engine/scenes/night";
 import { PAL, SHADE_OPACITY } from "./palette";
 
 // Plan moyen : la rangée d'immeubles de l'autre côté de la rue (z = -30 m), trottoir d'en face compris.
@@ -212,7 +213,7 @@ const bistroTable = (s: Svg, m: Mapper, x: number, seed: string) => {
 
 export const facadesLayer: LayerSpec = {
   ...spec,
-  draw: () => {
+  draw: (mode: Mode = "day") => {
     const s = new Svg(spec.texW, spec.texH, K);
     const m = mapper(spec);
     const { X, Y, M } = m;
@@ -504,6 +505,15 @@ export const facadesLayer: LayerSpec = {
 
     // ---------- trottoir d'en face : bordure vue de face ----------
     s.shape(s.hand(rect(X(-10.4), Y(0.12), M(20.8), M(0.12)), 0.6, "plinth"), { seed: "plinth", fill: "#a59cb8", w: 2.6 });
-    return s.toString();
+    return finishLayer(s, mode, { tint: "#4f5296", rainTint: "#a7abc4", glows: [
+        { x: X(-1.3), y: Y(3.7), rx: M(1.6), ry: M(1.6), color: "#ffcc7a", opacity: 0.85 },
+        { x: X(-4.45), y: Y(1.5), rx: M(2.2), ry: M(1.4), color: "#ffd38a", opacity: 0.75 },
+        { x: X(1.7), y: Y(1.6), rx: M(2.6), ry: M(1.4), color: "#ffc070", opacity: 0.75 },
+      ],
+      lit: (l) => {
+        ([[-9.1, 6.6, 0.95, 1.8], [-5.27, 6.35, 0.85, 1.6], [-2.27, 3.85, 0.85, 1.75], [1.25, 3.95, 0.95, 1.9], [-0.35, 6.85, 0.95, 1.8], [8.9, 3.7, 0.95, 1.75]] as Array<[number, number, number, number]>).forEach(([x, y, w, h], i) =>
+          l.fill(rect(X(x + 0.04), Y(y + h - 0.04), M(w - 0.08), M(h - 0.08)), i % 2 ? "#ffd98f" : "#ffe7a8", 0.88),
+        );
+      } });
   },
 };

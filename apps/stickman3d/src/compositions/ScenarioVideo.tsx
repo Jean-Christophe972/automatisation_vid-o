@@ -53,7 +53,10 @@ export const ScenarioVideo: React.FC<ScenarioProps> = (props) => {
     return [c.x, floor + h, c.z];
   };
   const fxSvg = drawEffects(
-    R.effects.filter((e) => !["punch", "shake", "flash"].includes(e.type)).map((e) => ({ ...e, head: headOf(e.who ?? "main") })),
+    [
+      ...R.effects.filter((e) => !["punch", "shake", "flash"].includes(e.type)).map((e) => ({ ...e, head: headOf(e.who ?? "main") })),
+      ...(R.mode === "rain" ? [{ type: "rain", t: 0, dur: R.sc.duration }] : []),
+    ],
     t,
     cam,
     width,
@@ -66,7 +69,7 @@ export const ScenarioVideo: React.FC<ScenarioProps> = (props) => {
     <AbsoluteFill style={{ backgroundColor: clear }}>
       <ThreeCanvas width={width} height={height} flat linear gl={{ antialias: true, preserveDrawingBuffer: true }} onCreated={({ gl }) => gl.setClearColor(clear)}>
         <CameraRig pose={cam} />
-        <SetView layers={R.decor.layers} mode={R.mode} cameraZ={cam.position[2]} />
+        <SetView layers={R.decor.layers} mode={R.mode} cameraZ={cam.position[2]} time={t} />
         {states.map((ch) => (
           <Character3D
             key={ch.id}

@@ -57,19 +57,19 @@ export const useSetTextures = (layers: LayerSpec[], mode: Mode = "day") => {
   return state?.textures ?? null;
 };
 
-export const LayerMesh: React.FC<{ spec: LayerSpec; tex: THREE.Texture }> = ({ spec, tex }) => {
+export const LayerMesh: React.FC<{ spec: LayerSpec; tex: THREE.Texture; offsetX?: number }> = ({ spec, tex, offsetX = 0 }) => {
   const p = spec.placement;
   const mat = <meshBasicMaterial map={tex} transparent depthWrite={false} toneMapped={false} side={THREE.DoubleSide} />;
   if (p.kind === "vertical") {
     return (
-      <mesh position={[(p.x0 + p.x1) / 2, (p.y0 + p.y1) / 2, p.z]} renderOrder={spec.order}>
+      <mesh position={[(p.x0 + p.x1) / 2 + offsetX, (p.y0 + p.y1) / 2, p.z]} renderOrder={spec.order}>
         <planeGeometry args={[p.x1 - p.x0, p.y1 - p.y0]} />
         {mat}
       </mesh>
     );
   }
   return (
-    <mesh position={[(p.x0 + p.x1) / 2, p.y ?? 0, (p.z0 + p.z1) / 2]} rotation={[-Math.PI / 2, 0, 0]} renderOrder={spec.order}>
+    <mesh position={[(p.x0 + p.x1) / 2 + offsetX, p.y ?? 0, (p.z0 + p.z1) / 2]} rotation={[-Math.PI / 2, 0, 0]} renderOrder={spec.order}>
       <planeGeometry args={[p.x1 - p.x0, p.z1 - p.z0]} />
       {mat}
     </mesh>

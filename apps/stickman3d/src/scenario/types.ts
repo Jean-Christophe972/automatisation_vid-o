@@ -88,6 +88,8 @@ export interface Actor {
   pose?: string;
   expression?: string;
   facing?: Facing;
+  /** pose de départ inversée (assis face à quelqu'un, au volant vers la gauche…) */
+  mirror?: boolean;
 }
 
 export interface Scenario {
@@ -98,9 +100,9 @@ export interface Scenario {
   outfit?: string;
   voices: VoiceLine[];
   /** moment de la journée (le décor doit avoir la version demandée) */
-  time?: "day" | "night";
+  time?: "day" | "night" | "rain";
   /** position de départ : x (m) ou un point nommé du décor (spot) */
-  character: { x?: number; spot?: string; pose?: string; expression?: string; facing?: Facing };
+  character: { x?: number; spot?: string; pose?: string; expression?: string; facing?: Facing; mirror?: boolean };
   /** autres personnages animés (dialogues) */
   others?: Actor[];
   actions: Action[];
