@@ -31,21 +31,27 @@ Schéma : `packages/schemas/stickman_scenario.schema.json`.
 
 ## Bibliothèque (n'utiliser que celle-ci)
 
+Les listes exactes font foi dans le code : `src/engine/character/presets.ts` (POSES, EXPRESSIONS),
+`src/engine/character/cast.ts` (personnages), `src/scenario/decors.ts` (décors, points, lumière, figurants).
+
 | Élément | Valeurs |
 |---|---|
-| decor | `street` (personnage de x = -2,6 à 2,6 ; hors champ au-delà de ±1,5 en plan large) |
-| pose | `debout`, `attente` (face caméra, bras le long du corps), `surpris`, `pointe`, `brasCroises` ; `mirror: true` pour l'inverser |
-| expression | `neutre`, `joie`, `surprise`, `colere`, `malice` |
-| outfit | `base`, `casquette`, `lunettes`, `bureau` |
-| actions | `walk {to, speed}`, `turn {to: camera/left/right}`, `pose {pose, spring, dur}`, `expression`, `react {kind: surprise/jump/flinch}`, `jab`, `blink`, `look {look:[x,y]}`, `outfit` |
-| camera.framing | `wide` (rue entière), `medium` (en pied), `close` (genoux-tête), `face` (visage) ; `offsetX` pour varier l'angle |
+| decor (+ `time`) | `street` (jour), `salon`, `chambre`, `openspace`, `banque` (jour et `night`) |
+| points (`spot`) | communs : `horsChampGauche`, `gauche`, `centre`, `droite`, `horsChampDroite` ; salon : `canape` (pose `assisFace`) ; chambre : `lit` (pose `dormir`) ; open space : `machineCafe` ; banque : `file`, `guichet`, `coffre` |
+| pose | debout, attente, marche (action walk), pointe, brasCroises, surpris, assisFace, assis, allonge, dormir, courir, sautJoie, danser, tomberGenoux, panique, haussement, reflexion, telephoneOreille, regarderTelephone, compterBillets, applaudir, pouce, signeMain, cacherVisage, effondre, victoire ; `mirror: true` pour l'inverser |
+| expression | neutre, joie, surprise, colere, malice, sourireEnCoin, sceptique, triste, pleurs, peur, degout, amoureux, chocExtreme, fatigue, gene, fierte, larmesDeJoie, dort |
+| outfit (personnage joué) | `base` (héros) ou un personnage : crush, ami, patron, parent, guichetier, riche, agent, figurant1-3 ; tenues du héros : casquette, lunettes, bureau |
+| actions | `walk {to: x ou spot}`, `turn`, `pose`, `expression`, `react {surprise/jump/flinch}`, `jab`, `blink`, `look`, `outfit` |
+| camera.framing | `wide`, `medium`, `close`, `face` ; `offsetX` pour varier l'angle ; `ease: cut` pour couper |
+| effects | `punch`, `flash`, `shake` |
 
-Automatique, ne pas l'écrire : lèvres sur la voix, sous-titres, clignements (~3 s), respiration à l'arrêt,
-regard dans le sens de la marche, arrêt de la marche sur les deux pieds.
+Automatique, ne pas l'écrire : lèvres sur la voix, sous-titres, clignements, respiration, regard dans le sens de la marche,
+lumière du décor sur le personnage (côté, teintes, ombre au sol), figurants du décor (collègues, guichetier, agent),
+masquage des plans trop proches de la caméra. Voix par défaut : Hugo (ElevenLabs), réglée dans scripts/voice.mjs.
 
-Manquent encore (brief) : poses haussement d'épaules, mains sur hanches, choc, réflexion, victoire, course, assis, salut ;
-expressions triste, sceptique, peur ; autres décors. S'il en faut un, l'ajouter au moteur (une fois, réutilisable),
-le montrer sur une planche, le faire valider, puis seulement l'utiliser.
+Limites actuelles : un seul personnage joué par scénario (les autres sont des figurants fixes du décor) ;
+décors 5 à 12 du brief à venir. Si un élément manque, l'ajouter au moteur (une fois, réutilisable), le montrer sur
+une planche, le faire valider, puis seulement l'utiliser.
 
 ## Règles de mise en scène
 
