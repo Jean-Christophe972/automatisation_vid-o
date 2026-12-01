@@ -15,9 +15,11 @@ const [id, text] = argv.filter((a, i) => !a.startsWith("--") && !(i > 0 && argv[
 if (!id || !text) { console.error('usage : node scripts/voice.mjs <id> "<texte>"'); process.exit(1); }
 const env = loadEnv();
 if (!env.ELEVENLABS_API_KEY) { console.error("ELEVENLABS_API_KEY absente du .env"); process.exit(1); }
-// voix par défaut : « Liam » (voix standard ElevenLabs, jeune, masculine) ; à remplacer via ELEVENLABS_VOICE_ID
-const voice = opt("voice", env.ELEVENLABS_VOICE_ID || "TX3LPaxmHKxFdv7VOQHJ");
-const model = opt("model", env.ELEVENLABS_MODEL || "eleven_flash_v2_5");
+// voix par défaut du compte A : « Hugo – Punchy French Creator » (bibliothèque ElevenLabs), choisie le 01/12
+// parmi 5 essais ; modèle multilingue v2 (plus expressif que Flash). Surchargeable par .env ou --voice / --model.
+export const DEFAULT_VOICE = "3Tp5mYhT9wrfnry9pzvV";
+const voice = opt("voice", env.ELEVENLABS_VOICE_ID || DEFAULT_VOICE);
+const model = opt("model", env.ELEVENLABS_MODEL || "eleven_multilingual_v2");
 // voix vivante de conteur : stabilité basse, style haut (réglables)
 const settings = {
   stability: Number(opt("stability", env.ELEVENLABS_STABILITY || 0.3)),

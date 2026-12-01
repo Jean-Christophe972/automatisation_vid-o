@@ -26,6 +26,65 @@ export const EXPRESSIONS = {
     eyeMode: "open", eyeOpen: 0.7, eyeScale: 1, pupil: 0.95, look: [0.15, 0], lid: 8, lowerLid: 0.15,
     browY: 1, browTilt: -0.35, browArch: 0.5, smile: 0.7, open: 0, width: 8.5, round: 0, teeth: "none", tongue: false, blush: 0, mark: "none",
   },
+  // ---- bibliothèque étape 2 ----
+  sourireEnCoin: {
+    eyeMode: "open", eyeOpen: 0.66, eyeScale: 1, pupil: 1, look: [0.25, 0], lid: 6, lowerLid: 0.12,
+    browY: 0, browTilt: -0.2, browArch: 0.3, smile: 0.15, open: 0, width: 8, round: 0, teeth: "none", tongue: false, blush: 0, mark: "none",
+    smirk: 1, browAsym: 0.45,
+  },
+  sceptique: {
+    eyeMode: "open", eyeOpen: 0.6, eyeScale: 1, pupil: 0.95, look: [-0.25, 0], lid: 4, lowerLid: 0.2,
+    browY: -0.5, browTilt: -0.3, browArch: 0.1, smile: -0.2, open: 0, width: 6.5, round: 0, teeth: "none", tongue: false, blush: 0, mark: "none",
+    smirk: -0.6, browAsym: 1,
+  },
+  triste: {
+    eyeMode: "open", eyeOpen: 0.62, eyeScale: 1, pupil: 1.1, look: [0, -0.55], lid: -14, lowerLid: 0,
+    browY: 0.8, browTilt: 1.1, browArch: -0.2, smile: -0.75, open: 0, width: 6.5, round: 0, teeth: "none", tongue: false, blush: 0, mark: "none",
+  },
+  pleurs: {
+    eyeMode: "closed", eyeOpen: 0.2, eyeScale: 1, pupil: 1, look: [0, 0], lid: -14, lowerLid: 0,
+    browY: 1.6, browTilt: 1.4, browArch: -0.3, smile: -1, open: 0.95, width: 10, round: 0, teeth: "top", tongue: true, blush: 0.5, mark: "none",
+    tears: 1, wavy: 0.6,
+  },
+  peur: {
+    eyeMode: "open", eyeOpen: 1.2, eyeScale: 1.12, pupil: 0.5, look: [0, 0], lid: 0, lowerLid: 0,
+    browY: 3.5, browTilt: 1.3, browArch: 0.2, smile: -0.6, open: 0.55, width: 8, round: 0, teeth: "both", tongue: false, blush: 0, mark: "none",
+    wavy: 1, sweat: 1, gloom: 1,
+  },
+  degout: {
+    eyeMode: "open", eyeOpen: 0.5, eyeScale: 0.95, pupil: 0.9, look: [-0.3, 0], lid: 12, lowerLid: 0.45,
+    browY: -1.6, browTilt: -0.9, browArch: 0, smile: -0.85, open: 0.6, width: 9, round: 0, teeth: "both", tongue: false, blush: 0, mark: "none",
+    smirk: -1, browAsym: -0.3, wavy: 0.35,
+  },
+  amoureux: {
+    eyeMode: "heart", eyeOpen: 1, eyeScale: 1.15, pupil: 1, look: [0, 0], lid: 0, lowerLid: 0,
+    browY: 2.5, browTilt: 0.5, browArch: 0.9, smile: 0.9, open: 0.35, width: 8, round: 0, teeth: "none", tongue: true, blush: 1, mark: "heart",
+  },
+  chocExtreme: {
+    eyeMode: "open", eyeOpen: 1.3, eyeScale: 1.38, pupil: 0.38, look: [0, 0], lid: 0, lowerLid: 0,
+    browY: 7, browTilt: 0.4, browArch: 1.2, smile: -0.1, open: 1, width: 8.5, round: 0, teeth: "top", tongue: true, blush: 0, mark: "surprise",
+    jaw: 1.1, gloom: 0.5,
+  },
+  fatigue: {
+    eyeMode: "open", eyeOpen: 0.32, eyeScale: 0.95, pupil: 1, look: [0, -0.3], lid: -10, lowerLid: 0.1,
+    browY: -1, browTilt: 0.6, browArch: -0.2, smile: -0.25, open: 0.22, width: 5.5, round: 0, teeth: "none", tongue: false, blush: 0, mark: "none",
+    bags: 1, wavy: 0.25,
+  },
+  gene: {
+    eyeMode: "open", eyeOpen: 0.75, eyeScale: 0.95, pupil: 0.85, look: [-0.6, -0.3], lid: -6, lowerLid: 0.15,
+    browY: 1.2, browTilt: 0.8, browArch: 0.1, smile: 0.25, open: 0, width: 6, round: 0, teeth: "none", tongue: false, blush: 1.4, mark: "none",
+    wavy: 0.9, sweat: 0.85,
+  },
+  fierte: {
+    eyeMode: "closed", eyeOpen: 0.3, eyeScale: 1, pupil: 1, look: [0, 0], lid: 0, lowerLid: 0,
+    browY: 2.6, browTilt: -0.15, browArch: 0.7, smile: 0.85, open: 0, width: 9, round: 0, teeth: "none", tongue: false, blush: 0.25, mark: "none",
+    smirk: 0.35,
+  },
+  larmesDeJoie: {
+    eyeMode: "happy", eyeOpen: 1, eyeScale: 1, pupil: 1, look: [0, 0], lid: 0, lowerLid: 0,
+    browY: 2.2, browTilt: 0.9, browArch: 0.4, smile: 1, open: 0.9, width: 12.5, round: 0, teeth: "top", tongue: true, blush: 1, mark: "none",
+    tears: 1,
+  },
 } satisfies Record<string, Expression>;
 
 export type ExpressionName = keyof typeof EXPRESSIONS;
@@ -53,6 +112,14 @@ export const mixExpr = (a: Expression, b: Expression, t: number): Expression => 
     tongue: pick(a.tongue, b.tongue),
     blush: m(a.blush, b.blush),
     mark: pick(a.mark, b.mark),
+    smirk: m(a.smirk ?? 0, b.smirk ?? 0),
+    browAsym: m(a.browAsym ?? 0, b.browAsym ?? 0),
+    wavy: m(a.wavy ?? 0, b.wavy ?? 0),
+    tears: m(a.tears ?? 0, b.tears ?? 0),
+    sweat: m(a.sweat ?? 0, b.sweat ?? 0),
+    bags: m(a.bags ?? 0, b.bags ?? 0),
+    jaw: m(a.jaw ?? 0, b.jaw ?? 0),
+    gloom: m(a.gloom ?? 0, b.gloom ?? 0),
   };
 };
 
@@ -101,6 +168,134 @@ export const POSES = {
     armB: { target: [15, -29], bend: 1, hand: "open" },
     legA: { target: [-9.5, 6], bend: -1 },
     legB: { target: [9.5, 6], bend: 1 },
+  },
+  // ---- bibliothèque étape 2 ----
+  assis: {
+    turn: 0.55, pelvis: [0, 46], torso: -2, head: 4,
+    armA: { target: [21, -31], bend: -1, hand: "relaxed", handAngle: -50 },
+    armB: { target: [25, -29], bend: -1, hand: "relaxed", handAngle: -45 },
+    legA: { target: [22, 6], bend: 1 },
+    legB: { target: [27, 6], bend: 1 },
+  },
+  allonge: {
+    turn: 0, pelvis: [20, 19], torso: -90, head: 22,
+    armA: { target: [-2, -38], bend: 1, hand: "relaxed" },
+    armB: { target: [-13, -18], bend: 1, hand: "relaxed", handAngle: 20 },
+    legA: { target: [76, 13], bend: 1, foot: 90 },
+    legB: { target: [74, 27], bend: 1, foot: 90 },
+  },
+  courir: {
+    turn: 0.72, pelvis: [0, 63], torso: 14, head: -8, squash: 0.03,
+    armA: { target: [16, -11], bend: -1, hand: "fist" },
+    armB: { target: [-15, -17], bend: -1, hand: "fist" },
+    legA: { target: [-27, 15], bend: 1, foot: -45 },
+    legB: { target: [21, 27], bend: 1, foot: 18 },
+  },
+  sautJoie: {
+    turn: 0.03, pelvis: [0, 92], torso: 0, head: -6, squash: 0.05,
+    armA: { target: [-27, 30], bend: 1, hand: "fist" },
+    armB: { target: [27, 30], bend: -1, hand: "fist" },
+    legA: { target: [-17, 63], bend: -1, foot: -20 },
+    legB: { target: [17, 63], bend: 1, foot: 20 },
+  },
+  danser: {
+    turn: 0.15, pelvis: [3, 58], torso: -6, head: 10, hipTilt: 10, shoulderTilt: -8,
+    armA: { target: [-5, 41], bend: 1, hand: "point", handAngle: 100 },
+    armB: { target: [17, -31], bend: -1, hand: "point", handAngle: -60 },
+    legA: { target: [-15, 24], bend: -1, foot: 10 },
+    legB: { target: [9, 6], bend: 1 },
+  },
+  tomberGenoux: {
+    turn: 0.55, pelvis: [0, 33], torso: 8, head: 18,
+    armA: { target: [6, -29], bend: -1, hand: "open" },
+    armB: { target: [9, -29], bend: -1, hand: "open" },
+    // genoux au sol devant le bassin, tibias couchés vers l'arrière
+    legA: { target: [-14, 5], bend: 1, foot: -75 },
+    legB: { target: [-10, 6], bend: 1, foot: -75 },
+  },
+  panique: {
+    turn: 0.02, pelvis: [0, 60], torso: 0, head: 0, shrug: 3,
+    armA: { target: [-8, 44], bend: 1, hand: "open", handAngle: 62, overHead: true },
+    armB: { target: [8, 44], bend: -1, hand: "open", handAngle: 118, overHead: true },
+    legA: { target: [-6, 6], bend: 1 },
+    legB: { target: [6, 6], bend: -1 },
+  },
+  haussement: {
+    turn: 0.03, pelvis: [0, 60], torso: 0, head: 8, shrug: 4, headLift: -2,
+    armA: { target: [-21, -23], bend: 1, hand: "open", handAngle: 165 },
+    armB: { target: [21, -23], bend: -1, hand: "open", handAngle: 15 },
+    legA: { target: [-9, 6], bend: -1 },
+    legB: { target: [9, 6], bend: 1 },
+  },
+  reflexion: {
+    turn: 0.1, pelvis: [1.5, 60], torso: 0, head: 10, hipTilt: 5,
+    armA: { target: [25, -20], bend: -1, hand: "relaxed", handAngle: 10 },
+    armB: { target: [-9.5, 8], bend: -1, hand: "fist", handAngle: 100, overHead: true },
+    legA: { target: [-10, 6], bend: -1 },
+    legB: { target: [8, 6], bend: 1 },
+  },
+  telephoneOreille: {
+    turn: 0.12, pelvis: [1.5, 60], torso: 0, head: -6, hipTilt: 5,
+    armA: { target: [0.5, -29], bend: -1, hand: "fist", handAngle: -10, thumb: -1 },
+    armB: { target: [10.5, 28], bend: -1, hand: "phone", handAngle: 95, overHead: true },
+    legA: { target: [-10.5, 6], bend: -1 },
+    legB: { target: [8, 6], bend: 1 },
+  },
+  regarderTelephone: {
+    turn: 0.05, pelvis: [0, 60], torso: 2, head: 6, headLift: -2,
+    armA: { target: [12, -23], bend: -1, hand: "relaxed", handAngle: 25 },
+    armB: { target: [-11, -20], bend: 1, hand: "phone", handAngle: 160 },
+    legA: { target: [-9, 6], bend: -1 },
+    legB: { target: [9, 6], bend: 1 },
+  },
+  compterBillets: {
+    turn: 0.05, pelvis: [0, 60], torso: 0, head: 6,
+    armA: { target: [7, -21], bend: -1, hand: "bills", handAngle: 25, handScale: 1.25, front: true },
+    armB: { target: [-4, -16], bend: 1, hand: "relaxed", handAngle: 200 },
+    legA: { target: [-9, 6], bend: -1 },
+    legB: { target: [9, 6], bend: 1 },
+  },
+  applaudir: {
+    turn: 0.03, pelvis: [0, 60], torso: -2, head: -4,
+    armA: { target: [12.5, -15], bend: -1, hand: "relaxed", handAngle: 75 },
+    armB: { target: [-12.5, -15], bend: 1, hand: "relaxed", handAngle: 105 },
+    legA: { target: [-9, 6], bend: -1 },
+    legB: { target: [9, 6], bend: 1 },
+  },
+  pouce: {
+    turn: 0.1, pelvis: [1.5, 60], torso: -2, head: 6, hipTilt: 5,
+    armA: { target: [-3.5, -41.5], bend: -1, hand: "relaxed" },
+    armB: { target: [17, -13], bend: -1, hand: "thumbUp", handAngle: 0, thumb: 1 },
+    legA: { target: [-10.5, 6], bend: -1 },
+    legB: { target: [8, 6], bend: 1 },
+  },
+  signeMain: {
+    turn: 0.08, pelvis: [1.5, 60], torso: -3, head: 7, hipTilt: 4,
+    armA: { target: [-3.5, -41.5], bend: -1, hand: "relaxed" },
+    armB: { target: [25, 26], bend: -1, hand: "open", handAngle: 90 },
+    legA: { target: [-10.5, 6], bend: -1 },
+    legB: { target: [8, 6], bend: 1 },
+  },
+  cacherVisage: {
+    turn: 0.03, pelvis: [0, 59], torso: 5, head: 0, shrug: 2,
+    armA: { target: [8.5, 30], bend: 1, hand: "open", handAngle: 88, overHead: true },
+    armB: { target: [-8.5, 30], bend: -1, hand: "open", handAngle: 92, overHead: true },
+    legA: { target: [-7, 6], bend: 1 },
+    legB: { target: [7, 6], bend: -1 },
+  },
+  effondre: {
+    turn: 0.55, pelvis: [0, 15], torso: 22, head: 22,
+    armA: { target: [9, -27], bend: -1, hand: "relaxed" },
+    armB: { target: [12, -28], bend: -1, hand: "relaxed" },
+    legA: { target: [41, 7], bend: 1, foot: 70 },
+    legB: { target: [45, 9], bend: 1, foot: 70 },
+  },
+  victoire: {
+    turn: 0.03, pelvis: [0, 61], torso: -4, head: -10, squash: 0.03,
+    armA: { target: [-26, 31], bend: 1, hand: "fist" },
+    armB: { target: [26, 31], bend: -1, hand: "fist" },
+    legA: { target: [-12.5, 6], bend: -1 },
+    legB: { target: [12.5, 6], bend: 1 },
   },
 } satisfies Record<string, Pose>;
 

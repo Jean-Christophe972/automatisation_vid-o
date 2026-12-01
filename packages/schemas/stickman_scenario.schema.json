@@ -4,79 +4,249 @@
   "title": "Scénario de vidéo stickman (apps/stickman3d)",
   "description": "Un fichier par vidéo. Rendu : node apps/stickman3d/scripts/make.mjs scenarios/<id>.json. La validation complète (noms de poses, mots des répliques, temps) est faite par le moteur avant le rendu (src/scenario/validate.ts).",
   "type": "object",
-  "required": ["id", "decor", "duration", "voices", "character", "actions", "camera"],
+  "required": [
+    "id",
+    "decor",
+    "duration",
+    "voices",
+    "character",
+    "actions",
+    "camera"
+  ],
   "additionalProperties": false,
   "$defs": {
     "time": {
       "description": "Secondes depuis le début, ou un mot d'une réplique.",
       "oneOf": [
-        { "type": "number", "minimum": 0 },
+        {
+          "type": "number",
+          "minimum": 0
+        },
         {
           "type": "object",
-          "required": ["word"],
+          "required": [
+            "word"
+          ],
           "additionalProperties": false,
           "properties": {
-            "word": { "type": "string" },
-            "voice": { "type": "string" },
-            "nth": { "type": "integer", "minimum": 1 },
-            "offset": { "type": "number" }
+            "word": {
+              "type": "string"
+            },
+            "voice": {
+              "type": "string"
+            },
+            "nth": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "offset": {
+              "type": "number"
+            }
           }
         }
       ]
     },
-    "facing": { "enum": ["camera", "left", "right"] },
-    "pose": { "enum": ["debout", "pointe", "brasCroises", "attente", "surpris"] },
-    "expression": { "enum": ["neutre", "joie", "surprise", "colere", "malice"] },
-    "outfit": { "enum": ["base", "casquette", "lunettes", "bureau"] }
+    "facing": {
+      "enum": [
+        "camera",
+        "left",
+        "right"
+      ]
+    },
+    "pose": {
+      "enum": [
+        "debout",
+        "pointe",
+        "brasCroises",
+        "attente",
+        "surpris",
+        "assis",
+        "allonge",
+        "courir",
+        "sautJoie",
+        "danser",
+        "tomberGenoux",
+        "panique",
+        "haussement",
+        "reflexion",
+        "telephoneOreille",
+        "regarderTelephone",
+        "compterBillets",
+        "applaudir",
+        "pouce",
+        "signeMain",
+        "cacherVisage",
+        "effondre",
+        "victoire"
+      ]
+    },
+    "expression": {
+      "enum": [
+        "neutre",
+        "joie",
+        "surprise",
+        "colere",
+        "malice",
+        "sourireEnCoin",
+        "sceptique",
+        "triste",
+        "pleurs",
+        "peur",
+        "degout",
+        "amoureux",
+        "chocExtreme",
+        "fatigue",
+        "gene",
+        "fierte",
+        "larmesDeJoie"
+      ]
+    },
+    "outfit": {
+      "enum": [
+        "base",
+        "casquette",
+        "lunettes",
+        "bureau"
+      ]
+    }
   },
   "properties": {
-    "id": { "type": "string", "pattern": "^[A-Za-z0-9_-]+$" },
-    "decor": { "enum": ["street"] },
-    "duration": { "type": "number", "exclusiveMinimum": 0, "maximum": 180 },
-    "outfit": { "$ref": "#/$defs/outfit" },
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]+$"
+    },
+    "decor": {
+      "enum": [
+        "street"
+      ]
+    },
+    "duration": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 180
+    },
+    "outfit": {
+      "$ref": "#/$defs/outfit"
+    },
     "voices": {
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["id", "text", "at"],
+        "required": [
+          "id",
+          "text",
+          "at"
+        ],
         "additionalProperties": false,
         "properties": {
-          "id": { "type": "string", "pattern": "^[A-Za-z0-9_-]+$" },
-          "text": { "type": "string", "description": "Texte exact dit par la voix, sans consigne de style." },
-          "at": { "type": "number", "minimum": 0 },
-          "volume": { "type": "number", "minimum": 0, "maximum": 1 }
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]+$"
+          },
+          "text": {
+            "type": "string",
+            "description": "Texte exact dit par la voix, sans consigne de style."
+          },
+          "at": {
+            "type": "number",
+            "minimum": 0
+          },
+          "volume": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
         }
       }
     },
     "character": {
       "type": "object",
-      "required": ["x"],
+      "required": [
+        "x"
+      ],
       "additionalProperties": false,
       "properties": {
-        "x": { "type": "number", "description": "Position de départ (m) ; rue : -2,6 à 2,6 (hors champ au-delà de ±1,5 en plan large)." },
-        "pose": { "$ref": "#/$defs/pose" },
-        "expression": { "$ref": "#/$defs/expression" },
-        "facing": { "$ref": "#/$defs/facing" }
+        "x": {
+          "type": "number",
+          "description": "Position de départ (m) ; rue : -2,6 à 2,6 (hors champ au-delà de ±1,5 en plan large)."
+        },
+        "pose": {
+          "$ref": "#/$defs/pose"
+        },
+        "expression": {
+          "$ref": "#/$defs/expression"
+        },
+        "facing": {
+          "$ref": "#/$defs/facing"
+        }
       }
     },
     "actions": {
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["at", "do"],
+        "required": [
+          "at",
+          "do"
+        ],
         "properties": {
-          "at": { "$ref": "#/$defs/time" },
-          "do": { "enum": ["walk", "turn", "pose", "expression", "react", "jab", "blink", "look", "outfit"] },
-          "to": { "description": "walk : x d'arrivée (m) ; turn : camera | left | right" },
-          "speed": { "type": "number", "description": "walk : m/s (défaut 0,95)" },
-          "pose": { "$ref": "#/$defs/pose" },
-          "spring": { "type": "boolean" },
-          "mirror": { "type": "boolean" },
-          "expression": { "$ref": "#/$defs/expression" },
-          "kind": { "enum": ["surprise", "jump", "flinch"] },
-          "look": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
-          "outfit": { "$ref": "#/$defs/outfit" },
-          "dur": { "type": "number", "minimum": 0 }
+          "at": {
+            "$ref": "#/$defs/time"
+          },
+          "do": {
+            "enum": [
+              "walk",
+              "turn",
+              "pose",
+              "expression",
+              "react",
+              "jab",
+              "blink",
+              "look",
+              "outfit"
+            ]
+          },
+          "to": {
+            "description": "walk : x d'arrivée (m) ; turn : camera | left | right"
+          },
+          "speed": {
+            "type": "number",
+            "description": "walk : m/s (défaut 0,95)"
+          },
+          "pose": {
+            "$ref": "#/$defs/pose"
+          },
+          "spring": {
+            "type": "boolean"
+          },
+          "mirror": {
+            "type": "boolean"
+          },
+          "expression": {
+            "$ref": "#/$defs/expression"
+          },
+          "kind": {
+            "enum": [
+              "surprise",
+              "jump",
+              "flinch"
+            ]
+          },
+          "look": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "outfit": {
+            "$ref": "#/$defs/outfit"
+          },
+          "dur": {
+            "type": "number",
+            "minimum": 0
+          }
         }
       }
     },
@@ -85,13 +255,33 @@
       "minItems": 1,
       "items": {
         "type": "object",
-        "required": ["at", "framing"],
+        "required": [
+          "at",
+          "framing"
+        ],
         "additionalProperties": false,
         "properties": {
-          "at": { "$ref": "#/$defs/time" },
-          "framing": { "enum": ["wide", "medium", "close", "face"] },
-          "ease": { "enum": ["smooth", "fast", "cut"] },
-          "offsetX": { "type": "number" }
+          "at": {
+            "$ref": "#/$defs/time"
+          },
+          "framing": {
+            "enum": [
+              "wide",
+              "medium",
+              "close",
+              "face"
+            ]
+          },
+          "ease": {
+            "enum": [
+              "smooth",
+              "fast",
+              "cut"
+            ]
+          },
+          "offsetX": {
+            "type": "number"
+          }
         }
       }
     },
@@ -99,20 +289,42 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["at", "type"],
+        "required": [
+          "at",
+          "type"
+        ],
         "additionalProperties": false,
         "properties": {
-          "at": { "$ref": "#/$defs/time" },
-          "type": { "enum": ["punch", "shake", "flash"] },
-          "dur": { "type": "number" },
-          "amount": { "type": "number" }
+          "at": {
+            "$ref": "#/$defs/time"
+          },
+          "type": {
+            "enum": [
+              "punch",
+              "shake",
+              "flash"
+            ]
+          },
+          "dur": {
+            "type": "number"
+          },
+          "amount": {
+            "type": "number"
+          }
         }
       }
     },
     "captions": {
       "type": "object",
       "additionalProperties": false,
-      "properties": { "y": { "type": "number" }, "hide": { "type": "boolean" } }
+      "properties": {
+        "y": {
+          "type": "number"
+        },
+        "hide": {
+          "type": "boolean"
+        }
+      }
     }
   }
 }

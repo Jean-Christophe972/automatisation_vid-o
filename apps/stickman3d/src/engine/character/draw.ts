@@ -138,6 +138,8 @@ export interface DrawOpts {
   /** px de texture par cm */
   S: number;
   seed?: string;
+  /** décor minimal dessiné sous le personnage (planches : tabouret…), en cm */
+  under?: (s: Svg, T: (v: V) => P, k: number) => void;
 }
 
 export const drawCharacter = (s: Svg, o: DrawOpts) => {
@@ -148,6 +150,7 @@ export const drawCharacter = (s: Svg, o: DrawOpts) => {
   const T = (v: V): P => [o.origin[0] + v[0] * (1 - sq * 0.45) * o.S, o.origin[1] - v[1] * (1 + sq) * o.S];
   const Tp = (pts: V[]) => pts.map(T);
   const shadeFill = (pts: P[], op = 0.5) => s.fill(pts, SHADE, op, ` style="mix-blend-mode:multiply"`);
+  o.under?.(s, T, s.k);
 
   const { up, right, pelvis, wf } = sol;
   const shift = -sol.sinT * 2.5;
@@ -332,6 +335,36 @@ export const drawCharacter = (s: Svg, o: DrawOpts) => {
       line([[7.6, -1.2], [9.2, -0.2]], `k1${id}`);
       line([[7.4, 1.4], [9.0, 2.2]], `k2${id}`);
       line([[2.2, 3.4], [5.0, 3.0], [7.2, 1.0]], `th${id}`, LW.fine * 1.6);
+    } else if (shape === "thumbUp") {
+      part(ellV(H(4.6, 0), 4.9 * hs, 4.5 * hs, rot([1, 0], ang), rot([0, th], ang), 22), `fist${id}`);
+      line([[7.6, -1.6], [9.2, -0.6]], `k1${id}`);
+      line([[7.4, 0.8], [9.0, 1.6]], `k2${id}`);
+      part(tube([H(3.4, 3.2), H(3.9, 10.2)], (t) => (3.1 - t * 0.3) * hs).poly, `thumbU${id}`);
+    } else if (shape === "phone" || shape === "bills") {
+      if (shape === "phone") {
+        // téléphone tenu dans la paume (écran côté personnage : on voit la coque)
+        const ph = Hp([[1.5, -3.8], [15.5, -3.8], [15.5, 3.8], [1.5, 3.8]]);
+        const pp = Tp(ph);
+        s.shape(pp, { seed: `${seed}phone${id}`, fill: "#2c2e3d", noLine: true, cut: 0.2, misreg: 0.5 });
+        s.stroke(Tp(Hp([[2.6, 2.9], [14.4, 2.9]])), { w: LW.fine * 1.2, seed: `${seed}phHi${id}`, color: "#7d8ad0", opacity: 0.9 });
+        s.fill(Tp(ellV(H(13, -1.6), 0.9 * hs, 0.9 * hs, [1, 0], [0, 1], 10)), "#5d6480");
+        s.outline(pp, { seed: `${seed}phoneO${id}`, w: LW.body * 0.8 });
+      } else {
+        // liasse de billets
+        [2, 1, 0].forEach((k) => {
+          const b = Hp([[1 + k * 0.6, -4.2 + k * 0.7], [17 + k * 0.6, -4.6 + k * 0.7], [17.3 + k * 0.6, 3.8 + k * 0.7], [1.2 + k * 0.6, 4.2 + k * 0.7]]);
+          const bp = Tp(b);
+          s.shape(bp, { seed: `${seed}bill${id}${k}`, fill: k === 0 ? "#9cc77e" : "#86b56a", noLine: true, cut: 0.25 });
+          if (k === 0) {
+            s.outline(Tp(Hp([[3, -2.6], [15, -2.9], [15.2, 2.4], [3.2, 2.6]])), { seed: `${seed}billIn${id}`, w: LW.fine, color: "#3f6b34", lineOpacity: 0.8 });
+            s.fill(Tp(ellV(H(9.2, 0), 1.9 * hs, 1.9 * hs, [1, 0], [0, 1], 14)), "#c9e3a8");
+            s.outline(Tp(ellV(H(9.2, 0), 1.9 * hs, 1.9 * hs, [1, 0], [0, 1], 14)), { seed: `${seed}billC${id}`, w: LW.fine, color: "#3f6b34", smooth: true });
+          }
+          s.outline(bp, { seed: `${seed}billO${id}${k}`, w: LW.body * 0.6 });
+        });
+      }
+      part(ellV(H(2.6, 0.4), 4.0 * hs, 4.6 * hs, rot([1, 0], ang), rot([0, th], ang), 20), `palm${id}`);
+      part(tube([H(3.6, 3.6), H(8.2, 3.2)], () => 2.6 * hs).poly, `grip${id}`);
     } else if (shape === "pointViewer") {
       // index pointé vers la caméra : poing, puis doigt en raccourci dont le bout (plus proche) est plus gros
       part(ellV(H(4.2, 0.6), 5.2 * hs, 4.8 * hs, rot([1, 0], ang), rot([0, th], ang), 24), `fist${id}`);
@@ -417,15 +450,82 @@ export const drawCharacter = (s: Svg, o: DrawOpts) => {
         }
       });
     }
+    if ((e.gloom ?? 0) > 0) {
+      s.clipped(Tp(headPts), () => {
+        // pâleur en dégradé sur le haut du front (pas de bande nette)
+        [[24, 40, 0.22], [19, 24, 0.14], [15, 19, 0.07]].forEach(([y0, y1, op]) =>
+          s.fill(Tp([F(-40, y0), F(40, y0), F(40, y1), F(-40, y1)]), "#8f97dc", op * (e.gloom ?? 0), ` style="mix-blend-mode:multiply"`),
+        );
+        for (let k = 0; k < 6; k++) {
+          const x = faceX - 13 + k * 5.2;
+          s.stroke(Tp([F(x, 27 - (k % 2) * 2), F(x + 0.3, 15 + (k % 3))]), { w: LW.fine * 1.5, seed: `${seed}gl${k}`, color: "#4c4f9a", opacity: 0.8 * (e.gloom ?? 0), taper: [0.1, 0.6] });
+        }
+      });
+    }
     drawEye("A", -1);
     drawEye("B", 1);
     drawMouth();
+    const tears = e.tears ?? 0;
+    if (tears > 0) {
+      ([["A", -1], ["B", 1]] as const).forEach(([id, side]) => {
+        const ex = eyes[id].x;
+        const ey = eyes[id].y;
+        if (e.eyeMode === "happy") {
+          // larmes de joie : gouttes qui jaillissent des coins des yeux
+          [0, 1].forEach((k) => {
+            const c = F(ex + side * (9 + k * 4.5), ey + 1 - k * 3);
+            const drop: V[] = Array.from({ length: 16 }, (_, j) => {
+              const a = (j / 16) * Math.PI * 2;
+              const r = 1.6 * tears * (1 + 0.6 * Math.max(0, Math.sin(a)));
+              return add(c, rot([Math.cos(a) * r * 0.8, Math.sin(a) * r], side * 0.6));
+            });
+            s.shape(Tp(drop), { seed: `${seed}jt${id}${k}`, fill: "#9fdcf7", w: LW.fine * 1.2, smooth: true });
+          });
+        } else {
+          // coulées le long des joues
+          const len = 24 * tears;
+          const left: V[] = [];
+          const right: V[] = [];
+          for (let k = 0; k <= 10; k++) {
+            const t = k / 10;
+            const x = ex + side * 3.5 + Math.sin(t * 3) * 0.8 * side;
+            const y = ey - 6.5 - t * len;
+            const wdt = 1.1 + t * 1.6;
+            left.push(F(x - wdt, y));
+            right.push(F(x + wdt, y));
+          }
+          const stream = [...left, ...right.reverse()];
+          s.shape(Tp(stream), { seed: `${seed}tear${id}`, fill: "#9fdcf7", noLine: true, smooth: true, cut: 0.2 });
+          s.fill(Tp(stream.map((p) => add(p, mul(TO_SHADE, 0.7)))), "#6fb6e0", 0.35);
+          s.outline(Tp(stream), { seed: `${seed}tearO${id}`, w: LW.fine * 1.3, smooth: true, color: "#2f4f7a" });
+        }
+      });
+    }
+    if ((e.sweat ?? 0) > 0) {
+      const c = F(-(faceX * 0.3) + 24, 15);
+      const sc = e.sweat ?? 0;
+      const drop: V[] = Array.from({ length: 20 }, (_, j) => {
+        const a = (j / 20) * Math.PI * 2;
+        const r = 2.6 * sc;
+        const pinch = Math.sin(a) > 0 ? 1 + 1.4 * Math.sin(a) ** 3 : 1;
+        return add(c, [Math.cos(a) * r / pinch, Math.sin(a) * r * pinch]);
+      });
+      s.shape(Tp(drop), { seed: `${seed}sweat`, fill: "#a6e0fa", w: LW.fine * 1.5, smooth: true });
+      s.fill(Tp(ellV(add(c, [-0.8 * sc, 0.4 * sc]), 0.6 * sc, 1 * sc, [1, 0], [0, 1], 10)), "#ffffff", 0.9);
+    }
     if (e.mark === "anger") {
       const c = F(19, 20);
       for (let k = 0; k < 4; k++) {
         const pts: V[] = [[1.1, 4.4], [2.0, 2.0], [4.4, 1.1]].map((p) => add(c, rot(p as V, (k * Math.PI) / 2 + sol.head.angle * -1)));
         s.stroke(Tp(pts), { w: LW.face * 1.05, seed: `${seed}ang${k}`, color: ANGER, taper: [0.25, 0.25] });
       }
+    } else if (e.mark === "heart") {
+      const c = F(21, 24);
+      const hp = Array.from({ length: 30 }, (_, k) => {
+        const t = (k / 30) * Math.PI * 2;
+        return add(c, [16 * Math.sin(t) ** 3 * 0.32, (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) * 0.32] as V);
+      });
+      s.shape(Tp(hp), { seed: `${seed}mheart`, fill: "#e5404f", w: LW.face * 0.9, smooth: true });
     } else if (e.mark === "surprise") {
       [62, 90, 118].forEach((a, k) => {
         const d: V = rot([Math.cos(a * DEG), Math.sin(a * DEG)], -sol.head.angle);
@@ -451,12 +551,25 @@ export const drawCharacter = (s: Svg, o: DrawOpts) => {
         return E(cx + Math.cos(a) * rxx, cy + Math.sin(a) * ryy);
       });
     // sourcils
-    const by = ry + 3.6 + e.browY;
+    const by = ry + 3.6 + e.browY + (side === 1 ? (e.browAsym ?? 0) * 3.8 : -(e.browAsym ?? 0) * 1.4);
     const inner = -side * 4.8;
     const outer = side * 6.8;
     const brow: V[] = [E(inner, by + e.browTilt * 3), E(0, by + e.browArch * 1.8 + e.browTilt * 0.9), E(outer, by - e.browTilt * 1.2 - 0.6)];
     s.stroke(Tp(brow), { w: LW.face * 1.5, seed: `${seed}brow${id}`, taper: [0.1, 0.65], pressure: 0.3 });
 
+    if (e.eyeMode === "heart") {
+      const hs = 0.52 * sc;
+      const heart: V[] = Array.from({ length: 40 }, (_, k) => {
+        const t = (k / 40) * Math.PI * 2;
+        return E(16 * Math.sin(t) ** 3 * hs * 0.55, (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) * hs * 0.55 - 0.5);
+      });
+      const hp = Tp(heart);
+      s.shape(hp, { seed: `${seed}heart${id}`, fill: "#e5404f", noLine: true, smooth: true, cut: 0.3, misreg: 0.6 });
+      s.clipped(hp, () => shadeFill(Tp(ell(rx * 1.1, ry * 1.1, 4.2, -4.2)), 0.35));
+      s.fill(Tp(ell(1.5 * sc, 1.1 * sc, -2.6 * sc, 2.6 * sc, 12)), "#ffffff", 0.9);
+      s.outline(hp, { seed: `${seed}heartO${id}`, w: LW.face, smooth: true, gaps: 0.05 });
+      return;
+    }
     if (e.eyeMode === "happy" || e.eyeMode === "closed") {
       const pts: V[] = [];
       for (let k = 0; k <= 12; k++) {
@@ -502,12 +615,21 @@ export const drawCharacter = (s: Svg, o: DrawOpts) => {
       }
     });
     s.outline(scl, { seed: `${seed}sclO${id}`, w: LW.face, smooth: true, gaps: 0.06 });
+    if ((e.bags ?? 0) > 0) {
+      const pts: V[] = [];
+      for (let k = 0; k <= 10; k++) {
+        const x = -rx * 0.8 + (1.6 * rx * k) / 10;
+        pts.push(E(x, -ry - 1.6 - 1.6 * (1 - (x / rx) ** 2)));
+      }
+      s.stroke(Tp(pts), { w: LW.fine * 1.4, seed: `${seed}bag${id}`, color: "#6a5d8c", opacity: 0.75 * (e.bags ?? 0), taper: [0.3, 0.3] });
+      shadeFill(Tp([...pts, ...pts.map((p) => add(p, mul(sol.head.up, 1.6))).reverse()]), 0.3 * (e.bags ?? 0));
+    }
   };
 
   const drawMouth = () => {
     const e = expr;
     const cx = faceX * 1.05;
-    const cy = -13;
+    const cy = -13 + (e.jaw ?? 0) * 5;
     const w = e.width * (0.75 + 0.25 * sol.cosT);
     const M = (p: V): V => F(p[0], p[1]);
     let poly: V[];
@@ -521,10 +643,17 @@ export const drawCharacter = (s: Svg, o: DrawOpts) => {
       upper = poly.filter((p) => p[1] >= cy - e.open * 2.5).sort((a, b) => a[0] - b[0]);
       lower = poly.filter((p) => p[1] < cy - e.open * 2.5).sort((a, b) => b[0] - a[0]);
     } else {
-      const L: V = [cx - w, cy + e.smile * 3.2];
-      const R: V = [cx + w, cy + e.smile * 3.2];
-      upper = quad(L, [cx, cy - e.smile * 1.6 + e.open * 2.6], R);
-      lower = quad(R, [cx, cy - e.smile * 5.2 - e.open * 15], L);
+      const sk = e.smirk ?? 0;
+      const L: V = [cx - w, cy + e.smile * 3.2 - sk * 1.2];
+      const R: V = [cx + w, cy + e.smile * 3.2 + sk * 3.6];
+      upper = quad(L, [cx + sk * 2, cy - e.smile * 1.6 + e.open * 2.6], R);
+      lower = quad(R, [cx + sk * 1.5, cy - e.smile * 5.2 - e.open * 15 * (1 + (e.jaw ?? 0))], L);
+      const wv = e.wavy ?? 0;
+      if (wv > 0) {
+        const wob = (pts: V[], ph: number) => pts.map((p, i) => [p[0], p[1] + Math.sin((i / (pts.length - 1)) * Math.PI * 5 + ph) * wv * 1.1 * Math.sin((i / (pts.length - 1)) * Math.PI)] as V);
+        upper = wob(upper, 0);
+        lower = wob(lower, 1.3);
+      }
       poly = [...upper, ...lower.slice(1, -1)];
       if (e.open < 0.08) {
         s.stroke(Tp(upper.map(M)), { w: LW.face * 1.1, seed: `${seed}mouthC`, taper: [0.18, 0.18], pressure: 0.3 });
@@ -567,15 +696,16 @@ export const drawCharacter = (s: Svg, o: DrawOpts) => {
     { id: "B" as const, limb: sol.legs.B, spec: o.pose.legB },
   ].sort((a, b) => Number(a.limb.near) - Number(b.limb.near));
 
-  armList.filter((a) => !isFront(a)).forEach((a) => drawArm(a.id, a.limb, a.spec, turned));
+  armList.filter((a) => !isFront(a) && !a.spec.overHead).forEach((a) => drawArm(a.id, a.limb, a.spec, turned));
   legList.forEach((l) => drawLeg(l.id, l.limb, l.spec, turned && !l.limb.near));
   drawTorso();
   outfit.accessories.filter((a) => a.layer === "torso").forEach((a) => a.draw(ctx));
-  armList.filter(isFront).forEach((a) => drawArm(a.id, a.limb, a.spec, false));
+  armList.filter((a) => isFront(a) && !a.spec.overHead).forEach((a) => drawArm(a.id, a.limb, a.spec, false));
   if (o.pose.tuckB) drawUpperArm("A", sol.arms.A);
   drawHead();
   drawCollarFront();
   outfit.accessories.filter((a) => a.layer === "head").forEach((a) => a.draw(ctx));
+  armList.filter((a) => a.spec.overHead).forEach((a) => drawArm(a.id, a.limb, a.spec, false));
 };
 
 /** Cadre en cm du personnage (pour les textures et la planche). */

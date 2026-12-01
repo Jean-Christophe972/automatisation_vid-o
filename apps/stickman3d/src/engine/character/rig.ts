@@ -29,7 +29,7 @@ export const BODY = {
   leg: [10.6, 9] as [number, number],
 };
 
-export type HandShape = "relaxed" | "open" | "fist" | "point" | "pointViewer" | "hidden";
+export type HandShape = "relaxed" | "open" | "fist" | "point" | "pointViewer" | "hidden" | "thumbUp" | "phone" | "bills";
 
 export interface ArmSpec {
   /** position du poignet, relative à l'épaule, dans le repère du torse (cm) */
@@ -46,6 +46,8 @@ export interface ArmSpec {
   thumb?: 1 | -1;
   /** forcer devant / derrière le torse */
   front?: boolean;
+  /** bras dessiné par-dessus la tête (mains sur le visage, téléphone à l'oreille) */
+  overHead?: boolean;
 }
 
 export interface LegSpec {
@@ -77,9 +79,11 @@ export interface Pose {
   shoulderTilt?: number;
   /** redessiner le haut du bras A par-dessus le bras B (bras croisés : main B cachée dessous) */
   tuckB?: boolean;
+  /** épaules remontées (cm) : haussement d'épaules, peur */
+  shrug?: number;
 }
 
-export type EyeMode = "open" | "happy" | "closed";
+export type EyeMode = "open" | "happy" | "closed" | "heart";
 
 export interface Expression {
   eyeMode: EyeMode;
@@ -104,7 +108,23 @@ export interface Expression {
   teeth: "none" | "top" | "both";
   tongue: boolean;
   blush: number;
-  mark: "none" | "anger" | "surprise";
+  mark: "none" | "anger" | "surprise" | "heart";
+  /** coin droit de la bouche relevé (+) ou gauche (-) : sourire en coin, dégoût */
+  smirk?: number;
+  /** un sourcil levé (scepticisme) */
+  browAsym?: number;
+  /** bouche tremblante (peur, gêne) */
+  wavy?: number;
+  /** larmes (0…1) : coulées si yeux ouverts, gouttes qui jaillissent si yeux plissés de joie */
+  tears?: number;
+  /** goutte de sueur (gêne, peur) */
+  sweat?: number;
+  /** cernes (fatigue) */
+  bags?: number;
+  /** mâchoire qui tombe (choc extrême) */
+  jaw?: number;
+  /** traits bleus sur le front (effroi) */
+  gloom?: number;
 }
 
 export interface Solved {
@@ -162,8 +182,9 @@ export const solve = (pose: Pose): Solved => {
   const wf = 0.42 + 0.58 * cosT;
   const shift = -sinT * 2.5;
   const sTilt = Math.sin((pose.shoulderTilt ?? 0) * DEG);
+  const shrug = pose.shrug ?? 0;
   const hTilt = Math.sin((pose.hipTilt ?? 0) * DEG);
-  const shoulder = (side: -1 | 1): V => add(add(neck, mul(up, -6 + side * sTilt * BODY.shoulderHalf * wf)), mul(right, side * (BODY.shoulderHalf - 1.5) * wf + shift));
+  const shoulder = (side: -1 | 1): V => add(add(neck, mul(up, -6 + shrug + side * sTilt * BODY.shoulderHalf * wf)), mul(right, side * (BODY.shoulderHalf - 1.5) * wf + shift));
   const hip = (side: -1 | 1): V => add(P, add(mul(right, side * BODY.hipHalf * (0.5 + 0.5 * cosT) + shift * 0.6), mul(up, side * hTilt * BODY.hipHalf * 1.6)));
 
   const hth = th + pose.head * DEG;
