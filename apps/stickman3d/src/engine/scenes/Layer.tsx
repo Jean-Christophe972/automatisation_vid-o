@@ -1,0 +1,76 @@
+import { useThree } from "@react-three/fiber";
+import React, { useEffect, useState } from "react";
+import { continueRender, delayRender } from "remotion";
+import * as THREE from "three";
+import { LayerSpec } from "./types";
+
+/** Rasterise le SVG d'un plan en texture WebGL (via un canvas, à la taille voulue). */
+const loadLayerTexture = (spec: LayerSpec, anisotropy: number): Promise<THREE.Texture> =>
+  new Promise((resolve, reject) => {
+    const svg = spec.draw();
+    const url = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }));
+    const img = new Image(spec.texW, spec.texH);
+    img.onload = () => {
+      const c = document.createElement("canvas");
+      c.width = spec.texW;
+      c.height = spec.texH;
+      c.getContext("2d")!.drawImage(img, 0, 0, spec.texW, spec.texH);
+      URL.revokeObjectURL(url);
+      const t = new THREE.CanvasTexture(c);
+      t.anisotropy = anisotropy;
+      t.generateMipmaps = true;
+      t.minFilter = THREE.LinearMipmapLinearFilter;
+      t.magFilter = THREE.LinearFilter;
+      t.needsUpdate = true;
+      resolve(t);
+    };
+    img.onerror = () => reject(new Error(`SVG invalide pour le plan ${spec.name}`));
+    img.src = url;
+  });
+
+/**
+ * Charge toutes les textures d'un décor, puis redessine la scène avant de rendre la main à Remotion
+ * (en rendu, R3F ne dessine qu'à chaque changement d'image : sans ça, la première image est vide).
+ */
+export const useSetTextures = (layers: LayerSpec[]) => {
+  const { gl, advance } = useThree();
+  const [state, setState] = useState<{ textures: THREE.Texture[]; handle: number } | null>(null);
+  const [handle] = useState(() => delayRender("Textures du décor", { timeoutInMilliseconds: 180000 }));
+  useEffect(() => {
+    let alive = true;
+    Promise.all(layers.map((l) => loadLayerTexture(l, gl.capabilities.getMaxAnisotropy())))
+      .then((textures) => alive && setState({ textures, handle }))
+      .catch((e) => {
+        console.error(e);
+        continueRender(handle);
+      });
+    return () => {
+      alive = false;
+    };
+  }, [layers, gl, handle]);
+  useEffect(() => {
+    if (!state) return;
+    advance(performance.now());
+    continueRender(state.handle);
+  }, [state, advance]);
+  return state?.textures ?? null;
+};
+
+export const LayerMesh: React.FC<{ spec: LayerSpec; tex: THREE.Texture }> = ({ spec, tex }) => {
+  const p = spec.placement;
+  const mat = <meshBasicMaterial map={tex} transparent depthWrite={false} toneMapped={false} side={THREE.DoubleSide} />;
+  if (p.kind === "vertical") {
+    return (
+      <mesh position={[(p.x0 + p.x1) / 2, (p.y0 + p.y1) / 2, p.z]} renderOrder={spec.order}>
+        <planeGeometry args={[p.x1 - p.x0, p.y1 - p.y0]} />
+        {mat}
+      </mesh>
+    );
+  }
+  return (
+    <mesh position={[(p.x0 + p.x1) / 2, p.y ?? 0, (p.z0 + p.z1) / 2]} rotation={[-Math.PI / 2, 0, 0]} renderOrder={spec.order}>
+      <planeGeometry args={[p.x1 - p.x0, p.z1 - p.z0]} />
+      {mat}
+    </mesh>
+  );
+};
