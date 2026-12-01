@@ -170,6 +170,14 @@ export const POSES = {
     legB: { target: [9.5, 6], bend: 1 },
   },
   // ---- bibliothèque étape 2 ----
+  /** assis face caméra (canapé, chaise vue de face) */
+  assisFace: {
+    turn: 0.04, pelvis: [0, 45], torso: -4, head: 3,
+    armA: { target: [5, -34], bend: -1, hand: "relaxed", handAngle: -75 },
+    armB: { target: [-5, -34], bend: 1, hand: "relaxed", handAngle: -105 },
+    legA: { target: [-11.5, 6], bend: -1, scale: 0.45 },
+    legB: { target: [11.5, 6], bend: 1, scale: 0.45 },
+  },
   assis: {
     turn: 0.55, pelvis: [0, 46], torso: -2, head: 4,
     armA: { target: [21, -31], bend: -1, hand: "relaxed", handAngle: -50 },

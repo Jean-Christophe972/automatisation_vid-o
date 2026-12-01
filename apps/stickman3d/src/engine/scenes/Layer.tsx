@@ -2,7 +2,7 @@ import { useThree } from "@react-three/fiber";
 import React, { useEffect, useState } from "react";
 import { continueRender, delayRender } from "remotion";
 import * as THREE from "three";
-import { LayerSpec } from "./types";
+import { LayerSpec, Mode } from "./types";
 
 /** Rasterise un SVG en texture WebGL (via un canvas, à la taille voulue). */
 export const loadSvgTexture = (svg: string, w: number, h: number, anisotropy: number, name = "svg"): Promise<THREE.Texture> =>
@@ -27,19 +27,19 @@ export const loadSvgTexture = (svg: string, w: number, h: number, anisotropy: nu
     img.src = url;
   });
 
-const loadLayerTexture = (spec: LayerSpec, anisotropy: number) => loadSvgTexture(spec.draw(), spec.texW, spec.texH, anisotropy, spec.name);
+const loadLayerTexture = (spec: LayerSpec, anisotropy: number, mode: Mode) => loadSvgTexture(spec.draw(mode), spec.texW, spec.texH, anisotropy, spec.name);
 
 /**
  * Charge toutes les textures d'un décor, puis redessine la scène avant de rendre la main à Remotion
  * (en rendu, R3F ne dessine qu'à chaque changement d'image : sans ça, la première image est vide).
  */
-export const useSetTextures = (layers: LayerSpec[]) => {
+export const useSetTextures = (layers: LayerSpec[], mode: Mode = "day") => {
   const { gl, advance } = useThree();
   const [state, setState] = useState<{ textures: THREE.Texture[]; handle: number } | null>(null);
   const [handle] = useState(() => delayRender("Textures du décor", { timeoutInMilliseconds: 180000 }));
   useEffect(() => {
     let alive = true;
-    Promise.all(layers.map((l) => loadLayerTexture(l, gl.capabilities.getMaxAnisotropy())))
+    Promise.all(layers.map((l) => loadLayerTexture(l, gl.capabilities.getMaxAnisotropy(), mode)))
       .then((textures) => alive && setState({ textures, handle }))
       .catch((e) => {
         console.error(e);
@@ -48,7 +48,7 @@ export const useSetTextures = (layers: LayerSpec[]) => {
     return () => {
       alive = false;
     };
-  }, [layers, gl, handle]);
+  }, [layers, gl, handle, mode]);
   useEffect(() => {
     if (!state) return;
     advance(performance.now());

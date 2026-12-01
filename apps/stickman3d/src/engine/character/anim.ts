@@ -27,7 +27,7 @@ const lerpLeg = (a: LegSpec, b: LegSpec, t: number, pa: V, pb: V): LegSpec => {
   // les pieds se repèrent par rapport au bassin : distance hanche→cheville pour choisir la pliure
   const da = len([a.target[0] - pa[0], a.target[1] - pa[1]]);
   const db = len([b.target[0] - pb[0], b.target[1] - pb[1]]);
-  return { target: v(a.target, b.target, t), bend: da < db ? a.bend : b.bend, foot: n(a.foot ?? 0, b.foot ?? 0, t) };
+  return { target: v(a.target, b.target, t), bend: da < db ? a.bend : b.bend, foot: n(a.foot ?? 0, b.foot ?? 0, t), scale: n(a.scale ?? 1, b.scale ?? 1, t) };
 };
 
 export const lerpPose = (a: Pose, b: Pose, t: number): Pose => {

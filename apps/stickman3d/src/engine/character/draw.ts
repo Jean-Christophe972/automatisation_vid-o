@@ -14,8 +14,20 @@ const TEETH = "#fffaf2";
 const SCLERA = "#ffffff";
 const BLUSH = "#f09a93";
 const ANGER = "#cf3a2e";
-/** direction vers l'ombre (lumière en haut à gauche, comme dans la rue) */
-const TO_SHADE: V = [0.8, -0.6];
+/**
+ * Lumière du décor, reprise automatiquement par le personnage :
+ * côté d'où vient la lumière, teinte chaude du côté éclairé, teinte froide du côté ombre,
+ * et teinte d'ambiance multipliée sur tout le personnage (nuit).
+ */
+export interface Light {
+  from: "left" | "right";
+  warm: string;
+  cool: string;
+  ambient?: string;
+}
+export const DAY_LIGHT: Light = { from: "left", warm: "#ffe6c2", cool: "#c9c2ea" };
+/** direction vers l'ombre (fixée par la lumière au début de chaque dessin) */
+let TO_SHADE: V = [0.8, -0.6];
 
 export const LW = { body: 4.4, head: 5, face: 3.3, fine: 1.8 };
 
@@ -144,11 +156,13 @@ export interface DrawOpts {
   /** px de texture par cm */
   S: number;
   seed?: string;
+  light?: Light;
   /** décor minimal dessiné sous le personnage (planches : tabouret…), en cm */
   under?: (s: Svg, T: (v: V) => P, k: number) => void;
 }
 
 export const drawCharacter = (s: Svg, o: DrawOpts) => {
+  TO_SHADE = (o.light ?? DAY_LIGHT).from === "right" ? [-0.8, -0.6] : [0.8, -0.6];
   const shp = o.outfit.shape ?? {};
   const bw = shp.width ?? 1;
   const bh = shp.height ?? 1;
@@ -206,6 +220,13 @@ export const drawCharacter = (s: Svg, o: DrawOpts) => {
       s.stroke(Tp([add(k0, rot(back, 1.6)), k0, add(k0, rot(back, -1.6))].map((p, i) => (i === 1 ? p : lerpV(k0, p, 2.2)))), { w: LW.fine * 1.3, seed: `${seed}knee${id}`, color: INK_FINE, opacity: 0.7, taper: [0.3, 0.4] });
     }
     s.outline(poly, { seed: `${seed}legO${id}`, w: LW.body, smooth: true, gaps: 0.12 });
+    // cuisse raccourcie (assis face à nous) : le genou vient vers la caméra
+    if ((spec.scale ?? 1) < 0.7) {
+      const kp = ellV(lg.mid, BODY.leg[0] * 0.66, BODY.leg[0] * 0.56, [1, 0], [0, 1], 20);
+      s.shape(Tp(kp), { seed: `${seed}knee${id}C`, fill: outfit.pants, noLine: true, smooth: true, cut: 0.4 });
+      crescent(kp, outfit.pants, 2.2, 0.35);
+      s.outline(Tp(kp), { seed: `${seed}knee${id}O`, w: LW.body * 0.9, smooth: true, gaps: 0.1 });
+    }
     drawShoe(id, lg.end, spec.foot ?? 0, far);
   };
 
@@ -741,12 +762,12 @@ export interface Box {
   y1: number;
 }
 
-export const characterSvg = (o: Omit<DrawOpts, "origin"> & { box: Box; light?: boolean }): { svg: string; w: number; h: number } => {
+export const characterSvg = (o: Omit<DrawOpts, "origin"> & { box: Box; lit?: boolean }): { svg: string; w: number; h: number } => {
   const w = Math.round((o.box.x1 - o.box.x0) * o.S);
   const h = Math.round((o.box.y1 - o.box.y0) * o.S);
   const s = new Svg(w, h, o.S / SCREEN_PX_PER_CM);
   drawCharacter(s, { ...o, origin: [-o.box.x0 * o.S, o.box.y1 * o.S] });
-  return { svg: o.light === false ? s.toString() : litSvg(s, o.box, o.S), w, h };
+  return { svg: o.lit === false ? s.toString() : litSvg(s, o.box, o.S, o.light ?? DAY_LIGHT), w, h };
 };
 
 /**
@@ -754,17 +775,17 @@ export const characterSvg = (o: Omit<DrawOpts, "origin"> & { box: Box; light?: b
  * lumière chaude venant de la gauche, côté droit teinté du bleu-violet des ombres du décor,
  * et pieds un peu plus sombres (rebond du sol), pour qu'il appartienne à la scène.
  */
-const litSvg = (s: Svg, box: Box, S: number): string => {
+const litSvg = (s: Svg, box: Box, S: number, L: Light): string => {
   const w = Math.round((box.x1 - box.x0) * S);
   const h = Math.round((box.y1 - box.y0) * S);
   const defs = `${s.defs.join("")}
 <g id="chBody">${s.parts.join("")}</g>
 <mask id="chMask" mask-type="alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="${w}" height="${h}"><use href="#chBody"/></mask>
-<linearGradient id="chSide" x1="0" y1="0" x2="1" y2="0.18">
-  <stop offset="0" stop-color="#ffe6c2"/><stop offset="0.42" stop-color="#fff1df"/><stop offset="0.62" stop-color="#e9e3f6"/><stop offset="1" stop-color="#c9c2ea"/>
+<linearGradient id="chSide" x1="${L.from === "right" ? 1 : 0}" y1="0" x2="${L.from === "right" ? 0 : 1}" y2="0.18">
+  <stop offset="0" stop-color="${L.warm}"/><stop offset="0.42" stop-color="#fff4e6"/><stop offset="0.62" stop-color="#ece7f6"/><stop offset="1" stop-color="${L.cool}"/>
 </linearGradient>
 <linearGradient id="chFloor" x1="0" y1="0" x2="0" y2="1">
   <stop offset="0" stop-color="#ffffff"/><stop offset="0.62" stop-color="#ffffff"/><stop offset="1" stop-color="#d3cdea"/>
 </linearGradient>`;
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><defs>${defs}</defs><use href="#chBody"/><g mask="url(#chMask)" style="mix-blend-mode:multiply"><rect width="${w}" height="${h}" fill="url(#chSide)"/><rect width="${w}" height="${h}" fill="url(#chFloor)"/></g></svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><defs>${defs}</defs><use href="#chBody"/><g mask="url(#chMask)" style="mix-blend-mode:multiply"><rect width="${w}" height="${h}" fill="url(#chSide)"/><rect width="${w}" height="${h}" fill="url(#chFloor)"/>${L.ambient ? `<rect width="${w}" height="${h}" fill="${L.ambient}"/>` : ""}</g></svg>`;
 };

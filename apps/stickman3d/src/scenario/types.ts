@@ -18,7 +18,7 @@ export type Facing = "camera" | "left" | "right";
 
 export type Action =
   /** marche jusqu'à x (m), pieds verrouillés ; s'arrête de lui-même en fin de trajet */
-  | { at: TimeRef; do: "walk"; to: number; speed?: number }
+  | { at: TimeRef; do: "walk"; to: number | string; speed?: number }
   /** se tourne (camera = face à nous ; left/right = de trois quarts) */
   | { at: TimeRef; do: "turn"; to: Facing; dur?: number }
   /** prend une pose de la bibliothèque ; spring = arrivée en ressort (gestes vifs) */
@@ -61,7 +61,10 @@ export interface Scenario {
   duration: number;
   outfit?: string;
   voices: VoiceLine[];
-  character: { x: number; pose?: string; expression?: string; facing?: Facing };
+  /** moment de la journée (le décor doit avoir la version demandée) */
+  time?: "day" | "night";
+  /** position de départ : x (m) ou un point nommé du décor (spot) */
+  character: { x?: number; spot?: string; pose?: string; expression?: string; facing?: Facing };
   actions: Action[];
   camera: CameraKey[];
   effects?: Effect[];

@@ -6,7 +6,7 @@ import { Outfit } from "../engine/character/draw";
 import { EXPRESSIONS, mixExpr, OUTFITS, POSES, walkPose } from "../engine/character/presets";
 import { CAST } from "../engine/character/cast";
 import { ArmSpec, Expression, LegSpec, Pose, V } from "../engine/character/rig";
-import { DECORS, DecorInfo } from "./decors";
+import { DECORS, DecorInfo, DecorLight } from "./decors";
 import { Action, CameraKey, Effect, Facing, Framing, Scenario, TimeRef } from "./types";
 
 export const FPS = 30;
@@ -72,6 +72,9 @@ interface WalkPlan {
   t1: number;
   x0: number;
   x1: number;
+  z0: number;
+  z1: number;
+  D: number;
   dir: 1 | -1;
   v: number;
   ta: number;
@@ -84,12 +87,19 @@ type RAction = Action & { t: number; start: number; walk?: WalkPlan };
 export interface Resolved {
   sc: Scenario;
   decor: DecorInfo;
+  mode: "day" | "night";
+  light: DecorLight;
+  start: [number, number];
   voices: Array<{ id: string; at: number; data: VoiceData; words: VoiceWord[]; volume: number }>;
   actions: RAction[];
   camera: Array<CameraKey & { t: number }>;
   effects: Array<Effect & { t: number }>;
   blinks: number[];
 }
+
+/** position de départ du personnage : point nommé du décor ou x sur la voie par défaut */
+export const startOf = (sc: Scenario, decor: DecorInfo): [number, number] =>
+  sc.character.spot ? decor.spots[sc.character.spot] : [sc.character.x ?? 0, decor.laneZ];
 
 export const resolveTime = (ref: TimeRef, sc: Scenario, voices: Record<string, VoiceData>): number => {
   if (typeof ref === "number") return ref;
@@ -124,17 +134,20 @@ export const resolveScenario = (sc: Scenario, voiceData: Record<string, VoiceDat
     .map((a) => ({ ...a, t: T(a.at) }))
     .map((a) => ({ ...a, start: a.t - lead(a) }))
     .sort((a, b) => a.start - b.start);
-  // trajets de marche, dans l'ordre
-  let x = sc.character.x;
+  // position de départ et trajets de marche, dans l'ordre
+  const start = startOf(sc, decor);
+  let [x, z] = start;
   for (const a of actions) {
     if (a.do !== "walk") continue;
-    const D = Math.abs(a.to - x);
+    const [tx, tz] = typeof a.to === "string" ? decor.spots[a.to] : [a.to, z];
+    const D = Math.max(0.01, Math.hypot(tx - x, tz - z));
     const v = a.speed ?? 0.95;
     const ta = Math.min(0.35, D / v / 3);
     const td = Math.min(0.9, D / v / 2);
     const dur = D / v + ta / 2 + td / 2;
-    a.walk = { t0: a.t, t1: a.t + dur, x0: x, x1: a.to, dir: a.to >= x ? 1 : -1, v, ta, td, phase0: STOP_PHASE - ((D / DIST_PER_CYCLE) % 1) };
-    x = a.to;
+    a.walk = { t0: a.t, t1: a.t + dur, x0: x, x1: tx, z0: z, z1: tz, D, dir: tx >= x ? 1 : -1, v, ta, td, phase0: STOP_PHASE - ((D / DIST_PER_CYCLE) % 1) };
+    x = tx;
+    z = tz;
   }
   const voices = sc.voices.map((v) => ({ id: v.id, at: v.at, data: voiceData[v.id], words: cleanWords(voiceData[v.id].words), volume: v.volume ?? 1 }));
   // clignements automatiques toutes les ~3 s (pas pendant une réaction)
@@ -147,9 +160,13 @@ export const resolveScenario = (sc: Scenario, voiceData: Record<string, VoiceDat
     b += 2.6 + ((Math.sin(++i * 12.9898) * 43758.5453) % 1 + 1) % 1;
   }
   actions.filter((a) => a.do === "blink").forEach((a) => blinks.push(a.t));
+  const mode = sc.time ?? "day";
   return {
     sc,
     decor,
+    mode,
+    light: (decor.light[mode] ?? decor.light.day)!,
+    start,
     voices,
     actions,
     camera: sc.camera.map((c) => ({ ...c, t: T(c.at) })).sort((a, b) => a.t - b.t),
@@ -162,6 +179,7 @@ export const resolveScenario = (sc: Scenario, voiceData: Record<string, VoiceDat
 
 export interface CharState {
   x: number;
+  z: number;
   pose: Pose;
   expr: Expression;
   outfit: Outfit;
@@ -172,7 +190,7 @@ export const characterAt = (R: Resolved, t: number): CharState => {
   const startFacing: Facing = c.facing ?? "camera";
   let p: Pose = named(c.pose ?? "debout");
   if (startFacing !== "camera") p = withFacing(p, startFacing);
-  let x = c.x;
+  let [x, z] = R.start;
   let walking = false;
   let outfitName = R.sc.outfit ?? "base";
 
@@ -183,11 +201,13 @@ export const characterAt = (R: Resolved, t: number): CharState => {
         const w = a.walk!;
         if (t < w.t1) {
           const d = walkDist(w, t - w.t0);
-          x = w.x0 + w.dir * d;
+          x = w.x0 + ((w.x1 - w.x0) * d) / w.D;
+          z = w.z0 + ((w.z1 - w.z0) * d) / w.D;
           p = lerpPose(p, walkPose(d / DIST_PER_CYCLE + w.phase0, w.dir), ease(t, w.t0, w.t0 + 0.25));
           walking = true;
         } else {
           x = w.x1;
+          z = w.z1;
           const end = walkPose(STOP_PHASE, w.dir);
           const stopped: Pose = {
             ...end,
@@ -275,7 +295,7 @@ export const characterAt = (R: Resolved, t: number): CharState => {
   const b = blinkAt(t, R.blinks);
   if (b < 1 && e.eyeMode === "open") e = b < 0.12 ? { ...e, eyeMode: "closed" } : { ...e, eyeOpen: e.eyeOpen * b };
 
-  return { x, pose: p, expr: e, outfit: ({ ...CAST, ...OUTFITS } as Record<string, Outfit>)[outfitName] };
+  return { x, z, pose: p, expr: e, outfit: ({ ...CAST, ...OUTFITS } as Record<string, Outfit>)[outfitName] };
 };
 
 // ---------- caméra ----------
@@ -287,30 +307,32 @@ const FRAMING: Record<Framing, { dist: number; y: number; aim: number; follow: n
   face: { dist: 1.9, y: 1.45, aim: 1.3, follow: 0.9 },
 };
 
-const framePose = (R: Resolved, key: CameraKey, charX: number): CameraPose => {
+const framePose = (R: Resolved, key: CameraKey, charX: number, charZ: number): CameraPose => {
   const f = FRAMING[key.framing];
-  const z = R.decor.laneZ;
+  const z = charZ;
   const cx = clamp(charX * f.follow + (key.offsetX ?? 0), R.decor.camX[0], R.decor.camX[1]);
   if (key.framing === "wide") {
     // plan d'ensemble : visée parallèle (pas de rotation), légère contre-plongée vers les toits
-    return { position: [cx, f.y, z + f.dist], target: [cx, f.y + Math.tan((5 * Math.PI) / 180) * 10, z + f.dist - 10], fov: 46 };
+    const w = R.decor.wide ?? { y: f.y, tilt: 5 };
+    const zc = R.decor.laneZ + f.dist;
+    return { position: [cx, w.y, zc], target: [cx, w.y + Math.tan((w.tilt * Math.PI) / 180) * 10, zc - 10], fov: 46 };
   }
   return { position: [cx, f.y, z + f.dist], target: [clamp(charX, R.decor.charX[0], R.decor.charX[1]), f.aim, z], fov: 46 };
 };
 
 const lerp3 = (a: [number, number, number], b: [number, number, number], u: number): [number, number, number] => [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u];
 
-export const cameraAt = (R: Resolved, t: number, charX: number): CameraPose => {
+export const cameraAt = (R: Resolved, t: number, charX: number, charZ: number = R.decor.laneZ): CameraPose => {
   const keys = R.camera;
   let i = 0;
   while (i + 1 < keys.length && keys[i + 1].t <= t) i++;
   const k0 = keys[i];
   const k1 = keys[i + 1];
-  let pose = framePose(R, k0, charX);
+  let pose = framePose(R, k0, charX, charZ);
   if (k1 && k1.ease !== "cut") {
     const e = k1.ease === "fast" ? Easing.inOut(Easing.cubic) : Easing.inOut(Easing.sin);
     const u = ease(t, k0.t, k1.t, e);
-    const p1 = framePose(R, k1, charX);
+    const p1 = framePose(R, k1, charX, charZ);
     pose = { position: lerp3(pose.position, p1.position, u), target: lerp3(pose.target, p1.target, u), fov: pose.fov + (p1.fov - pose.fov) * u };
   }
   // effets de caméra

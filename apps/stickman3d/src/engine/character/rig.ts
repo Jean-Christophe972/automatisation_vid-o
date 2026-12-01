@@ -56,6 +56,8 @@ export interface LegSpec {
   bend: 1 | -1;
   /** inclinaison du pied en degrés (positif : pointe relevée) */
   foot?: number;
+  /** raccourci de la cuisse (assis face caméra : cuisse vers nous) */
+  scale?: number;
 }
 
 export interface Pose {
@@ -207,7 +209,7 @@ export const solve = (pose: Pose, shape: { width?: number } = {}): Solved => {
   };
   const leg = (side: -1 | 1, spec: LegSpec, near: boolean): Limb => {
     const root = hip(side);
-    const r = ik2(root, spec.target, BODY.thigh, BODY.shin, spec.bend);
+    const r = ik2(root, spec.target, BODY.thigh * (spec.scale ?? 1), BODY.shin, spec.bend);
     return { root, mid: r.mid, end: r.end, bendAngle: r.angle, near };
   };
 

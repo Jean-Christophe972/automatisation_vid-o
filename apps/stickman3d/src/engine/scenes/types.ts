@@ -5,6 +5,9 @@ export type Placement =
   | { kind: "vertical"; x0: number; x1: number; y0: number; y1: number; z: number }
   | { kind: "ground"; x0: number; x1: number; z0: number; z1: number; y?: number };
 
+/** moment de la journée : chaque plan se dessine en version jour ou nuit */
+export type Mode = "day" | "night";
+
 export interface LayerSpec {
   name: string;
   texW: number;
@@ -12,7 +15,7 @@ export interface LayerSpec {
   placement: Placement;
   /** ordre de dessin (du plus lointain au plus proche) */
   order: number;
-  draw: () => string;
+  draw: (mode?: Mode) => string;
 }
 
 /** Convertit des mètres du plan en pixels de texture. */

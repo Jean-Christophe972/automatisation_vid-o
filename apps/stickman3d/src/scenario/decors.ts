@@ -1,17 +1,71 @@
-import { LayerSpec } from "../engine/scenes/types";
+import { Light } from "../engine/character/draw";
+import { LayerSpec, Mode } from "../engine/scenes/types";
+import { SALON } from "../sets/salon";
 import { STREET } from "../sets/street";
+
+/** lumière d'un décor : reprise par le personnage (côté éclairé, teintes) et par son ombre au sol */
+export interface DecorLight extends Light {
+  /** direction de l'ombre portée au sol (x, z) */
+  shadowDir: [number, number];
+  shadowStrength: number;
+}
 
 export interface DecorInfo {
   layers: LayerSpec[];
-  /** profondeur (z, m) où marche le personnage */
+  /** versions disponibles (jour, nuit) */
+  modes: Mode[];
+  light: Partial<Record<Mode, DecorLight>>;
+  clear: Partial<Record<Mode, string>>;
+  /** profondeur (z, m) par défaut du personnage */
   laneZ: number;
+  /** points de placement nommés : [x, z] (m) */
+  spots: Record<string, [number, number]>;
   /** positions x autorisées pour le personnage (m) */
   charX: [number, number];
   /** positions x autorisées pour la caméra : au-delà, on verrait le bord du décor */
   camX: [number, number];
-  clear: string;
+  /** plan large : hauteur de caméra et inclinaison (degrés, + = vers le haut) */
+  wide?: { y: number; tilt: number };
 }
 
+/**
+ * Place du personnage dans l'ordre d'affichage, d'après sa profondeur : devant les sols et les plans
+ * situés derrière lui, derrière ceux qui sont devant (table basse devant le canapé, premier plan…).
+ */
+export const characterOrder = (layers: LayerSpec[], z: number): number => {
+  let o = 0;
+  for (const l of layers) {
+    const p = l.placement;
+    if (p.kind === "ground" || p.z < z) o = Math.max(o, l.order);
+  }
+  return o + 0.5;
+};
+
 export const DECORS: Record<string, DecorInfo> = {
-  street: { layers: STREET, laneZ: -6.2, charX: [-2.6, 2.6], camX: [-1.0, 1.0], clear: "#b6d8e4" },
+  street: {
+    layers: STREET,
+    modes: ["day"],
+    light: { day: { from: "left", warm: "#ffe6c2", cool: "#c9c2ea", shadowDir: [0.14, 0.99], shadowStrength: 0.55 } },
+    clear: { day: "#b6d8e4" },
+    laneZ: -6.2,
+    spots: { horsChampGauche: [-2.1, -6.2], gauche: [-0.9, -6.2], centre: [0.2, -6.2], droite: [1.2, -6.2], horsChampDroite: [2.1, -6.2] },
+    charX: [-2.6, 2.6],
+    camX: [-1.0, 1.0],
+  },
+  salon: {
+    layers: SALON,
+    modes: ["day", "night"],
+    light: {
+      // jour : la fenêtre derrière, un peu à gauche ; ombres vers la caméra
+      day: { from: "left", warm: "#ffe9c8", cool: "#cdc6ea", shadowDir: [0.22, 0.97], shadowStrength: 0.45 },
+      // nuit : lampe sur pied à droite du canapé ; ombres vers la gauche, ambiance bleutée
+      night: { from: "right", warm: "#ffc98a", cool: "#7f78c4", ambient: "#b3acdf", shadowDir: [-0.62, 0.78], shadowStrength: 0.6 },
+    },
+    clear: { day: "#e9dcc4", night: "#2c2846" },
+    laneZ: -6.3,
+    spots: { horsChampGauche: [-1.9, -6.3], gauche: [-0.85, -6.3], centre: [0.35, -5.9], droite: [1.45, -6.3], horsChampDroite: [2.1, -6.3], canape: [0.3, -7.75] },
+    charX: [-2.2, 2.2],
+    camX: [-0.7, 0.9],
+    wide: { y: 1.45, tilt: -5 },
+  },
 };

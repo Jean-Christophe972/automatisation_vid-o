@@ -46,7 +46,11 @@ export const validateScenario = (sc: Scenario, voices: Record<string, VoiceData>
     if (v.at + d.duration > sc.duration + 0.05) errors.push(`${where} : la réplique finit à ${(v.at + d.duration).toFixed(2)} s, après la fin de la vidéo.`);
   });
 
-  if (decor && (sc.character.x < decor.charX[0] || sc.character.x > decor.charX[1]))
+  if (decor && sc.time && !decor.modes.includes(sc.time)) errors.push(`time « ${sc.time} » : le décor ${sc.decor} n'existe qu'en ${decor.modes.join(", ")}.`);
+  if (decor && sc.character.spot !== undefined && !(sc.character.spot in decor.spots))
+    errors.push(`character.spot « ${sc.character.spot} » inconnu. Points du décor : ${list(decor.spots)}.`);
+  if (decor && sc.character.spot === undefined && sc.character.x === undefined) errors.push("character : donner x ou spot.");
+  if (decor && sc.character.x !== undefined && (sc.character.x < decor.charX[0] || sc.character.x > decor.charX[1]))
     errors.push(`character.x : ${sc.character.x} hors du décor (${decor.charX[0]} à ${decor.charX[1]}).`);
 
   (sc.actions ?? []).forEach((a, i) => {
@@ -57,7 +61,8 @@ export const validateScenario = (sc: Scenario, voices: Record<string, VoiceData>
     if (a.do === "expression") known("expression", a.expression, EXPRESSIONS, where);
     if (a.do === "outfit") known("tenue", a.outfit, { ...CAST, ...OUTFITS }, where);
     if (a.do === "turn" && !FACINGS.includes(a.to)) errors.push(`${where} : to = ${FACINGS.join(" | ")}.`);
-    if (a.do === "walk" && decor && (a.to < decor.charX[0] || a.to > decor.charX[1])) errors.push(`${where} : to = ${a.to} hors du décor (${decor.charX[0]} à ${decor.charX[1]}).`);
+    if (a.do === "walk" && decor && typeof a.to === "string" && !(a.to in decor.spots)) errors.push(`${where} : point « ${a.to} » inconnu. Points du décor : ${list(decor.spots)}.`);
+    if (a.do === "walk" && decor && typeof a.to === "number" && (a.to < decor.charX[0] || a.to > decor.charX[1])) errors.push(`${where} : to = ${a.to} hors du décor (${decor.charX[0]} à ${decor.charX[1]}).`);
     if (a.do === "react" && !["surprise", "jump", "flinch"].includes(a.kind)) errors.push(`${where} : kind = surprise | jump | flinch.`);
   });
 

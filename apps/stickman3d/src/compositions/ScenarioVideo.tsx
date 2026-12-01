@@ -8,6 +8,7 @@ import { Character3D } from "../engine/character/Character3D";
 import { FinishPass } from "../engine/finish/FinishPass";
 import { SetView } from "../engine/scenes/SetView";
 import { cameraAt, characterAt, flashAt, FPS, resolveScenario } from "../scenario/plan";
+import { characterOrder } from "../scenario/decors";
 import { Scenario } from "../scenario/types";
 import { validateScenario } from "../scenario/validate";
 
@@ -33,14 +34,15 @@ export const ScenarioVideo: React.FC<ScenarioProps> = (props) => {
   const R = useMemo(() => resolveScenario(props, props._voices ?? {}), [props]);
   const t = frame / FPS;
   const ch = characterAt(R, t);
-  const cam = cameraAt(R, t, ch.x);
+  const cam = cameraAt(R, t, ch.x, ch.z);
+  const clear = R.decor.clear[R.mode] ?? "#000000";
   const flash = flashAt(R, t);
   return (
-    <AbsoluteFill style={{ backgroundColor: R.decor.clear }}>
-      <ThreeCanvas width={width} height={height} flat linear gl={{ antialias: true, preserveDrawingBuffer: true }} onCreated={({ gl }) => gl.setClearColor(R.decor.clear)}>
+    <AbsoluteFill style={{ backgroundColor: clear }}>
+      <ThreeCanvas width={width} height={height} flat linear gl={{ antialias: true, preserveDrawingBuffer: true }} onCreated={({ gl }) => gl.setClearColor(clear)}>
         <CameraRig pose={cam} />
-        <SetView layers={R.decor.layers} />
-        <Character3D at={[ch.x, R.decor.laneZ]} pose={ch.pose} expr={ch.expr} outfit={ch.outfit} seed={`b${Math.floor(frame / 4)}`} />
+        <SetView layers={R.decor.layers} mode={R.mode} />
+        <Character3D at={[ch.x, ch.z]} pose={ch.pose} expr={ch.expr} outfit={ch.outfit} light={R.light} order={characterOrder(R.decor.layers, ch.z)} shadowDir={R.light.shadowDir} shadowStrength={R.light.shadowStrength} seed={`b${Math.floor(frame / 4)}`} />
         {props.finish === false ? null : <FinishPass />}
       </ThreeCanvas>
       {R.voices.map((v) => (
