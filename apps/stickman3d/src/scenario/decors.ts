@@ -1,5 +1,6 @@
 import { Light } from "../engine/character/draw";
 import { LayerSpec, Mode } from "../engine/scenes/types";
+import { CHAMBRE } from "../sets/chambre";
 import { SALON } from "../sets/salon";
 import { STREET } from "../sets/street";
 
@@ -24,6 +25,8 @@ export interface DecorInfo {
   charX: [number, number];
   /** positions x autorisées pour la caméra : au-delà, on verrait le bord du décor */
   camX: [number, number];
+  /** hauteur du sol sous le personnage (m) : lit, estrade… (0 par défaut) */
+  floorAt?: (x: number, z: number) => number;
   /** plan large : hauteur de caméra et inclinaison (degrés, + = vers le haut) */
   wide?: { y: number; tilt: number };
 }
@@ -64,6 +67,23 @@ export const DECORS: Record<string, DecorInfo> = {
     clear: { day: "#e9dcc4", night: "#2c2846" },
     laneZ: -6.3,
     spots: { horsChampGauche: [-1.9, -6.3], gauche: [-0.85, -6.3], centre: [0.35, -5.9], droite: [1.45, -6.3], horsChampDroite: [2.1, -6.3], canape: [0.3, -7.75] },
+    charX: [-2.2, 2.2],
+    camX: [-0.7, 0.9],
+    wide: { y: 1.45, tilt: -5 },
+  },
+  chambre: {
+    layers: CHAMBRE,
+    modes: ["day", "night"],
+    light: {
+      // matin : soleil bas par la fenêtre à droite, rayures des stores ; ombres vers la gauche
+      day: { from: "right", warm: "#ffd09a", cool: "#c3bde8", shadowDir: [-0.5, 0.86], shadowStrength: 0.5 },
+      // nuit : lune à travers les stores, écran du téléphone
+      night: { from: "right", warm: "#b8c6ff", cool: "#5d5aa6", ambient: "#aaa6dc", shadowDir: [-0.5, 0.86], shadowStrength: 0.5 },
+    },
+    clear: { day: "#f3d9b8", night: "#232241" },
+    laneZ: -6.2,
+    spots: { horsChampGauche: [-1.9, -6.2], gauche: [-0.8, -6.2], centre: [0.3, -6.0], droite: [1.35, -6.2], horsChampDroite: [2.1, -6.2], lit: [-1.4, -7.65] },
+    floorAt: (x, z) => (x > -2.15 && x < 0.15 && z < -7.4 && z > -7.95 ? 0.5 : 0),
     charX: [-2.2, 2.2],
     camX: [-0.7, 0.9],
     wide: { y: 1.45, tilt: -5 },

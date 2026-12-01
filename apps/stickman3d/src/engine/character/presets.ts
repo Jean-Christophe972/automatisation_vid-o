@@ -80,6 +80,10 @@ export const EXPRESSIONS = {
     browY: 2.6, browTilt: -0.15, browArch: 0.7, smile: 0.85, open: 0, width: 9, round: 0, teeth: "none", tongue: false, blush: 0.25, mark: "none",
     smirk: 0.35,
   },
+  dort: {
+    eyeMode: "closed", eyeOpen: 0.2, eyeScale: 1, pupil: 1, look: [0, 0], lid: 0, lowerLid: 0,
+    browY: -0.6, browTilt: 0.1, browArch: 0.2, smile: 0.1, open: 0.14, width: 4, round: 1, teeth: "none", tongue: false, blush: 0.3, mark: "zzz",
+  },
   larmesDeJoie: {
     eyeMode: "happy", eyeOpen: 1, eyeScale: 1, pupil: 1, look: [0, 0], lid: 0, lowerLid: 0,
     browY: 2.2, browTilt: 0.9, browArch: 0.4, smile: 1, open: 0.9, width: 12.5, round: 0, teeth: "top", tongue: true, blush: 1, mark: "none",
@@ -177,6 +181,14 @@ export const POSES = {
     armB: { target: [-5, -34], bend: 1, hand: "relaxed", handAngle: -105 },
     legA: { target: [-11.5, 6], bend: -1, scale: 0.45 },
     legB: { target: [11.5, 6], bend: 1, scale: 0.45 },
+  },
+  /** couché dans un lit : bras le long du corps (sous la couette) */
+  dormir: {
+    turn: 0, pelvis: [20, 19], torso: -90, head: 22,
+    armA: { target: [-1, -40], bend: 1, hand: "hidden" },
+    armB: { target: [-2, -39], bend: -1, hand: "hidden" },
+    legA: { target: [76, 13], bend: 1, foot: 90 },
+    legB: { target: [74, 27], bend: 1, foot: 90 },
   },
   assis: {
     turn: 0.55, pelvis: [0, 46], torso: -2, head: 4,

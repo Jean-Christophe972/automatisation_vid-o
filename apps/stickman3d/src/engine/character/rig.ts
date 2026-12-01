@@ -110,7 +110,7 @@ export interface Expression {
   teeth: "none" | "top" | "both";
   tongue: boolean;
   blush: number;
-  mark: "none" | "anger" | "surprise" | "heart";
+  mark: "none" | "anger" | "surprise" | "heart" | "zzz";
   /** coin droit de la bouche relevé (+) ou gauche (-) : sourire en coin, dégoût */
   smirk?: number;
   /** un sourcil levé (scepticisme) */

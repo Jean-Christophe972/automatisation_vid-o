@@ -42,7 +42,7 @@ export const ScenarioVideo: React.FC<ScenarioProps> = (props) => {
       <ThreeCanvas width={width} height={height} flat linear gl={{ antialias: true, preserveDrawingBuffer: true }} onCreated={({ gl }) => gl.setClearColor(clear)}>
         <CameraRig pose={cam} />
         <SetView layers={R.decor.layers} mode={R.mode} />
-        <Character3D at={[ch.x, ch.z]} pose={ch.pose} expr={ch.expr} outfit={ch.outfit} light={R.light} order={characterOrder(R.decor.layers, ch.z)} shadowDir={R.light.shadowDir} shadowStrength={R.light.shadowStrength} seed={`b${Math.floor(frame / 4)}`} />
+        <Character3D at={[ch.x, ch.z]} y={R.decor.floorAt?.(ch.x, ch.z) ?? 0} pose={ch.pose} expr={ch.expr} outfit={ch.outfit} light={R.light} order={characterOrder(R.decor.layers, ch.z)} shadowDir={R.light.shadowDir} shadowStrength={R.light.shadowStrength} seed={`b${Math.floor(frame / 4)}`} />
         {props.finish === false ? null : <FinishPass />}
       </ThreeCanvas>
       {R.voices.map((v) => (

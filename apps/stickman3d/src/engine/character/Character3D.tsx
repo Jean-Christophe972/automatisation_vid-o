@@ -49,6 +49,8 @@ const contactTexture = () => {
 export interface CharacterProps extends Omit<DrawOpts, "origin" | "S"> {
   /** position au sol (m) */
   at: [number, number];
+  /** hauteur du sol sous le personnage (m) */
+  y?: number;
   /** direction de l'ombre portée au sol (x, z), et longueur relative à la taille */
   shadowDir?: [number, number];
   shadowStrength?: number;
@@ -60,7 +62,7 @@ export interface CharacterProps extends Omit<DrawOpts, "origin" | "S"> {
  * Personnage dans la scène 3D : un plan vertical face caméra dont la texture est le dessin encré,
  * plus son ombre portée (sa silhouette couchée au sol) et une ombre de contact.
  */
-export const Character3D: React.FC<CharacterProps> = ({ at, shadowDir = [0.14, 0.99], shadowLength = 0.8, shadowStrength = 0.55, order = 5, ...draw }) => {
+export const Character3D: React.FC<CharacterProps> = ({ at, y = 0, shadowDir = [0.14, 0.99], shadowLength = 0.8, shadowStrength = 0.55, order = 5, ...draw }) => {
   const { gl, advance } = useThree();
   const { svg, w, h } = useMemo(() => characterSvg({ ...draw, S: TEX_PX_PER_CM, box: BOX }), [draw.pose, draw.expr, draw.outfit, draw.seed, draw.light, draw.under]);
   const [state, setState] = useState<{ tex: THREE.Texture; handle: number } | null>(null);
@@ -99,7 +101,7 @@ export const Character3D: React.FC<CharacterProps> = ({ at, shadowDir = [0.14, 0
   const yaw = Math.atan2(shadowDir[0], shadowDir[1]);
   const L = H * shadowLength;
   return (
-    <group position={[at[0], 0, at[1]]}>
+    <group position={[at[0], y, at[1]]}>
       {/* ombre portée : silhouette couchée au sol, la tête vers la direction de l'ombre */}
       <group rotation={[0, yaw, 0]}>
         <mesh position={[cx, 0.004, (L / H) * cy]} rotation={[Math.PI / 2, 0, 0]} scale={[1, L / H, 1]} material={castMat} renderOrder={order - 0.2}>

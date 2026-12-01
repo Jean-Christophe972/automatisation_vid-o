@@ -60,6 +60,8 @@
         "brasCroises",
         "attente",
         "surpris",
+        "assisFace",
+        "dormir",
         "assis",
         "allonge",
         "courir",
@@ -98,6 +100,7 @@
         "fatigue",
         "gene",
         "fierte",
+        "dort",
         "larmesDeJoie"
       ]
     },
@@ -117,7 +120,9 @@
     },
     "decor": {
       "enum": [
-        "street"
+        "street",
+        "salon",
+        "chambre"
       ]
     },
     "duration": {
@@ -161,9 +166,7 @@
     },
     "character": {
       "type": "object",
-      "required": [
-        "x"
-      ],
+      "required": [],
       "additionalProperties": false,
       "properties": {
         "x": {
@@ -178,6 +181,10 @@
         },
         "facing": {
           "$ref": "#/$defs/facing"
+        },
+        "spot": {
+          "type": "string",
+          "description": "point nommé du décor (gauche, centre, droite, canape, lit…)"
         }
       }
     },
@@ -325,6 +332,12 @@
           "type": "boolean"
         }
       }
+    },
+    "time": {
+      "enum": [
+        "day",
+        "night"
+      ]
     }
   }
 }

@@ -562,6 +562,13 @@ export const drawCharacter = (s: Svg, o: DrawOpts) => {
         return add(c, [16 * Math.sin(t) ** 3 * 0.32, (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) * 0.32] as V);
       });
       s.shape(Tp(hp), { seed: `${seed}mheart`, fill: "#e5404f", w: LW.face * 0.9, smooth: true });
+    } else if (e.mark === "zzz") {
+      // « Z » de sommeil qui montent en grandissant
+      [0, 1, 2].forEach((k) => {
+        const c = F(24 + k * 7, 22 + k * 9);
+        const z = 2.4 + k * 1.3;
+        s.stroke(Tp([add(c, [-z, z]), add(c, [z, z]), add(c, [-z, -z]), add(c, [z, -z])]), { w: LW.face * (0.75 + k * 0.15), seed: `${seed}z${k}`, color: "#5d63a8", taper: [0.05, 0.05], smooth: false });
+      });
     } else if (e.mark === "surprise") {
       [62, 90, 118].forEach((a, k) => {
         const d: V = rot([Math.cos(a * DEG), Math.sin(a * DEG)], -sol.head.angle);
