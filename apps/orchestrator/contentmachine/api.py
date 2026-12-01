@@ -29,6 +29,9 @@ from .telegram import (APPROVE, Command, Decision, TelegramClient, TelegramError
 
 log = logging.getLogger("contentmachine")
 logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s %(message)s")
+# httpx journalise l'URL complète de chaque requête : celle de Telegram contient le jeton du bot.
+for _noisy in ("httpx", "httpcore"):
+    logging.getLogger(_noisy).setLevel(logging.WARNING)
 
 store = ReviewStore()
 _client: TelegramClient | None = None
