@@ -1,22 +1,35 @@
 // Génère une réplique avec ElevenLabs (avec horodatage par caractère) :
-//   node scripts/voice.mjs <id> "<texte>"
+//   node scripts/voice.mjs <id> "<texte>" [--voice ID] [--model ID] [--stability 0.3] [--style 0.6] [--speed 1.05] [--dir sous-dossier]
 // → public/voice/<id>.mp3 et public/voice/<id>.json (mots + caractères avec leurs temps).
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadEnv } from "./env.mjs";
 
-const [id, text] = process.argv.slice(2);
+const argv = process.argv.slice(2);
+const opt = (name, def) => {
+  const i = argv.indexOf(`--${name}`);
+  return i >= 0 ? argv[i + 1] : def;
+};
+const [id, text] = argv.filter((a, i) => !a.startsWith("--") && !(i > 0 && argv[i - 1].startsWith("--")));
 if (!id || !text) { console.error('usage : node scripts/voice.mjs <id> "<texte>"'); process.exit(1); }
 const env = loadEnv();
 if (!env.ELEVENLABS_API_KEY) { console.error("ELEVENLABS_API_KEY absente du .env"); process.exit(1); }
 // voix par défaut : « Liam » (voix standard ElevenLabs, jeune, masculine) ; à remplacer via ELEVENLABS_VOICE_ID
-const voice = env.ELEVENLABS_VOICE_ID || "TX3LPaxmHKxFdv7VOQHJ";
-const model = env.ELEVENLABS_MODEL || "eleven_flash_v2_5";
+const voice = opt("voice", env.ELEVENLABS_VOICE_ID || "TX3LPaxmHKxFdv7VOQHJ");
+const model = opt("model", env.ELEVENLABS_MODEL || "eleven_flash_v2_5");
+// voix vivante de conteur : stabilité basse, style haut (réglables)
+const settings = {
+  stability: Number(opt("stability", env.ELEVENLABS_STABILITY || 0.3)),
+  similarity_boost: 0.8,
+  style: Number(opt("style", env.ELEVENLABS_STYLE || 0.6)),
+  use_speaker_boost: true,
+  speed: Number(opt("speed", env.ELEVENLABS_SPEED || 1.05)),
+};
 const r = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${voice}/with-timestamps?output_format=mp3_44100_128`, {
   method: "POST",
   headers: { "xi-api-key": env.ELEVENLABS_API_KEY, "content-type": "application/json" },
-  body: JSON.stringify({ text, model_id: model, language_code: "fr", voice_settings: { stability: 0.4, similarity_boost: 0.8, style: 0.35, speed: 1.0 } }),
+  body: JSON.stringify({ text, model_id: model, language_code: "fr", voice_settings: settings }),
 });
 if (!r.ok) { console.error("Erreur ElevenLabs", r.status, (await r.text()).slice(0, 300)); process.exit(1); }
 const data = await r.json();
@@ -32,10 +45,10 @@ for (const ch of chars) {
   cur.t1 = ch.t1;
 }
 if (cur) words.push(cur);
-const out = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../public/voice");
+const out = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../public/voice", opt("dir", ""));
 mkdirSync(out, { recursive: true });
 writeFileSync(path.join(out, `${id}.mp3`), Buffer.from(data.audio_base64, "base64"));
 const duration = chars.length ? chars[chars.length - 1].t1 : 0;
-writeFileSync(path.join(out, `${id}.json`), JSON.stringify({ text, voice, model, duration, words, chars }, null, 1));
+writeFileSync(path.join(out, `${id}.json`), JSON.stringify({ text, voice, model, settings, duration, words, chars }, null, 1));
 console.log(`ok : ${words.length} mots, ${duration.toFixed(2)} s`);
 console.log(words.map((w) => `${w.w}@${w.t0.toFixed(2)}`).join(" "));
