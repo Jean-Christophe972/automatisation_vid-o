@@ -14,11 +14,20 @@
    "at": 0.15
   },
   {
+   "id": "loto_p2_02a2",
+   "who": "ami",
+   "voice": "mvhJVdVoTWVUtL4keT7W",
+   "text": "T'es mon meilleur pote, non ? Tu me fais confiance ?",
+   "at": 0,
+   "after": "loto_p2_02a",
+   "gap": 0.35
+  },
+  {
    "id": "loto_p2_02",
    "who": "narrateur",
    "text": "Cent mille, pour toi, c'est rien. Alors tu dis oui.",
    "at": 0,
-   "after": "loto_p2_02a",
+   "after": "loto_p2_02a2",
    "gap": 0.3
   }
  ],
@@ -65,6 +74,15 @@
    "do": "expression",
    "expression": "larmesDeJoie",
    "dur": 0.15
+  },
+  {
+   "at": {
+    "word": "confiance",
+    "voice": "loto_p2_02a2"
+   },
+   "do": "expression",
+   "expression": "gene",
+   "dur": 0.2
   }
  ],
  "camera": [

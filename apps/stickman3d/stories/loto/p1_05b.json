@@ -1,0 +1,76 @@
+{
+ "id": "p1_05b",
+ "decor": "plage",
+ "time": "day",
+ "duration": "auto",
+ "tail": 0.8,
+ "voices": [
+  {
+   "id": "loto_p1_05b",
+   "who": "narrateur",
+   "text": "Les vacances toute l'année. Le soleil, les cocktails… et plus jamais de réveil.",
+   "at": 0.15
+  }
+ ],
+ "character": {
+  "spot": "centre",
+  "pose": "debout",
+  "expression": "sourireEnCoin"
+ },
+ "actions": [
+  {
+   "at": 0,
+   "do": "hold",
+   "hand": "right",
+   "item": "glass"
+  },
+  {
+   "at": 0,
+   "do": "wear",
+   "item": "lunettesSoleil"
+  },
+  {
+   "at": {
+    "word": "cocktails",
+    "voice": "loto_p1_05b"
+   },
+   "do": "expression",
+   "expression": "joie",
+   "dur": 0.15
+  },
+  {
+   "at": {
+    "word": "réveil",
+    "voice": "loto_p1_05b"
+   },
+   "do": "pose",
+   "pose": "danser",
+   "dur": 0.3
+  }
+ ],
+ "camera": [
+  {
+   "at": 0,
+   "framing": "wide"
+  },
+  {
+   "at": {
+    "word": "soleil",
+    "voice": "loto_p1_05b"
+   },
+   "framing": "medium",
+   "ease": "cut",
+   "offsetX": 0.3
+  }
+ ],
+ "effects": [
+  {
+   "at": {
+    "word": "réveil",
+    "voice": "loto_p1_05b"
+   },
+   "type": "symbol",
+   "item": "coeur"
+  }
+ ]
+}

@@ -55,6 +55,11 @@ masquage des plans trop proches de la caméra. Voix par défaut : Hugo (ElevenLa
 Exemple complet à deux personnages avec objets et effets : `scenarios/demo_ticket.json`.
 Rendu : ajouter `--crf=26` si le disque est juste (vidéo ~10× plus légère, qualité suffisante pour TikTok).
 Décor voiture mis de côté (à refaire plus tard) : ne pas l'utiliser.
+Histoire en plusieurs scènes : un dossier `stories/<id>/` avec un scenario.json par scène et un `story.json`
+(`parts`, et `music: { src: "music/ascenseur.m4a", volume: 0.06 }`) ; `node scripts/make_story.mjs stories/<id>/story.json`.
+Chaque partie doit durer 61 à 90 s. Narrateur : `who: "narrateur"` (aucune bouche ne bouge) ; répliques enchaînées :
+`after: "<id réplique>"` ; `duration: "auto"` ; `endText: "Partie 2 →"` sur la dernière scène de la partie 1.
+Musique de fond : `public/music/ascenseur.m4a`, composée en code (libre de droits), très basse (~23 dB sous la voix).
 Pour un plan à deux (café, dialogue) : `camera: { framing: "medium", with: "<id>" }`. Si un élément manque, l'ajouter au moteur (une fois, réutilisable), le montrer sur
 une planche, le faire valider, puis seulement l'utiliser.
 

@@ -10,6 +10,15 @@
    "who": "narrateur",
    "text": "Un mois plus tard, tu le retrouves en boîte… en train de flamber ton argent.",
    "at": 0.15
+  },
+  {
+   "id": "loto_p2_03a",
+   "who": "ami",
+   "voice": "mvhJVdVoTWVUtL4keT7W",
+   "text": "Merci pour la soirée, mon pote !",
+   "at": 0,
+   "after": "loto_p2_03",
+   "gap": 0.3
   }
  ],
  "character": {
@@ -73,6 +82,16 @@
    },
    "do": "react",
    "kind": "flinch"
+  },
+  {
+   "who": "ami",
+   "at": {
+    "word": "merci",
+    "voice": "loto_p2_03a"
+   },
+   "do": "pose",
+   "pose": "signeMain",
+   "dur": 0.25
   }
  ],
  "camera": [
@@ -96,6 +115,15 @@
    },
    "framing": "close",
    "ease": "cut"
+  },
+  {
+   "at": {
+    "word": "merci",
+    "voice": "loto_p2_03a"
+   },
+   "framing": "medium",
+   "ease": "cut",
+   "with": "ami"
   }
  ],
  "effects": [
@@ -121,6 +149,15 @@
     "voice": "loto_p2_03"
    },
    "type": "sparks"
+  },
+  {
+   "who": "ami",
+   "at": {
+    "word": "merci",
+    "voice": "loto_p2_03a"
+   },
+   "type": "symbol",
+   "item": "coeur"
   }
  ]
 }

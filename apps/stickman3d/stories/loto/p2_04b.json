@@ -1,0 +1,68 @@
+{
+ "id": "p2_04b",
+ "decor": "street",
+ "time": "night",
+ "duration": "auto",
+ "tail": 0.8,
+ "voices": [
+  {
+   "id": "loto_p2_04b",
+   "who": "narrateur",
+   "text": "Les cousins ne répondent plus. Les amis d'enfance non plus. Ton téléphone est devenu très calme.",
+   "at": 0.15
+  }
+ ],
+ "character": {
+  "x": 1.6,
+  "pose": "debout",
+  "expression": "triste",
+  "facing": "left"
+ },
+ "actions": [
+  {
+   "at": 0,
+   "do": "hold",
+   "hand": "right",
+   "item": "phone"
+  },
+  {
+   "at": 0.2,
+   "do": "walk",
+   "to": -0.2,
+   "speed": 0.7
+  },
+  {
+   "at": {
+    "word": "calme",
+    "voice": "loto_p2_04b"
+   },
+   "do": "turn",
+   "to": "camera",
+   "dur": 0.4
+  },
+  {
+   "at": {
+    "word": "calme",
+    "voice": "loto_p2_04b"
+   },
+   "do": "pose",
+   "pose": "regarderTelephone",
+   "dur": 0.4
+  }
+ ],
+ "camera": [
+  {
+   "at": 0,
+   "framing": "wide"
+  },
+  {
+   "at": {
+    "word": "téléphone",
+    "voice": "loto_p2_04b"
+   },
+   "framing": "medium",
+   "ease": "smooth"
+  }
+ ],
+ "effects": []
+}

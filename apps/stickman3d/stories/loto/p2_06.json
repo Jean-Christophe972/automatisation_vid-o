@@ -18,6 +18,14 @@
    "at": 0,
    "after": "loto_p2_06",
    "gap": 0.5
+  },
+  {
+   "id": "loto_p2_06c",
+   "who": "narrateur",
+   "text": "Et ton meilleur ami vient de t'envoyer un message : « T'as joué ? »",
+   "at": 0,
+   "after": "loto_p2_06b",
+   "gap": 0.4
   }
  ],
  "character": {
@@ -111,6 +119,15 @@
    },
    "type": "symbol",
    "item": "idee"
+  },
+  {
+   "at": {
+    "word": "message",
+    "voice": "loto_p2_06c"
+   },
+   "type": "thought",
+   "item": "question",
+   "dur": 1.6
   }
  ]
 }

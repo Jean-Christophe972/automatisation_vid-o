@@ -25,24 +25,38 @@ mkdirSync(path.join(out, "frames"), { recursive: true });
 const ffdir = [app, root].map((d) => path.join(d, "node_modules/@remotion/compositor-darwin-arm64")).find((d) => existsSync(path.join(d, "ffmpeg")));
 const ff = (args) => execFileSync(path.join(ffdir, "ffmpeg"), ["-loglevel", "error", "-y", ...args], { env: { ...process.env, DYLD_LIBRARY_PATH: ffdir } });
 
+const probe = (f) => parseFloat(execFileSync(path.join(ffdir, "ffprobe"), ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f], { env: { ...process.env, DYLD_LIBRARY_PATH: ffdir } }).toString());
+
 for (const [part, scenes] of Object.entries(story.parts)) {
   if (onlyPart && onlyPart !== part) continue;
   const files = [];
+  // la musique continue d'une scène à l'autre : chaque scène reprend là où la précédente s'est arrêtée
+  let musicAt = 0;
   for (const rel of scenes) {
     const scPath = path.join(dir, rel);
     const sc = JSON.parse(readFileSync(scPath, "utf8"));
     const mp4 = path.join(out, `${sc.id}.mp4`);
     files.push(mp4);
-    if (only && !only.includes(sc.id) && existsSync(mp4)) continue;
+    const k = scenes.indexOf(rel);
+    let props = scPath;
+    if (story.music) {
+      props = path.join(out, `${sc.id}.props.json`);
+      writeFileSync(props, JSON.stringify({ ...sc, music: { ...story.music, start: musicAt, fadeIn: k === 0, fadeOut: k === scenes.length - 1 } }));
+    }
+    if (only && !only.includes(sc.id) && existsSync(mp4)) {
+      musicAt += probe(mp4);
+      continue;
+    }
     for (const v of sc.voices ?? []) {
       const json = path.join(app, "public/voice", `${v.id}.json`);
       const same = existsSync(json) && JSON.parse(readFileSync(json, "utf8")).text === v.text;
       if (!same) execFileSync(process.execPath, [path.join(here, "voice.mjs"), v.id, v.text, ...(v.voice ? ["--voice", v.voice] : [])], { stdio: "inherit" });
     }
     console.log(`scène ${sc.id} → rendu`);
-    execFileSync("npx", ["remotion", "render", "src/index.ts", "Scenario", mp4, `--props=${scPath}`, "--gl=angle", "--crf=26", "--log=error"], { cwd: app, stdio: "inherit" });
+    execFileSync("npx", ["remotion", "render", "src/index.ts", "Scenario", mp4, `--props=${props}`, "--gl=angle", "--crf=26", "--log=error"], { cwd: app, stdio: "inherit" });
     // image clé au milieu de la scène
-    const dur = parseFloat(execFileSync(path.join(ffdir, "ffprobe"), ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", mp4], { env: { ...process.env, DYLD_LIBRARY_PATH: ffdir } }).toString());
+    const dur = probe(mp4);
+    musicAt += dur;
     ff(["-ss", String(dur * 0.55), "-i", mp4, "-frames:v", "1", "-q:v", "4", path.join(out, "frames", `${sc.id}.jpg`)]);
   }
   const list = path.join(out, `partie${part}.txt`);

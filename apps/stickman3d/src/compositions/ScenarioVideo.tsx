@@ -141,6 +141,19 @@ export const ScenarioVideo: React.FC<ScenarioProps> = (props) => {
         ))}
         {props.finish === false ? null : <FinishPass />}
       </ThreeCanvas>
+      {props.music ? (
+        <Audio
+          src={staticFile(props.music.src)}
+          startFrom={Math.round((props.music.start ?? 0) * FPS)}
+          volume={(f) => {
+            const m = props.music!;
+            const total = Math.round(R.sc.duration * FPS);
+            const fin = m.fadeIn ? Math.min(1, f / 30) : 1;
+            const fout = m.fadeOut ? Math.max(0, Math.min(1, (total - f) / 45)) : 1;
+            return (m.volume ?? 0.06) * fin * fout;
+          }}
+        />
+      ) : null}
       {R.voices.map((v) => (
         <Sequence key={v.id} from={Math.round(v.at * FPS)}>
           <Audio src={staticFile(`voice/${v.id}.mp3`)} volume={v.volume} />

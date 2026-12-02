@@ -8,6 +8,8 @@
    "p1_03.json",
    "p1_04.json",
    "p1_05.json",
+   "p1_05b.json",
+   "p1_05c.json",
    "p1_06.json",
    "p1_07.json",
    "p1_08.json"
@@ -17,9 +19,14 @@
    "p2_02.json",
    "p2_03.json",
    "p2_04.json",
+   "p2_04b.json",
    "p2_05.json",
    "p2_06.json",
    "p2_07.json"
   ]
+ },
+ "music": {
+  "src": "music/ascenseur.m4a",
+  "volume": 0.06
  }
 }

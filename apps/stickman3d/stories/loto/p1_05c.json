@@ -1,0 +1,111 @@
+{
+ "id": "p1_05c",
+ "decor": "openspace",
+ "time": "day",
+ "duration": "auto",
+ "tail": 0.8,
+ "voices": [
+  {
+   "id": "loto_p1_05c",
+   "who": "narrateur",
+   "text": "Au bureau, tu poses ta démission. Avec ta couronne.",
+   "at": 0.15
+  },
+  {
+   "id": "loto_p1_05cb",
+   "who": "boss",
+   "voice": "TTtB1x9U8PF0Vgf20IAP",
+   "text": "Vous partez ? Comme ça ?!",
+   "at": 0,
+   "after": "loto_p1_05c",
+   "gap": 0.25
+  }
+ ],
+ "character": {
+  "spot": "centre",
+  "pose": "debout",
+  "expression": "fierte"
+ },
+ "others": [
+  {
+   "id": "boss",
+   "outfit": "patron",
+   "spot": "droite",
+   "pose": "brasCroises",
+   "expression": "sceptique",
+   "facing": "left"
+  }
+ ],
+ "actions": [
+  {
+   "at": 0,
+   "do": "wear",
+   "item": "couronne"
+  },
+  {
+   "at": {
+    "word": "couronne",
+    "voice": "loto_p1_05c"
+   },
+   "do": "pose",
+   "pose": "pouce",
+   "spring": true
+  },
+  {
+   "who": "boss",
+   "at": {
+    "word": "partez",
+    "voice": "loto_p1_05cb"
+   },
+   "do": "expression",
+   "expression": "chocExtreme",
+   "dur": 0.1
+  },
+  {
+   "who": "boss",
+   "at": {
+    "word": "partez",
+    "voice": "loto_p1_05cb"
+   },
+   "do": "pose",
+   "pose": "haussement",
+   "dur": 0.25
+  }
+ ],
+ "camera": [
+  {
+   "at": 0,
+   "framing": "medium",
+   "with": "boss"
+  },
+  {
+   "at": {
+    "word": "partez",
+    "voice": "loto_p1_05cb"
+   },
+   "framing": "close",
+   "ease": "cut",
+   "who": "boss"
+  },
+  {
+   "at": {
+    "word": "comme",
+    "voice": "loto_p1_05cb"
+   },
+   "framing": "medium",
+   "ease": "cut",
+   "with": "boss"
+  }
+ ],
+ "effects": [
+  {
+   "who": "boss",
+   "at": {
+    "word": "partez",
+    "voice": "loto_p1_05cb"
+   },
+   "type": "symbol",
+   "item": "exclamation"
+  }
+ ]
+}

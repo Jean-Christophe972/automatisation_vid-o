@@ -118,4 +118,6 @@ export interface Scenario {
   noExtras?: boolean;
   /** marge après la dernière réplique quand duration vaut "auto" (s) */
   tail?: number;
+  /** musique de fond très discrète : fichier de public/, volume (défaut 0,06), position de départ dans le morceau (s), fondus */
+  music?: { src: string; volume?: number; start?: number; fadeIn?: boolean; fadeOut?: boolean };
 }
