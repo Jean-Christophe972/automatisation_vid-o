@@ -1,0 +1,171 @@
+{
+ "id": "p1_08",
+ "decor": "salon",
+ "time": "night",
+ "duration": "auto",
+ "tail": 1.9,
+ "endText": "Partie 2 →",
+ "voices": [
+  {
+   "id": "loto_p1_08",
+   "who": "narrateur",
+   "text": "Et un soir, on frappe à ta porte. C'est ton meilleur ami… et il a une drôle de tête.",
+   "at": 0.15
+  },
+  {
+   "id": "loto_p1_08a",
+   "who": "ami",
+   "voice": "mvhJVdVoTWVUtL4keT7W",
+   "text": "J'ai besoin de toi. C'est une question de vie ou de mort.",
+   "at": 0,
+   "after": "loto_p1_08",
+   "gap": 0.3
+  }
+ ],
+ "character": {
+  "spot": "centre",
+  "pose": "debout",
+  "expression": "neutre"
+ },
+ "others": [
+  {
+   "id": "ami",
+   "outfit": "ami",
+   "spot": "horsChampDroite",
+   "pose": "debout",
+   "expression": "gene",
+   "facing": "left"
+  }
+ ],
+ "actions": [
+  {
+   "at": {
+    "word": "frappe",
+    "voice": "loto_p1_08"
+   },
+   "do": "look",
+   "look": [
+    0.6,
+    0
+   ]
+  },
+  {
+   "who": "ami",
+   "at": {
+    "word": "porte",
+    "voice": "loto_p1_08"
+   },
+   "do": "walk",
+   "to": "droite",
+   "speed": 1.1
+  },
+  {
+   "at": {
+    "word": "ami",
+    "voice": "loto_p1_08"
+   },
+   "do": "expression",
+   "expression": "surprise",
+   "dur": 0.1
+  },
+  {
+   "who": "ami",
+   "at": {
+    "word": "tête",
+    "voice": "loto_p1_08"
+   },
+   "do": "expression",
+   "expression": "peur",
+   "dur": 0.2
+  },
+  {
+   "who": "ami",
+   "at": {
+    "word": "besoin",
+    "voice": "loto_p1_08a"
+   },
+   "do": "pose",
+   "pose": "panique",
+   "dur": 0.3
+  },
+  {
+   "at": {
+    "word": "mort",
+    "voice": "loto_p1_08a"
+   },
+   "do": "expression",
+   "expression": "chocExtreme",
+   "dur": 0.1
+  },
+  {
+   "at": {
+    "word": "mort",
+    "voice": "loto_p1_08a"
+   },
+   "do": "look",
+   "look": [
+    0,
+    0
+   ]
+  }
+ ],
+ "camera": [
+  {
+   "at": 0,
+   "framing": "medium"
+  },
+  {
+   "at": {
+    "word": "ami",
+    "voice": "loto_p1_08"
+   },
+   "framing": "medium",
+   "ease": "cut",
+   "with": "ami"
+  },
+  {
+   "at": {
+    "word": "besoin",
+    "voice": "loto_p1_08a"
+   },
+   "framing": "close",
+   "ease": "cut",
+   "who": "ami"
+  },
+  {
+   "at": {
+    "word": "mort",
+    "voice": "loto_p1_08a"
+   },
+   "framing": "face",
+   "ease": "cut"
+  }
+ ],
+ "effects": [
+  {
+   "at": {
+    "word": "frappe",
+    "voice": "loto_p1_08"
+   },
+   "type": "symbol",
+   "item": "exclamation"
+  },
+  {
+   "at": {
+    "word": "mort",
+    "voice": "loto_p1_08a"
+   },
+   "type": "punch",
+   "amount": 0.15,
+   "dur": 1.2
+  },
+  {
+   "at": {
+    "word": "mort",
+    "voice": "loto_p1_08a"
+   },
+   "type": "symbol",
+   "item": "question"
+  }
+ ]
+}

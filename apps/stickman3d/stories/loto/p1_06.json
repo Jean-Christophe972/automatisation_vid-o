@@ -1,0 +1,113 @@
+{
+ "id": "p1_06",
+ "decor": "openspace",
+ "time": "day",
+ "duration": "auto",
+ "tail": 1.0,
+ "voices": [
+  {
+   "id": "loto_p1_06",
+   "who": "narrateur",
+   "text": "Mais très vite, ton téléphone ne s'arrête plus de sonner. Des cousins. Des amis d'enfance. Des gens que tu n'as jamais vus.",
+   "at": 0.15
+  }
+ ],
+ "character": {
+  "spot": "centre",
+  "pose": "telephoneOreille",
+  "expression": "gene"
+ },
+ "actions": [
+  {
+   "at": {
+    "word": "cousins",
+    "voice": "loto_p1_06"
+   },
+   "do": "react",
+   "kind": "flinch"
+  },
+  {
+   "at": {
+    "word": "d'enfance",
+    "voice": "loto_p1_06"
+   },
+   "do": "expression",
+   "expression": "peur",
+   "dur": 0.15
+  },
+  {
+   "at": {
+    "word": "jamais",
+    "voice": "loto_p1_06"
+   },
+   "do": "pose",
+   "pose": "panique",
+   "dur": 0.2
+  },
+  {
+   "at": {
+    "word": "jamais",
+    "voice": "loto_p1_06"
+   },
+   "do": "hold",
+   "hand": "right",
+   "item": null
+  }
+ ],
+ "camera": [
+  {
+   "at": 0,
+   "framing": "medium"
+  },
+  {
+   "at": {
+    "word": "cousins",
+    "voice": "loto_p1_06"
+   },
+   "framing": "close",
+   "ease": "cut"
+  },
+  {
+   "at": {
+    "word": "jamais",
+    "voice": "loto_p1_06"
+   },
+   "framing": "wide",
+   "ease": "cut"
+  }
+ ],
+ "effects": [
+  {
+   "at": {
+    "word": "cousins",
+    "voice": "loto_p1_06"
+   },
+   "type": "symbol",
+   "item": "exclamation"
+  },
+  {
+   "at": {
+    "word": "d'enfance",
+    "voice": "loto_p1_06"
+   },
+   "type": "symbol",
+   "item": "question"
+  },
+  {
+   "at": {
+    "word": "jamais",
+    "voice": "loto_p1_06"
+   },
+   "type": "shake",
+   "dur": 0.5
+  },
+  {
+   "at": {
+    "word": "jamais",
+    "voice": "loto_p1_06"
+   },
+   "type": "speedlines",
+   "dur": 0.7
+  }
+ ]
+}

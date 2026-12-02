@@ -1,0 +1,125 @@
+{
+ "id": "p1_01",
+ "decor": "tabac",
+ "time": "day",
+ "duration": "auto",
+ "tail": 1.6,
+ "voices": [
+  {
+   "id": "loto_p1_01",
+   "who": "narrateur",
+   "text": "Et si demain… tu gagnais au loto ? Pas un petit lot. Le gros lot. Cinquante millions.",
+   "at": 0.15
+  }
+ ],
+ "character": {
+  "spot": "comptoir",
+  "pose": "debout",
+  "expression": "neutre"
+ },
+ "actions": [
+  {
+   "at": 0,
+   "do": "hold",
+   "hand": "right",
+   "item": "ticket"
+  },
+  {
+   "at": {
+    "word": "pas",
+    "voice": "loto_p1_01"
+   },
+   "do": "look",
+   "look": [
+    0.5,
+    -0.5
+   ]
+  },
+  {
+   "at": {
+    "word": "cinquante",
+    "voice": "loto_p1_01"
+   },
+   "do": "pose",
+   "pose": "surpris",
+   "dur": 0.15
+  },
+  {
+   "at": {
+    "word": "cinquante",
+    "voice": "loto_p1_01"
+   },
+   "do": "react",
+   "kind": "surprise"
+  },
+  {
+   "at": {
+    "word": "cinquante",
+    "voice": "loto_p1_01"
+   },
+   "do": "expression",
+   "expression": "chocExtreme",
+   "dur": 0.1
+  },
+  {
+   "at": {
+    "word": "cinquante",
+    "voice": "loto_p1_01"
+   },
+   "do": "look",
+   "look": [
+    0,
+    0
+   ]
+  }
+ ],
+ "camera": [
+  {
+   "at": 0,
+   "framing": "face"
+  },
+  {
+   "at": {
+    "word": "pas",
+    "voice": "loto_p1_01"
+   },
+   "framing": "medium",
+   "ease": "cut",
+   "offsetX": -0.3
+  },
+  {
+   "at": {
+    "word": "cinquante",
+    "voice": "loto_p1_01"
+   },
+   "framing": "close",
+   "ease": "cut"
+  }
+ ],
+ "effects": [
+  {
+   "at": {
+    "word": "cinquante",
+    "voice": "loto_p1_01"
+   },
+   "type": "punch",
+   "amount": 0.16,
+   "dur": 0.8
+  },
+  {
+   "at": {
+    "word": "cinquante",
+    "voice": "loto_p1_01"
+   },
+   "type": "sparks"
+  },
+  {
+   "at": {
+    "word": "millions",
+    "voice": "loto_p1_01"
+   },
+   "type": "money",
+   "dur": 2.2
+  }
+ ]
+}

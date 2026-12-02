@@ -1,0 +1,58 @@
+{
+ "id": "p1_05",
+ "decor": "penthouse",
+ "time": "night",
+ "duration": "auto",
+ "tail": 1.0,
+ "voices": [
+  {
+   "id": "loto_p1_05",
+   "who": "narrateur",
+   "text": "Un appart avec piscine sur le toit. La belle vie, enfin.",
+   "at": 0.15
+  }
+ ],
+ "character": {
+  "spot": "centre",
+  "pose": "debout",
+  "expression": "fierte"
+ },
+ "actions": [
+  {
+   "at": 0,
+   "do": "hold",
+   "hand": "right",
+   "item": "glass"
+  },
+  {
+   "at": 0,
+   "do": "wear",
+   "item": "lunettesSoleil"
+  },
+  {
+   "at": {
+    "word": "belle",
+    "voice": "loto_p1_05"
+   },
+   "do": "expression",
+   "expression": "sourireEnCoin",
+   "dur": 0.2
+  }
+ ],
+ "camera": [
+  {
+   "at": 0,
+   "framing": "wide"
+  },
+  {
+   "at": {
+    "word": "belle",
+    "voice": "loto_p1_05"
+   },
+   "framing": "medium",
+   "ease": "cut",
+   "offsetX": 0.4
+  }
+ ],
+ "effects": []
+}

@@ -1,0 +1,54 @@
+// Fabrique une histoire complète à partir de ses scènes (un scenario.json par scène) :
+//   node scripts/make_story.mjs stories/<id>/story.json [--only p1_03,p2_01] [--part 1]
+// story.json : { "id": "loto", "parts": { "1": ["p1_01.json", …], "2": [ … ] } } (chemins relatifs au dossier)
+// Pour chaque scène : voix manquantes (ElevenLabs), rendu compressé, une image clé au milieu.
+// Puis chaque partie est assemblée → renders/stickman3d/<id>_partie<N>.mp4
+import { execFileSync } from "node:child_process";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const app = path.resolve(here, "..");
+const root = path.resolve(app, "../..");
+const storyPath = path.resolve(process.cwd(), process.argv[2]);
+const story = JSON.parse(readFileSync(storyPath, "utf8"));
+const dir = path.dirname(storyPath);
+const arg = (n) => {
+  const i = process.argv.indexOf(`--${n}`);
+  return i > 0 ? process.argv[i + 1] : null;
+};
+const only = arg("only")?.split(",") ?? null;
+const onlyPart = arg("part");
+const out = path.join(root, "renders/stickman3d", story.id);
+mkdirSync(path.join(out, "frames"), { recursive: true });
+const ffdir = [app, root].map((d) => path.join(d, "node_modules/@remotion/compositor-darwin-arm64")).find((d) => existsSync(path.join(d, "ffmpeg")));
+const ff = (args) => execFileSync(path.join(ffdir, "ffmpeg"), ["-loglevel", "error", "-y", ...args], { env: { ...process.env, DYLD_LIBRARY_PATH: ffdir } });
+
+for (const [part, scenes] of Object.entries(story.parts)) {
+  if (onlyPart && onlyPart !== part) continue;
+  const files = [];
+  for (const rel of scenes) {
+    const scPath = path.join(dir, rel);
+    const sc = JSON.parse(readFileSync(scPath, "utf8"));
+    const mp4 = path.join(out, `${sc.id}.mp4`);
+    files.push(mp4);
+    if (only && !only.includes(sc.id) && existsSync(mp4)) continue;
+    for (const v of sc.voices ?? []) {
+      const json = path.join(app, "public/voice", `${v.id}.json`);
+      const same = existsSync(json) && JSON.parse(readFileSync(json, "utf8")).text === v.text;
+      if (!same) execFileSync(process.execPath, [path.join(here, "voice.mjs"), v.id, v.text, ...(v.voice ? ["--voice", v.voice] : [])], { stdio: "inherit" });
+    }
+    console.log(`scène ${sc.id} → rendu`);
+    execFileSync("npx", ["remotion", "render", "src/index.ts", "Scenario", mp4, `--props=${scPath}`, "--gl=angle", "--crf=26", "--log=error"], { cwd: app, stdio: "inherit" });
+    // image clé au milieu de la scène
+    const dur = parseFloat(execFileSync(path.join(ffdir, "ffprobe"), ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", mp4], { env: { ...process.env, DYLD_LIBRARY_PATH: ffdir } }).toString());
+    ff(["-ss", String(dur * 0.55), "-i", mp4, "-frames:v", "1", "-q:v", "4", path.join(out, "frames", `${sc.id}.jpg`)]);
+  }
+  const list = path.join(out, `partie${part}.txt`);
+  writeFileSync(list, files.map((f) => `file '${f.replace(/'/g, "'\\''")}'`).join("\n"));
+  const final = path.join(root, "renders/stickman3d", `${story.id}_partie${part}.mp4`);
+  ff(["-f", "concat", "-safe", "0", "-i", list, "-c", "copy", final]);
+  const total = execFileSync(path.join(ffdir, "ffprobe"), ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", final], { env: { ...process.env, DYLD_LIBRARY_PATH: ffdir } }).toString().trim();
+  console.log(`partie ${part} → ${path.relative(root, final)} (${parseFloat(total).toFixed(1)} s)`);
+}

@@ -1,0 +1,150 @@
+{
+ "id": "p1_07",
+ "decor": "street",
+ "time": "rain",
+ "duration": "auto",
+ "tail": 0.8,
+ "voices": [
+  {
+   "id": "loto_p1_07",
+   "who": "narrateur",
+   "text": "Dans la rue, on te reconnaît. On te suit. On te demande de l'argent.",
+   "at": 0.15
+  }
+ ],
+ "character": {
+  "x": 1.7,
+  "pose": "debout",
+  "expression": "peur",
+  "facing": "left"
+ },
+ "others": [
+  {
+   "id": "f1",
+   "outfit": "figurant1",
+   "x": 2.6,
+   "pose": "debout",
+   "expression": "joie",
+   "facing": "left"
+  },
+  {
+   "id": "f2",
+   "outfit": "figurant2",
+   "x": 2.9,
+   "pose": "debout",
+   "expression": "amoureux",
+   "facing": "left"
+  }
+ ],
+ "actions": [
+  {
+   "at": 0.2,
+   "do": "walk",
+   "to": -0.6,
+   "speed": 1.5
+  },
+  {
+   "who": "f1",
+   "at": 0.9,
+   "do": "walk",
+   "to": 0.5,
+   "speed": 1.5
+  },
+  {
+   "who": "f2",
+   "at": 1.3,
+   "do": "walk",
+   "to": 1.2,
+   "speed": 1.4
+  },
+  {
+   "at": {
+    "word": "l'argent",
+    "voice": "loto_p1_07"
+   },
+   "do": "turn",
+   "to": "camera",
+   "dur": 0.3
+  },
+  {
+   "at": {
+    "word": "l'argent",
+    "voice": "loto_p1_07"
+   },
+   "do": "expression",
+   "expression": "chocExtreme",
+   "dur": 0.1
+  },
+  {
+   "at": {
+    "word": "l'argent",
+    "voice": "loto_p1_07",
+    "offset": 0.1
+   },
+   "do": "react",
+   "kind": "flinch"
+  },
+  {
+   "who": "f1",
+   "at": {
+    "word": "l'argent",
+    "voice": "loto_p1_07"
+   },
+   "do": "pose",
+   "pose": "compterBillets",
+   "dur": 0.3
+  },
+  {
+   "who": "f2",
+   "at": {
+    "word": "l'argent",
+    "voice": "loto_p1_07"
+   },
+   "do": "pose",
+   "pose": "pointe",
+   "spring": true,
+   "mirror": true
+  }
+ ],
+ "camera": [
+  {
+   "at": 0,
+   "framing": "wide"
+  },
+  {
+   "at": {
+    "word": "suit",
+    "voice": "loto_p1_07"
+   },
+   "framing": "medium",
+   "ease": "cut",
+   "with": "f1"
+  },
+  {
+   "at": {
+    "word": "l'argent",
+    "voice": "loto_p1_07"
+   },
+   "framing": "close",
+   "ease": "cut"
+  }
+ ],
+ "effects": [
+  {
+   "at": {
+    "word": "suit",
+    "voice": "loto_p1_07"
+   },
+   "type": "speedlines",
+   "dur": 0.6
+  },
+  {
+   "at": {
+    "word": "l'argent",
+    "voice": "loto_p1_07"
+   },
+   "type": "symbol",
+   "item": "exclamation"
+  }
+ ]
+}

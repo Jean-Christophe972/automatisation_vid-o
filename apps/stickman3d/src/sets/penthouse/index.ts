@@ -129,7 +129,8 @@ const ceiling = layer("ceiling", { kind: "ground", x0: -4.2, x1: 4.2, z0: -9.5, 
   return { tint: "#45488c" };
 });
 
-const foreground = layer("foreground", { kind: "vertical", x0: 0.5, x1: 1.4, y0: 0, y1: 1.6, z: -3.4 }, [700, 1240], 9, 0.9, (s, { X, Y, M }) => {
+const foreground = layer("foreground", { kind: "vertical", x0: 0.95, x1: 1.85, y0: 0, y1: 1.6, z: -3.4 }, [700, 1240], 9, 0.9, (s, { X: X0, Y, M }) => {
+  const X = (m: number) => X0(m + 0.45);
   // grande plante tropicale floue à droite
   s.blurred(1.8, () => {
     s.stroke([[X(1.1), Y(0.35)], [X(0.95), Y(1.2)]], { w: 6, seed: "stem", color: "#4d7a3c" });

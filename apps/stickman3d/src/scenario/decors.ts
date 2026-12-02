@@ -153,7 +153,7 @@ export const DECORS: Record<string, DecorInfo> = {
     },
     clear: { day: "#dde1e6", night: "#1f2147" },
     laneZ: -6.3,
-    spots: { horsChampGauche: [-2.2, -6.4], file: [-1.9, -6.3], guichet: [-0.7, -7.25], centre: [0.3, -6.2], coffre: [1.4, -8.6], droite: [1.45, -6.5], horsChampDroite: [2.2, -6.4] },
+    spots: { horsChampGauche: [-2.2, -6.4], file: [-1.9, -6.3], guichet: [-0.7, -7.25], derriereGuichet: [-1.5, -8.3], presCoffre: [2.45, -8.75], centre: [0.3, -6.2], coffre: [1.4, -8.6], droite: [1.45, -6.5], horsChampDroite: [2.2, -6.4] },
     extras: {
       day: [
         { cast: "guichetier", pose: "attente", expression: "malice", at: [-0.75, -8.3] },

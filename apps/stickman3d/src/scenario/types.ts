@@ -9,10 +9,13 @@ export interface VoiceLine {
   id: string;
   /** texte exact de la réplique (sert à générer la voix ; jamais de consigne de style dedans) */
   text: string;
-  /** début de la réplique (s) */
+  /** début de la réplique (s) ; ou bien « after » */
   at: number;
+  /** démarre après la fin de cette réplique (id), avec un silence « gap » (s, défaut 0,3) */
+  after?: string;
+  gap?: number;
   volume?: number;
-  /** qui parle (synchro des lèvres) : "main" (défaut) ou l'id d'un autre personnage */
+  /** qui parle (synchro des lèvres) : "main" (défaut), l'id d'un autre personnage, ou "narrateur" (voix off, aucune bouche ne bouge) */
   who?: string;
   /** voix ElevenLabs (identifiant) ; défaut : la voix du compte (Hugo) */
   voice?: string;
@@ -95,7 +98,7 @@ export interface Actor {
 export interface Scenario {
   id: string;
   decor: string;
-  /** durée totale (s) */
+  /** durée totale (s) ; "auto" dans le JSON = fin de la dernière réplique + tail */
   duration: number;
   outfit?: string;
   voices: VoiceLine[];
@@ -109,4 +112,10 @@ export interface Scenario {
   camera: CameraKey[];
   effects?: Effect[];
   captions?: { y?: number; hide?: boolean };
+  /** texte de fin à l'écran pendant la dernière seconde et demie (ex. « Partie 2 → ») */
+  endText?: string;
+  /** retire les figurants fixes du décor (quand un personnage animé les remplace pour parler) */
+  noExtras?: boolean;
+  /** marge après la dernière réplique quand duration vaut "auto" (s) */
+  tail?: number;
 }

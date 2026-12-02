@@ -1,0 +1,123 @@
+{
+ "id": "p2_02",
+ "decor": "cafe",
+ "time": "night",
+ "duration": "auto",
+ "tail": 1.0,
+ "noExtras": true,
+ "voices": [
+  {
+   "id": "loto_p2_02a",
+   "who": "ami",
+   "voice": "mvhJVdVoTWVUtL4keT7W",
+   "text": "Prête-moi cent mille euros. Je te rends tout dans un mois, promis !",
+   "at": 0.15
+  },
+  {
+   "id": "loto_p2_02",
+   "who": "narrateur",
+   "text": "Cent mille, pour toi, c'est rien. Alors tu dis oui.",
+   "at": 0,
+   "after": "loto_p2_02a",
+   "gap": 0.3
+  }
+ ],
+ "character": {
+  "spot": "chaiseGauche",
+  "pose": "assisTable",
+  "expression": "sceptique"
+ },
+ "others": [
+  {
+   "id": "ami",
+   "outfit": "ami",
+   "spot": "chaiseDroite",
+   "pose": "assisTable",
+   "expression": "gene",
+   "mirror": true
+  }
+ ],
+ "actions": [
+  {
+   "at": {
+    "word": "rien",
+    "voice": "loto_p2_02"
+   },
+   "do": "expression",
+   "expression": "sourireEnCoin",
+   "dur": 0.2
+  },
+  {
+   "at": {
+    "word": "oui",
+    "voice": "loto_p2_02"
+   },
+   "do": "hold",
+   "hand": "right",
+   "item": "bills"
+  },
+  {
+   "who": "ami",
+   "at": {
+    "word": "oui",
+    "voice": "loto_p2_02"
+   },
+   "do": "expression",
+   "expression": "larmesDeJoie",
+   "dur": 0.15
+  }
+ ],
+ "camera": [
+  {
+   "at": 0,
+   "framing": "medium",
+   "with": "ami"
+  },
+  {
+   "at": {
+    "word": "promis",
+    "voice": "loto_p2_02a"
+   },
+   "framing": "close",
+   "ease": "cut",
+   "who": "ami"
+  },
+  {
+   "at": {
+    "word": "cent",
+    "voice": "loto_p2_02"
+   },
+   "framing": "close",
+   "ease": "cut"
+  },
+  {
+   "at": {
+    "word": "oui",
+    "voice": "loto_p2_02"
+   },
+   "framing": "wide",
+   "ease": "cut"
+  }
+ ],
+ "effects": [
+  {
+   "who": "ami",
+   "at": {
+    "word": "mille",
+    "voice": "loto_p2_02a"
+   },
+   "type": "thought",
+   "item": "argent",
+   "dur": 1.4
+  },
+  {
+   "who": "ami",
+   "at": {
+    "word": "oui",
+    "voice": "loto_p2_02"
+   },
+   "type": "symbol",
+   "item": "coeur"
+  }
+ ]
+}

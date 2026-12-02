@@ -1,0 +1,136 @@
+{
+ "id": "p1_03",
+ "decor": "banque",
+ "time": "day",
+ "duration": "auto",
+ "tail": 0.9,
+ "noExtras": true,
+ "voices": [
+  {
+   "id": "loto_p1_03",
+   "who": "narrateur",
+   "text": "Le lendemain, à la banque, on t'accueille comme un roi.",
+   "at": 0.15
+  },
+  {
+   "id": "loto_p1_03g",
+   "who": "g",
+   "voice": "R89ZQJowZAEgiPNyC3dQ",
+   "text": "Monsieur ! Un café ? Un croissant ? Un stylo en or ?",
+   "at": 0,
+   "after": "loto_p1_03",
+   "gap": 0.25
+  }
+ ],
+ "character": {
+  "spot": "guichet",
+  "pose": "debout",
+  "expression": "fierte"
+ },
+ "others": [
+  {
+   "id": "g",
+   "outfit": "guichetier",
+   "spot": "derriereGuichet",
+   "pose": "attente",
+   "expression": "joie"
+  },
+  {
+   "id": "agent",
+   "outfit": "agent",
+   "spot": "presCoffre",
+   "pose": "brasCroises",
+   "expression": "sceptique"
+  }
+ ],
+ "actions": [
+  {
+   "at": 0,
+   "do": "wear",
+   "item": "costume"
+  },
+  {
+   "at": {
+    "word": "roi",
+    "voice": "loto_p1_03"
+   },
+   "do": "pose",
+   "pose": "pouce",
+   "spring": true
+  },
+  {
+   "at": {
+    "word": "roi",
+    "voice": "loto_p1_03"
+   },
+   "do": "expression",
+   "expression": "sourireEnCoin",
+   "dur": 0.2
+  },
+  {
+   "who": "g",
+   "at": {
+    "word": "monsieur",
+    "voice": "loto_p1_03g"
+   },
+   "do": "pose",
+   "pose": "haussement",
+   "dur": 0.3
+  },
+  {
+   "who": "g",
+   "at": {
+    "word": "or",
+    "voice": "loto_p1_03g"
+   },
+   "do": "pose",
+   "pose": "pointe",
+   "spring": true
+  }
+ ],
+ "camera": [
+  {
+   "at": 0,
+   "framing": "medium",
+   "with": "g"
+  },
+  {
+   "at": {
+    "word": "monsieur",
+    "voice": "loto_p1_03g"
+   },
+   "framing": "close",
+   "ease": "cut",
+   "who": "g"
+  },
+  {
+   "at": {
+    "word": "or",
+    "voice": "loto_p1_03g"
+   },
+   "framing": "medium",
+   "ease": "cut",
+   "with": "g"
+  }
+ ],
+ "effects": [
+  {
+   "at": {
+    "word": "roi",
+    "voice": "loto_p1_03"
+   },
+   "type": "symbol",
+   "item": "exclamation"
+  },
+  {
+   "who": "g",
+   "at": {
+    "word": "or",
+    "voice": "loto_p1_03g"
+   },
+   "type": "thought",
+   "item": "argent",
+   "dur": 1.2
+  }
+ ]
+}

@@ -67,7 +67,7 @@ export const validateScenario = (sc: Scenario, voices: Record<string, VoiceData>
   const who = (w: string | undefined, where: string) => {
     if (w !== undefined && !ids.includes(w)) errors.push(`${where} : who « ${w} » inconnu. Personnages : ${ids.join(", ")}.`);
   };
-  (sc.voices ?? []).forEach((v, i) => who(v.who, `voices[${i}]`));
+  (sc.voices ?? []).forEach((v, i) => (v.who === "narrateur" ? null : who(v.who, `voices[${i}]`)));
   (sc.camera ?? []).forEach((c, i) => {
     who(c.who, `camera[${i}]`);
     who(c.with, `camera[${i}].with`);

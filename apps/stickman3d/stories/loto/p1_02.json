@@ -1,0 +1,130 @@
+{
+ "id": "p1_02",
+ "decor": "salon",
+ "time": "night",
+ "duration": "auto",
+ "tail": 1.6,
+ "voices": [
+  {
+   "id": "loto_p1_02",
+   "who": "narrateur",
+   "text": "Tu vérifies une fois. Deux fois. Dix fois. C'est bien ton ticket !",
+   "at": 0.15
+  }
+ ],
+ "character": {
+  "spot": "canape",
+  "pose": "assisFace",
+  "expression": "sceptique"
+ },
+ "actions": [
+  {
+   "at": 0,
+   "do": "hold",
+   "hand": "right",
+   "item": "phone"
+  },
+  {
+   "at": 0,
+   "do": "look",
+   "look": [
+    0.4,
+    -0.6
+   ]
+  },
+  {
+   "at": {
+    "word": "dix",
+    "voice": "loto_p1_02"
+   },
+   "do": "expression",
+   "expression": "surprise",
+   "dur": 0.1
+  },
+  {
+   "at": {
+    "word": "dix",
+    "voice": "loto_p1_02"
+   },
+   "do": "look",
+   "look": [
+    0,
+    0
+   ]
+  },
+  {
+   "at": {
+    "word": "ticket",
+    "voice": "loto_p1_02"
+   },
+   "do": "hold",
+   "hand": "right",
+   "item": null
+  },
+  {
+   "at": {
+    "word": "ticket",
+    "voice": "loto_p1_02"
+   },
+   "do": "pose",
+   "pose": "sautJoie",
+   "dur": 0.15
+  },
+  {
+   "at": {
+    "word": "ticket",
+    "voice": "loto_p1_02"
+   },
+   "do": "react",
+   "kind": "jump"
+  },
+  {
+   "at": {
+    "word": "ticket",
+    "voice": "loto_p1_02"
+   },
+   "do": "expression",
+   "expression": "larmesDeJoie",
+   "dur": 0.1
+  }
+ ],
+ "camera": [
+  {
+   "at": 0,
+   "framing": "medium"
+  },
+  {
+   "at": {
+    "word": "deux",
+    "voice": "loto_p1_02"
+   },
+   "framing": "close",
+   "ease": "cut"
+  },
+  {
+   "at": {
+    "word": "ticket",
+    "voice": "loto_p1_02"
+   },
+   "framing": "wide",
+   "ease": "cut"
+  }
+ ],
+ "effects": [
+  {
+   "at": {
+    "word": "ticket",
+    "voice": "loto_p1_02"
+   },
+   "type": "flash"
+  },
+  {
+   "at": {
+    "word": "ticket",
+    "voice": "loto_p1_02"
+   },
+   "type": "confetti",
+   "dur": 2.0
+  }
+ ]
+}

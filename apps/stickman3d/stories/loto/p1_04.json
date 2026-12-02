@@ -1,0 +1,107 @@
+{
+ "id": "p1_04",
+ "decor": "luxe",
+ "time": "day",
+ "duration": "auto",
+ "tail": 1.4,
+ "voices": [
+  {
+   "id": "loto_p1_04",
+   "who": "narrateur",
+   "text": "Tu t'offres tout. Les sacs. Les montres. Et même une couronne, parce que… pourquoi pas ?",
+   "at": 0.15
+  }
+ ],
+ "character": {
+  "spot": "centre",
+  "pose": "debout",
+  "expression": "joie"
+ },
+ "actions": [
+  {
+   "at": {
+    "word": "sacs",
+    "voice": "loto_p1_04"
+   },
+   "do": "hold",
+   "hand": "right",
+   "item": "bag"
+  },
+  {
+   "at": {
+    "word": "montres",
+    "voice": "loto_p1_04"
+   },
+   "do": "expression",
+   "expression": "amoureux",
+   "dur": 0.15
+  },
+  {
+   "at": {
+    "word": "couronne",
+    "voice": "loto_p1_04"
+   },
+   "do": "wear",
+   "item": "couronne"
+  },
+  {
+   "at": {
+    "word": "couronne",
+    "voice": "loto_p1_04"
+   },
+   "do": "pose",
+   "pose": "victoire",
+   "spring": true
+  },
+  {
+   "at": {
+    "word": "couronne",
+    "voice": "loto_p1_04"
+   },
+   "do": "expression",
+   "expression": "fierte",
+   "dur": 0.2
+  }
+ ],
+ "camera": [
+  {
+   "at": 0,
+   "framing": "wide"
+  },
+  {
+   "at": {
+    "word": "montres",
+    "voice": "loto_p1_04"
+   },
+   "framing": "medium",
+   "ease": "cut",
+   "offsetX": 0.3
+  },
+  {
+   "at": {
+    "word": "couronne",
+    "voice": "loto_p1_04"
+   },
+   "framing": "close",
+   "ease": "cut"
+  }
+ ],
+ "effects": [
+  {
+   "at": {
+    "word": "montres",
+    "voice": "loto_p1_04"
+   },
+   "type": "symbol",
+   "item": "coeur"
+  },
+  {
+   "at": {
+    "word": "couronne",
+    "voice": "loto_p1_04"
+   },
+   "type": "confetti",
+   "dur": 2.0
+  }
+ ]
+}

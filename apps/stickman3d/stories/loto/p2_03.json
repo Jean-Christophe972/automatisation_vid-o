@@ -1,0 +1,126 @@
+{
+ "id": "p2_03",
+ "decor": "boite",
+ "time": "night",
+ "duration": "auto",
+ "tail": 1.0,
+ "voices": [
+  {
+   "id": "loto_p2_03",
+   "who": "narrateur",
+   "text": "Un mois plus tard, tu le retrouves en boîte… en train de flamber ton argent.",
+   "at": 0.15
+  }
+ ],
+ "character": {
+  "spot": "droite",
+  "pose": "brasCroises",
+  "expression": "sceptique",
+  "facing": "camera"
+ },
+ "others": [
+  {
+   "id": "ami",
+   "outfit": "ami",
+   "spot": "centre",
+   "pose": "danser",
+   "expression": "joie"
+  }
+ ],
+ "actions": [
+  {
+   "who": "ami",
+   "at": {
+    "word": "flamber",
+    "voice": "loto_p2_03"
+   },
+   "do": "hold",
+   "hand": "right",
+   "item": "bills"
+  },
+  {
+   "who": "ami",
+   "at": {
+    "word": "flamber",
+    "voice": "loto_p2_03"
+   },
+   "do": "pose",
+   "pose": "sautJoie",
+   "dur": 0.2
+  },
+  {
+   "who": "ami",
+   "at": {
+    "word": "flamber",
+    "voice": "loto_p2_03"
+   },
+   "do": "react",
+   "kind": "jump"
+  },
+  {
+   "at": {
+    "word": "argent",
+    "voice": "loto_p2_03"
+   },
+   "do": "expression",
+   "expression": "colere",
+   "dur": 0.1
+  },
+  {
+   "at": {
+    "word": "argent",
+    "voice": "loto_p2_03"
+   },
+   "do": "react",
+   "kind": "flinch"
+  }
+ ],
+ "camera": [
+  {
+   "at": 0,
+   "framing": "wide"
+  },
+  {
+   "at": {
+    "word": "boîte",
+    "voice": "loto_p2_03"
+   },
+   "framing": "medium",
+   "ease": "cut",
+   "who": "ami"
+  },
+  {
+   "at": {
+    "word": "argent",
+    "voice": "loto_p2_03"
+   },
+   "framing": "close",
+   "ease": "cut"
+  }
+ ],
+ "effects": [
+  {
+   "at": {
+    "word": "flamber",
+    "voice": "loto_p2_03"
+   },
+   "type": "money",
+   "dur": 2.4
+  },
+  {
+   "at": {
+    "word": "argent",
+    "voice": "loto_p2_03"
+   },
+   "type": "symbol",
+   "item": "colere"
+  },
+  {
+   "at": {
+    "word": "argent",
+    "voice": "loto_p2_03"
+   },
+   "type": "sparks"
+  }
+ ]
+}

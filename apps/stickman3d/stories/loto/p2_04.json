@@ -1,0 +1,138 @@
+{
+ "id": "p2_04",
+ "decor": "banque",
+ "time": "day",
+ "duration": "auto",
+ "tail": 1.0,
+ "noExtras": true,
+ "voices": [
+  {
+   "id": "loto_p2_04g",
+   "who": "g",
+   "voice": "R89ZQJowZAEgiPNyC3dQ",
+   "text": "Monsieur… il ne vous reste presque plus rien.",
+   "at": 0.2
+  },
+  {
+   "id": "loto_p2_04",
+   "who": "narrateur",
+   "text": "Les sacs, l'appart, les cousins… tout est parti.",
+   "at": 0,
+   "after": "loto_p2_04g",
+   "gap": 0.35
+  }
+ ],
+ "character": {
+  "spot": "guichet",
+  "pose": "debout",
+  "expression": "neutre"
+ },
+ "others": [
+  {
+   "id": "g",
+   "outfit": "guichetier",
+   "spot": "derriereGuichet",
+   "pose": "haussement",
+   "expression": "triste"
+  },
+  {
+   "id": "agent",
+   "outfit": "agent",
+   "spot": "presCoffre",
+   "pose": "brasCroises",
+   "expression": "sceptique"
+  }
+ ],
+ "actions": [
+  {
+   "at": 0,
+   "do": "wear",
+   "item": "costume"
+  },
+  {
+   "at": {
+    "word": "rien",
+    "voice": "loto_p2_04g"
+   },
+   "do": "expression",
+   "expression": "chocExtreme",
+   "dur": 0.1
+  },
+  {
+   "at": {
+    "word": "rien",
+    "voice": "loto_p2_04g"
+   },
+   "do": "pose",
+   "pose": "surpris",
+   "dur": 0.15
+  },
+  {
+   "at": {
+    "word": "rien",
+    "voice": "loto_p2_04g"
+   },
+   "do": "react",
+   "kind": "surprise"
+  },
+  {
+   "at": {
+    "word": "parti",
+    "voice": "loto_p2_04"
+   },
+   "do": "pose",
+   "pose": "cacherVisage",
+   "dur": 0.3
+  },
+  {
+   "at": {
+    "word": "parti",
+    "voice": "loto_p2_04"
+   },
+   "do": "expression",
+   "expression": "pleurs",
+   "dur": 0.2
+  }
+ ],
+ "camera": [
+  {
+   "at": 0,
+   "framing": "medium",
+   "with": "g"
+  },
+  {
+   "at": {
+    "word": "rien",
+    "voice": "loto_p2_04g"
+   },
+   "framing": "face",
+   "ease": "cut"
+  },
+  {
+   "at": {
+    "word": "sacs",
+    "voice": "loto_p2_04"
+   },
+   "framing": "medium",
+   "ease": "cut"
+  }
+ ],
+ "effects": [
+  {
+   "at": {
+    "word": "rien",
+    "voice": "loto_p2_04g"
+   },
+   "type": "punch",
+   "amount": 0.16,
+   "dur": 0.8
+  },
+  {
+   "at": {
+    "word": "rien",
+    "voice": "loto_p2_04g"
+   },
+   "type": "flash"
+  }
+ ]
+}

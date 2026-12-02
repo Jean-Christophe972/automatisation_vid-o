@@ -1,0 +1,70 @@
+{
+ "id": "p2_01",
+ "decor": "salon",
+ "time": "night",
+ "duration": "auto",
+ "tail": 0.5,
+ "voices": [
+  {
+   "id": "loto_p2_01",
+   "who": "narrateur",
+   "text": "Cinquante millions… et ton meilleur ami qui te demande un service.",
+   "at": 0.1
+  }
+ ],
+ "character": {
+  "spot": "canape",
+  "pose": "assisFace",
+  "expression": "sceptique"
+ },
+ "others": [
+  {
+   "id": "ami",
+   "outfit": "ami",
+   "spot": "droite",
+   "pose": "panique",
+   "expression": "peur",
+   "facing": "left"
+  }
+ ],
+ "actions": [
+  {
+   "at": 0,
+   "do": "wear",
+   "item": "couronne"
+  },
+  {
+   "at": {
+    "word": "service",
+    "voice": "loto_p2_01"
+   },
+   "do": "look",
+   "look": [
+    0.7,
+    0
+   ]
+  }
+ ],
+ "camera": [
+  {
+   "at": 0,
+   "framing": "wide"
+  },
+  {
+   "at": {
+    "word": "ami",
+    "voice": "loto_p2_01"
+   },
+   "framing": "medium",
+   "ease": "cut",
+   "with": "ami"
+  }
+ ],
+ "effects": [
+  {
+   "at": 0.1,
+   "type": "money",
+   "dur": 1.4
+  }
+ ]
+}

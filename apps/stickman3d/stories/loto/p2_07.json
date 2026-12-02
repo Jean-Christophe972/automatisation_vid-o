@@ -1,0 +1,94 @@
+{
+ "id": "p2_07",
+ "decor": "chambre",
+ "time": "day",
+ "duration": "auto",
+ "tail": 1.2,
+ "voices": [
+  {
+   "id": "loto_p2_07",
+   "who": "narrateur",
+   "text": "Alors toi… tu le grattes, ce ticket ? Dis-le en commentaire !",
+   "at": 0.2
+  }
+ ],
+ "character": {
+  "spot": "centre",
+  "pose": "debout",
+  "expression": "sourireEnCoin"
+ },
+ "actions": [
+  {
+   "at": 0,
+   "do": "hold",
+   "hand": "right",
+   "item": "ticket"
+  },
+  {
+   "at": {
+    "word": "toi",
+    "voice": "loto_p2_07"
+   },
+   "do": "pose",
+   "pose": "pointe",
+   "spring": true
+  },
+  {
+   "at": {
+    "word": "ticket",
+    "voice": "loto_p2_07"
+   },
+   "do": "jab"
+  },
+  {
+   "at": {
+    "word": "commentaire",
+    "voice": "loto_p2_07"
+   },
+   "do": "expression",
+   "expression": "malice",
+   "dur": 0.2
+  }
+ ],
+ "camera": [
+  {
+   "at": 0,
+   "framing": "medium"
+  },
+  {
+   "at": {
+    "word": "toi",
+    "voice": "loto_p2_07"
+   },
+   "framing": "close",
+   "ease": "cut"
+  },
+  {
+   "at": {
+    "word": "commentaire",
+    "voice": "loto_p2_07"
+   },
+   "framing": "face",
+   "ease": "fast"
+  }
+ ],
+ "effects": [
+  {
+   "at": {
+    "word": "ticket",
+    "voice": "loto_p2_07"
+   },
+   "type": "symbol",
+   "item": "question"
+  },
+  {
+   "at": {
+    "word": "commentaire",
+    "voice": "loto_p2_07"
+   },
+   "type": "punch",
+   "amount": 0.1,
+   "dur": 0.8
+  }
+ ]
+}

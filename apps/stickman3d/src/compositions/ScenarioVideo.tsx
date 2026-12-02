@@ -1,6 +1,6 @@
 import { ThreeCanvas } from "@remotion/three";
 import React, { useMemo } from "react";
-import { AbsoluteFill, Audio, CalculateMetadataFunction, Sequence, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Audio, CalculateMetadataFunction, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { Captions } from "../engine/captions/Captions";
 import { CameraRig } from "../engine/camera/CameraRig";
 import { VoiceData } from "../engine/character/anim";
@@ -17,6 +17,32 @@ import { Outfit } from "../engine/character/draw";
 import { Scenario } from "../scenario/types";
 import { validateScenario } from "../scenario/validate";
 
+/** texte de fin (« Partie 2 → ») : gros, jaune, cerné d'encre, qui arrive en ressort */
+const EndText: React.FC<{ text: string; frame: number; total: number }> = ({ text, frame, total }) => {
+  const start = total - Math.round(1.6 * FPS);
+  if (frame < start) return null;
+  const k = spring({ frame: frame - start, fps: FPS, config: { damping: 10, stiffness: 180, mass: 0.7 } });
+  return (
+    <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: "center", paddingBottom: 380 }}>
+      <div
+        style={{
+          fontFamily: "'Avenir Next', 'Futura', 'Arial Black', sans-serif",
+          fontWeight: 900,
+          fontSize: 124,
+          color: "#ffe21a",
+          WebkitTextStroke: "16px #1b0e0a",
+          paintOrder: "stroke fill",
+          textShadow: "0 9px 0 rgba(27,14,10,0.85)",
+          transform: `scale(${0.4 + 0.6 * k}) rotate(${(1 - k) * -8}deg)`,
+          textTransform: "uppercase",
+        }}
+      >
+        {text}
+      </div>
+    </AbsoluteFill>
+  );
+};
+
 export type ScenarioProps = Scenario & { _voices?: Record<string, VoiceData>; finish?: boolean } & Record<string, unknown>;
 
 /** Charge les voix, vérifie le scénario (erreur claire avant tout rendu) et fixe la durée. */
@@ -26,10 +52,23 @@ export const calculateScenarioMetadata: CalculateMetadataFunction<ScenarioProps>
     const r = await fetch(staticFile(`voice/${v.id}.json`));
     if (r.ok) voices[v.id] = await r.json();
   }
-  const { errors, warnings } = validateScenario(props, voices);
+  // répliques enchaînées : « after » = démarre à la fin d'une autre réplique, plus un silence
+  const lines = (props.voices ?? []).map((v) => ({ ...v }));
+  for (const v of lines) {
+    if (v.after) {
+      const prev = lines.find((p) => p.id === v.after);
+      if (prev && voices[prev.id]) v.at = prev.at + voices[prev.id].duration + (v.gap ?? 0.3);
+    }
+  }
+  props = { ...props, voices: lines };
+  // durée « auto » : fin de la dernière réplique + une petite marge
+  const auto = (props.duration as unknown) === "auto";
+  const duration = auto ? Math.max(1, ...(props.voices ?? []).map((v) => v.at + (voices[v.id]?.duration ?? 0))) + (props.tail ?? 0.7) : props.duration;
+  const sc = { ...props, duration };
+  const { errors, warnings } = validateScenario(sc, voices);
   warnings.forEach((w) => console.warn(`[scénario ${props.id}] ${w}`));
   if (errors.length) throw new Error(`Scénario « ${props.id} » invalide :\n- ${errors.join("\n- ")}`);
-  return { durationInFrames: Math.round(props.duration * FPS), props: { ...props, _voices: voices } };
+  return { durationInFrames: Math.round(duration * FPS), props: { ...sc, _voices: voices } };
 };
 
 /** Composition générique : toute vidéo du compte A est un scenario.json rendu par ce composant. */
@@ -85,7 +124,7 @@ export const ScenarioVideo: React.FC<ScenarioProps> = (props) => {
             seed={`${ch.id}b${Math.floor(frame / 4)}`}
           />
         ))}
-        {(R.decor.extras?.[R.mode] ?? []).map((e, i) => (
+        {(props.noExtras ? [] : R.decor.extras?.[R.mode] ?? []).map((e, i) => (
           <Character3D
             key={`extra${i}`}
             at={e.at}
@@ -110,6 +149,7 @@ export const ScenarioVideo: React.FC<ScenarioProps> = (props) => {
       <EffectsOverlay svg={fxSvg} />
       {props.captions?.hide ? null : R.voices.map((v) => <Captions key={v.id} words={v.words} start={Math.round(v.at * FPS)} y={props.captions?.y ?? 300} />)}
       {flash > 0 ? <AbsoluteFill style={{ backgroundColor: "#fffaf0", opacity: flash }} /> : null}
+      {props.endText ? <EndText text={props.endText} frame={frame} total={Math.round(R.sc.duration * FPS)} /> : null}
     </AbsoluteFill>
   );
 };

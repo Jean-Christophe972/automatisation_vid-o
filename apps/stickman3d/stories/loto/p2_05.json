@@ -1,0 +1,54 @@
+{
+ "id": "p2_05",
+ "decor": "plage",
+ "time": "night",
+ "duration": "auto",
+ "tail": 1.4,
+ "voices": [
+  {
+   "id": "loto_p2_05",
+   "who": "narrateur",
+   "text": "Tu te retrouves seul, sans un euro, à regarder la mer…",
+   "at": 0.15
+  }
+ ],
+ "character": {
+  "x": 1.6,
+  "pose": "debout",
+  "expression": "triste",
+  "facing": "left"
+ },
+ "actions": [
+  {
+   "at": 0.2,
+   "do": "walk",
+   "to": 0.3,
+   "speed": 0.6
+  },
+  {
+   "at": {
+    "word": "mer",
+    "voice": "loto_p2_05"
+   },
+   "do": "pose",
+   "pose": "effondre",
+   "dur": 0.6,
+   "mirror": true
+  }
+ ],
+ "camera": [
+  {
+   "at": 0,
+   "framing": "wide"
+  },
+  {
+   "at": {
+    "word": "mer",
+    "voice": "loto_p2_05"
+   },
+   "framing": "medium",
+   "ease": "smooth"
+  }
+ ],
+ "effects": []
+}

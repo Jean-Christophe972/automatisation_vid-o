@@ -1,0 +1,25 @@
+{
+ "id": "loto",
+ "title": "Et si demain… tu gagnais au loto ?",
+ "parts": {
+  "1": [
+   "p1_01.json",
+   "p1_02.json",
+   "p1_03.json",
+   "p1_04.json",
+   "p1_05.json",
+   "p1_06.json",
+   "p1_07.json",
+   "p1_08.json"
+  ],
+  "2": [
+   "p2_01.json",
+   "p2_02.json",
+   "p2_03.json",
+   "p2_04.json",
+   "p2_05.json",
+   "p2_06.json",
+   "p2_07.json"
+  ]
+ }
+}
