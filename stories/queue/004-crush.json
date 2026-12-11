@@ -7,8 +7,8 @@
   "volume": 0.06
  },
  "histoire": {
-  "partie1": "Et si demain… ta crush tombait folle amoureuse de toi ? Celle que tu regardes de loin depuis deux ans. Celle qui ne connaît même pas ton prénom. Ce soir, elle traverse toute la piste. Elle vient droit vers toi. Elle te prend la main… et elle te sourit. Le lendemain, premier rendez-vous. Elle rit à toutes tes blagues. Même les nulles. Surtout les nulles. Une semaine plus tard, coucher de soleil à la plage, rien que vous deux. Tu te dis que ta vie est enfin parfaite. Puis les messages commencent. Cent messages par jour. Deux cents. Elle veut savoir où tu es, avec qui, et pourquoi tu ne réponds pas. Il y a une jeune femme à l'accueil. Elle dit qu'elle t'attend. Depuis sept heures ce matin. Sept heures ? Mais… je ne lui ai rien dit ! Mon pote, elle a ton prénom tatoué sur le bras. En gros. Tu trouves ça normal, toi ? Non. Tu ne trouves pas ça normal. Cette nuit-là, tu ne dors pas. Ton téléphone vibre. Un seul message, d'elle : regarde par la fenêtre. Tu t'approches de la fenêtre. Tout doucement. Tu poses la main sur le rideau… et tu le tires d'un coup.",
-  "partie2": "Ta crush est folle amoureuse de toi… un peu trop. Derrière la vitre, personne. Juste un cœur, dessiné dans la buée. Tu respires… et dans ton salon, une lumière vient de s'allumer. Elle est là. Dans ton salon. Elle a fait un double de tes clés, préparé le dîner… et mis ta photo dans un cadre. Comment tu es entrée chez moi ? Il faut que tu lui parles. Gentiment, mais clairement. Sinon, elle va emménager chez toi la semaine prochaine. Écoute… je crois qu'on va trop vite. J'ai besoin d'air. Elle te regarde longtemps. Une larme coule. Puis elle hoche la tête, et elle s'en va sans un mot. Tu te sens horriblement coupable. Une semaine passe. Plus aucun message. Plus rien. Tu respires enfin. Et bizarrement… elle te manque un peu. Tu relis ses vieux messages, un par un. Puis tu la croises dans la rue. Main dans la main… avec ton meilleur ami. Euh… on voulait te le dire. Elle a juste besoin de quelqu'un qui répond aux messages. Alors toi… tu l'aurais gardée, ta crush un peu trop amoureuse ? Dis-le en commentaire !"
+  "partie1": "Et si demain… ta crush tombait folle amoureuse de toi ? Un peu trop. Ce soir, elle traverse la piste, te prend la main… et te sourit. Premier rendez-vous. Elle rit à toutes tes blagues. Même les nulles. Une semaine plus tard, coucher de soleil à la plage. Rien que vous deux. Ta vie est enfin parfaite. Puis les messages commencent. Cent par jour. Deux cents. Avec qui tu es ? Pourquoi tu ne réponds pas ? Une jeune femme t'attend à l'accueil. Depuis sept heures. Mais… je ne lui ai rien dit ! Mon pote, elle a ton prénom tatoué sur le bras ! En gros ! Tu trouves ça normal, toi ? Non. Pas vraiment. Cette nuit-là, ton téléphone vibre. Un message d'elle : regarde par la fenêtre. Tu t'approches de la fenêtre. Tout doucement. Et tu tires le rideau d'un coup… La suite, partie deux, sur mon compte.",
+  "partie2": "Ta crush t'aime un peu trop… et elle t'attend dehors, en pleine nuit. Derrière la vitre, personne. Juste un cœur dessiné dans la buée. Et dans ton salon, une lumière s'allume. Elle est là. Elle a fait un double de tes clés, préparé le dîner… et mis ta photo dans un cadre. Comment tu es entrée ? Parle-lui. Gentiment, mais clairement. Sinon, elle emménage chez toi la semaine prochaine. Je crois qu'on va trop vite. Elle te regarde longtemps. Une larme coule. Elle s'en va sans un mot. Et tu te sens horriblement coupable. Une semaine passe. Plus aucun message. Tu respires enfin. Et bizarrement… elle te manque. Puis tu la croises. Main dans la main… avec ton meilleur ami. Elle voulait juste quelqu'un qui répond aux messages. Et toi… tu l'aurais gardée, ta crush un peu trop amoureuse ? Dis-le en commentaire !"
  },
  "parts": {
   "1": {
@@ -18,14 +18,15 @@
      "decor": "boite",
      "time": "night",
      "duration": "auto",
-     "tail": 0.7,
+     "tail": 0.4,
      "voices": [
       {
-       "id": "crush_p1_01",
+       "id": "crush_h_a",
        "who": "narrateur",
-       "text": "Et si demain… ta crush tombait folle amoureuse de toi ? Celle que tu regardes de loin depuis deux ans. Celle qui ne connaît même pas ton prénom.",
+       "text": "Et si demain… ta crush tombait folle amoureuse de toi ? Un peu trop.",
        "at": 0.15,
-       "voice": "3Tp5mYhT9wrfnry9pzvV"
+       "voice": "3Tp5mYhT9wrfnry9pzvV",
+       "profile": "hook"
       }
      ],
      "character": {
@@ -37,7 +38,7 @@
      "actions": [
       {
        "at": {
-        "word": "regardes"
+        "word": "crush"
        },
        "do": "look",
        "look": [
@@ -47,55 +48,51 @@
       },
       {
        "at": {
-        "word": "ans"
+        "word": "amoureuse"
        },
        "do": "expression",
-       "expression": "triste",
+       "expression": "larmesDeJoie",
+       "dur": 0.2
+      },
+      {
+       "at": {
+        "word": "trop"
+       },
+       "do": "expression",
+       "expression": "peur",
        "dur": 0.15
       },
       {
        "at": {
-        "word": "prénom"
+        "word": "trop"
        },
-       "do": "expression",
-       "expression": "gene",
-       "dur": 0.15
-      },
-      {
-       "at": {
-        "word": "prénom"
-       },
-       "do": "pose",
-       "pose": "haussement",
-       "spring": true
+       "do": "react",
+       "kind": "flinch"
       }
      ],
      "camera": [
       {
        "at": 0,
-       "framing": "face"
+       "framing": "close",
+       "who": "c"
+      },
+      {
+       "at": 1.5,
+       "framing": "face",
+       "ease": "fast"
       },
       {
        "at": {
-        "word": "crush"
+        "word": "toi"
        },
-       "framing": "medium",
-       "with": "c",
+       "framing": "close",
        "ease": "cut"
       },
       {
        "at": {
-        "word": "regardes"
+        "word": "trop"
        },
-       "framing": "close",
-       "who": "c",
-       "ease": "cut"
-      },
-      {
-       "at": {
-        "word": "prénom"
-       },
-       "framing": "close",
+       "framing": "face",
        "ease": "cut"
       }
      ],
@@ -105,7 +102,7 @@
        "outfit": "crush",
        "spot": "droite",
        "pose": "danser",
-       "expression": "joie",
+       "expression": "amoureux",
        "facing": "left"
       }
      ],
@@ -115,37 +112,52 @@
         "word": "amoureuse"
        },
        "type": "punch",
-       "amount": 0.14,
-       "dur": 0.8
+       "amount": 0.18,
+       "dur": 0.9
       },
       {
        "at": {
         "word": "amoureuse"
        },
        "type": "symbol",
-       "item": "coeur"
+       "item": "coeur",
+       "who": "c"
       },
       {
        "at": {
-        "word": "prénom"
+        "word": "trop"
        },
-       "type": "symbol",
-       "item": "question"
+       "type": "sparks"
       }
      ],
-     "noExtras": true
+     "noExtras": true,
+     "hook": true,
+     "sfx": [
+      {
+       "at": 0,
+       "src": "sfx/whoosh.mp3",
+       "volume": 0.35
+      },
+      {
+       "at": {
+        "word": "amoureuse"
+       },
+       "src": "sfx/impact.mp3",
+       "volume": 0.45
+      }
+     ]
     },
     {
      "id": "p1_02",
      "decor": "boite",
      "time": "night",
      "duration": "auto",
-     "tail": 0.8,
+     "tail": 0.4,
      "voices": [
       {
        "id": "crush_p1_02",
        "who": "narrateur",
-       "text": "Ce soir, elle traverse toute la piste. Elle vient droit vers toi. Elle te prend la main… et elle te sourit.",
+       "text": "Ce soir, elle traverse la piste, te prend la main… et te sourit.",
        "at": 0.15,
        "voice": "3Tp5mYhT9wrfnry9pzvV"
       }
@@ -163,12 +175,12 @@
        },
        "do": "walk",
        "to": "centre",
-       "speed": 0.8,
+       "speed": 0.9,
        "who": "c"
       },
       {
        "at": {
-        "word": "vers"
+        "word": "piste"
        },
        "do": "expression",
        "expression": "surprise",
@@ -176,7 +188,7 @@
       },
       {
        "at": {
-        "word": "vers"
+        "word": "piste"
        },
        "do": "react",
        "kind": "surprise"
@@ -206,7 +218,14 @@
       },
       {
        "at": {
-        "word": "vers"
+        "word": "traverse"
+       },
+       "framing": "medium",
+       "ease": "smooth"
+      },
+      {
+       "at": {
+        "word": "piste"
        },
        "framing": "close",
        "ease": "cut"
@@ -252,7 +271,7 @@
         "word": "sourit"
        },
        "type": "confetti",
-       "dur": 1.8
+       "dur": 1.6
       }
      ],
      "noExtras": true
@@ -262,12 +281,12 @@
      "decor": "cafe",
      "time": "day",
      "duration": "auto",
-     "tail": 0.8,
+     "tail": 0.4,
      "voices": [
       {
        "id": "crush_p1_03",
        "who": "narrateur",
-       "text": "Le lendemain, premier rendez-vous. Elle rit à toutes tes blagues. Même les nulles. Surtout les nulles.",
+       "text": "Premier rendez-vous. Elle rit à toutes tes blagues. Même les nulles.",
        "at": 0.15,
        "voice": "3Tp5mYhT9wrfnry9pzvV"
       }
@@ -305,7 +324,7 @@
       },
       {
        "at": {
-        "word": "surtout"
+        "word": "nulles"
        },
        "do": "expression",
        "expression": "larmesDeJoie",
@@ -328,14 +347,14 @@
       },
       {
        "at": {
-        "word": "nulles"
+        "word": "blagues"
        },
        "framing": "close",
        "ease": "cut"
       },
       {
        "at": {
-        "word": "surtout"
+        "word": "nulles"
        },
        "framing": "close",
        "who": "c",
@@ -363,7 +382,7 @@
       },
       {
        "at": {
-        "word": "surtout"
+        "word": "nulles"
        },
        "type": "symbol",
        "item": "exclamation"
@@ -372,16 +391,16 @@
      "noExtras": true
     },
     {
-     "id": "p1_04",
+     "id": "p1_04p",
      "decor": "plage",
      "time": "night",
      "duration": "auto",
-     "tail": 0.8,
+     "tail": 0.4,
      "voices": [
       {
-       "id": "crush_p1_04",
+       "id": "crush_p1_04p",
        "who": "narrateur",
-       "text": "Une semaine plus tard, coucher de soleil à la plage, rien que vous deux. Tu te dis que ta vie est enfin parfaite.",
+       "text": "Une semaine plus tard, coucher de soleil à la plage. Rien que vous deux. Ta vie est enfin parfaite.",
        "at": 0.15,
        "voice": "3Tp5mYhT9wrfnry9pzvV"
       }
@@ -434,7 +453,7 @@
       },
       {
        "at": {
-        "word": "dis"
+        "word": "vie"
        },
        "framing": "close",
        "ease": "cut"
@@ -470,21 +489,21 @@
         "word": "parfaite"
        },
        "type": "confetti",
-       "dur": 2
+       "dur": 1.8
       }
      ]
     },
     {
-     "id": "p1_05",
+     "id": "p1_04",
      "decor": "salon",
      "time": "day",
      "duration": "auto",
-     "tail": 0.8,
+     "tail": 0.4,
      "voices": [
       {
-       "id": "crush_p1_05",
+       "id": "crush_p1_04",
        "who": "narrateur",
-       "text": "Puis les messages commencent. Cent messages par jour. Deux cents. Elle veut savoir où tu es, avec qui, et pourquoi tu ne réponds pas.",
+       "text": "Puis les messages commencent. Cent par jour. Deux cents. Avec qui tu es ? Pourquoi tu ne réponds pas ?",
        "at": 0.15,
        "voice": "3Tp5mYhT9wrfnry9pzvV"
       }
@@ -529,7 +548,7 @@
       },
       {
        "at": {
-        "word": "réponds"
+        "word": "qui"
        },
        "do": "expression",
        "expression": "peur",
@@ -565,7 +584,7 @@
       },
       {
        "at": {
-        "word": "savoir"
+        "word": "qui"
        },
        "framing": "close",
        "ease": "cut"
@@ -604,25 +623,26 @@
      ]
     },
     {
-     "id": "p1_06",
+     "id": "p1_05",
      "decor": "openspace",
      "time": "day",
      "duration": "auto",
-     "tail": 0.8,
+     "tail": 0.4,
      "voices": [
       {
-       "id": "crush_p1_06",
+       "id": "crush_p1_05",
        "who": "b",
-       "text": "Il y a une jeune femme à l'accueil. Elle dit qu'elle t'attend. Depuis sept heures ce matin.",
+       "text": "Une jeune femme t'attend à l'accueil. Depuis sept heures.",
        "at": 0.15,
        "voice": "TTtB1x9U8PF0Vgf20IAP"
       },
       {
-       "id": "crush_p1_06a",
+       "id": "crush_p1_05a",
        "who": "main",
-       "text": "Sept heures ? Mais… je ne lui ai rien dit !",
-       "after": "crush_p1_06",
+       "text": "Mais… je ne lui ai rien dit !",
+       "after": "crush_p1_05",
        "at": 0,
+       "gap": 0.2,
        "voice": "3Tp5mYhT9wrfnry9pzvV"
       }
      ],
@@ -652,7 +672,7 @@
       },
       {
        "at": {
-        "word": "matin"
+        "word": "heures"
        },
        "do": "expression",
        "expression": "peur",
@@ -683,7 +703,7 @@
       },
       {
        "at": {
-        "word": "t'attend"
+        "word": "l'accueil"
        },
        "framing": "medium",
        "with": "b",
@@ -691,7 +711,7 @@
       },
       {
        "at": {
-        "word": "matin"
+        "word": "sept"
        },
        "framing": "close",
        "who": "b",
@@ -699,7 +719,7 @@
       },
       {
        "at": {
-        "word": "lui"
+        "word": "mais"
        },
        "framing": "close",
        "ease": "cut"
@@ -725,7 +745,7 @@
      "effects": [
       {
        "at": {
-        "word": "matin"
+        "word": "heures"
        },
        "type": "symbol",
        "item": "exclamation"
@@ -741,25 +761,26 @@
      "noExtras": true
     },
     {
-     "id": "p1_07",
+     "id": "p1_06",
      "decor": "street",
      "time": "night",
      "duration": "auto",
-     "tail": 0.8,
+     "tail": 0.4,
      "voices": [
       {
-       "id": "crush_p1_07",
+       "id": "crush_p1_06",
        "who": "a",
-       "text": "Mon pote, elle a ton prénom tatoué sur le bras. En gros. Tu trouves ça normal, toi ?",
+       "text": "Mon pote, elle a ton prénom tatoué sur le bras ! En gros ! Tu trouves ça normal, toi ?",
        "at": 0.15,
        "voice": "mvhJVdVoTWVUtL4keT7W"
       },
       {
-       "id": "crush_p1_07a",
+       "id": "crush_p1_06a",
        "who": "narrateur",
-       "text": "Non. Tu ne trouves pas ça normal.",
-       "after": "crush_p1_07",
+       "text": "Non. Pas vraiment.",
+       "after": "crush_p1_06",
        "at": 0,
+       "gap": 0.2,
        "voice": "3Tp5mYhT9wrfnry9pzvV"
       }
      ],
@@ -771,7 +792,7 @@
      "actions": [
       {
        "at": {
-        "word": "tatoué"
+        "word": "prénom"
        },
        "do": "pose",
        "pose": "pointe",
@@ -780,7 +801,7 @@
       },
       {
        "at": {
-        "word": "gros"
+        "word": "tatoué"
        },
        "do": "expression",
        "expression": "degout",
@@ -819,7 +840,7 @@
       },
       {
        "at": {
-        "word": "tatoué"
+        "word": "prénom"
        },
        "framing": "close",
        "who": "a",
@@ -827,10 +848,18 @@
       },
       {
        "at": {
-        "word": "normal"
+        "word": "gros"
        },
        "framing": "medium",
        "with": "a",
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "normal"
+       },
+       "framing": "close",
+       "who": "a",
        "ease": "cut"
       },
       {
@@ -871,16 +900,16 @@
      ]
     },
     {
-     "id": "p1_08",
+     "id": "p1_07",
      "decor": "chambre",
      "time": "night",
      "duration": "auto",
-     "tail": 0.8,
+     "tail": 0.4,
      "voices": [
       {
-       "id": "crush_p1_08",
+       "id": "crush_p1_07",
        "who": "narrateur",
-       "text": "Cette nuit-là, tu ne dors pas. Ton téléphone vibre. Un seul message, d'elle : regarde par la fenêtre.",
+       "text": "Cette nuit-là, ton téléphone vibre. Un message d'elle : regarde par la fenêtre.",
        "at": 0.15,
        "voice": "3Tp5mYhT9wrfnry9pzvV"
       }
@@ -979,17 +1008,26 @@
      ]
     },
     {
-     "id": "p1_09",
+     "id": "p1_08",
      "decor": "chambre",
      "time": "night",
      "duration": "auto",
-     "tail": 1.9,
+     "tail": 1.6,
      "voices": [
       {
-       "id": "crush_p1_09",
+       "id": "crush_p1_08",
        "who": "narrateur",
-       "text": "Tu t'approches de la fenêtre. Tout doucement. Tu poses la main sur le rideau… et tu le tires d'un coup.",
+       "text": "Tu t'approches de la fenêtre. Tout doucement. Et tu tires le rideau d'un coup…",
        "at": 0.15,
+       "voice": "3Tp5mYhT9wrfnry9pzvV"
+      },
+      {
+       "id": "crush_p1_08a",
+       "who": "narrateur",
+       "text": "La suite, partie deux, sur mon compte.",
+       "after": "crush_p1_08",
+       "at": 0,
+       "gap": 0.5,
        "voice": "3Tp5mYhT9wrfnry9pzvV"
       }
      ],
@@ -1010,7 +1048,7 @@
       },
       {
        "at": {
-        "word": "doucement"
+        "word": "t'approches"
        },
        "do": "expression",
        "expression": "peur",
@@ -1054,7 +1092,7 @@
       },
       {
        "at": {
-        "word": "rideau"
+        "word": "tires"
        },
        "framing": "medium",
        "offsetX": -0.4,
@@ -1066,6 +1104,20 @@
        },
        "framing": "face",
        "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "suite"
+       },
+       "framing": "medium",
+       "ease": "smooth"
+      },
+      {
+       "at": {
+        "word": "compte"
+       },
+       "framing": "close",
+       "ease": "fast"
       }
      ],
      "effects": [
@@ -1081,7 +1133,7 @@
        },
        "type": "punch",
        "amount": 0.18,
-       "dur": 1.2
+       "dur": 1
       },
       {
        "at": {
@@ -1090,7 +1142,7 @@
        "type": "sparks"
       }
      ],
-     "endText": "Partie 2 →"
+     "endText": "Partie 2 sur mon compte →"
     }
    ]
   },
@@ -1101,12 +1153,12 @@
      "decor": "chambre",
      "time": "night",
      "duration": "auto",
-     "tail": 0.5,
+     "tail": 0.3,
      "voices": [
       {
        "id": "crush_p2_01",
        "who": "narrateur",
-       "text": "Ta crush est folle amoureuse de toi… un peu trop.",
+       "text": "Ta crush t'aime un peu trop… et elle t'attend dehors, en pleine nuit.",
        "at": 0.1,
        "voice": "3Tp5mYhT9wrfnry9pzvV"
       }
@@ -1120,12 +1172,12 @@
      "actions": [
       {
        "at": {
-        "word": "trop"
+        "word": "dehors"
        },
        "do": "look",
        "look": [
-        0,
-        0
+        -0.6,
+        -0.2
        ]
       }
      ],
@@ -1139,6 +1191,13 @@
         "word": "trop"
        },
        "framing": "close",
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "dehors"
+       },
+       "framing": "face",
        "ease": "cut"
       }
      ],
@@ -1155,12 +1214,12 @@
      "decor": "chambre",
      "time": "night",
      "duration": "auto",
-     "tail": 0.8,
+     "tail": 0.4,
      "voices": [
       {
        "id": "crush_p2_02",
        "who": "narrateur",
-       "text": "Derrière la vitre, personne. Juste un cœur, dessiné dans la buée. Tu respires… et dans ton salon, une lumière vient de s'allumer.",
+       "text": "Derrière la vitre, personne. Juste un cœur dessiné dans la buée. Et dans ton salon, une lumière s'allume.",
        "at": 0.15,
        "voice": "3Tp5mYhT9wrfnry9pzvV"
       }
@@ -1174,7 +1233,7 @@
      "actions": [
       {
        "at": {
-        "word": "personne"
+        "word": "vitre"
        },
        "do": "expression",
        "expression": "sceptique",
@@ -1192,14 +1251,6 @@
       },
       {
        "at": {
-        "word": "respires"
-       },
-       "do": "expression",
-       "expression": "fatigue",
-       "dur": 0.15
-      },
-      {
-       "at": {
         "word": "salon"
        },
        "do": "turn",
@@ -1207,7 +1258,7 @@
       },
       {
        "at": {
-        "word": "s'allumer"
+        "word": "s'allume"
        },
        "do": "expression",
        "expression": "chocExtreme",
@@ -1215,7 +1266,7 @@
       },
       {
        "at": {
-        "word": "s'allumer"
+        "word": "s'allume"
        },
        "do": "react",
        "kind": "surprise"
@@ -1235,7 +1286,7 @@
       },
       {
        "at": {
-        "word": "respires"
+        "word": "salon"
        },
        "framing": "medium",
        "offsetX": 0.3,
@@ -1243,7 +1294,7 @@
       },
       {
        "at": {
-        "word": "s'allumer"
+        "word": "s'allume"
        },
        "framing": "face",
        "ease": "cut"
@@ -1259,13 +1310,13 @@
       },
       {
        "at": {
-        "word": "s'allumer"
+        "word": "s'allume"
        },
        "type": "flash"
       },
       {
        "at": {
-        "word": "s'allumer"
+        "word": "s'allume"
        },
        "type": "symbol",
        "item": "exclamation"
@@ -1277,21 +1328,22 @@
      "decor": "salon",
      "time": "night",
      "duration": "auto",
-     "tail": 0.8,
+     "tail": 0.4,
      "voices": [
       {
        "id": "crush_p2_03",
        "who": "narrateur",
-       "text": "Elle est là. Dans ton salon. Elle a fait un double de tes clés, préparé le dîner… et mis ta photo dans un cadre.",
+       "text": "Elle est là. Elle a fait un double de tes clés, préparé le dîner… et mis ta photo dans un cadre.",
        "at": 0.15,
        "voice": "3Tp5mYhT9wrfnry9pzvV"
       },
       {
        "id": "crush_p2_03a",
        "who": "main",
-       "text": "Comment tu es entrée chez moi ?",
+       "text": "Comment tu es entrée ?",
        "after": "crush_p2_03",
        "at": 0,
+       "gap": 0.2,
        "voice": "3Tp5mYhT9wrfnry9pzvV"
       }
      ],
@@ -1361,7 +1413,7 @@
       },
       {
        "at": {
-        "word": "salon"
+        "word": "là"
        },
        "framing": "medium",
        "with": "c",
@@ -1419,16 +1471,16 @@
      ]
     },
     {
-     "id": "p2_04",
+     "id": "p2_04a",
      "decor": "cafe",
      "time": "day",
      "duration": "auto",
-     "tail": 0.8,
+     "tail": 0.4,
      "voices": [
       {
-       "id": "crush_p2_04",
+       "id": "crush_p2_04x",
        "who": "a",
-       "text": "Il faut que tu lui parles. Gentiment, mais clairement. Sinon, elle va emménager chez toi la semaine prochaine.",
+       "text": "Parle-lui. Gentiment, mais clairement. Sinon, elle emménage chez toi la semaine prochaine.",
        "at": 0.15,
        "voice": "mvhJVdVoTWVUtL4keT7W"
       }
@@ -1441,7 +1493,7 @@
      "actions": [
       {
        "at": {
-        "word": "parles"
+        "word": "gentiment"
        },
        "do": "pose",
        "pose": "pointe",
@@ -1459,7 +1511,7 @@
       },
       {
        "at": {
-        "word": "emménager"
+        "word": "emménage"
        },
        "do": "expression",
        "expression": "chocExtreme",
@@ -1467,7 +1519,7 @@
       },
       {
        "at": {
-        "word": "emménager"
+        "word": "emménage"
        },
        "do": "react",
        "kind": "surprise"
@@ -1497,7 +1549,7 @@
       },
       {
        "at": {
-        "word": "emménager"
+        "word": "emménage"
        },
        "framing": "close",
        "ease": "cut"
@@ -1524,7 +1576,7 @@
      "effects": [
       {
        "at": {
-        "word": "emménager"
+        "word": "emménage"
        },
        "type": "punch",
        "amount": 0.12,
@@ -1536,31 +1588,32 @@
        },
        "type": "thought",
        "item": "question",
-       "dur": 1.5
+       "dur": 1.4
       }
      ],
      "noExtras": true
     },
     {
-     "id": "p2_05",
+     "id": "p2_04",
      "decor": "cafe",
      "time": "night",
      "duration": "auto",
-     "tail": 0.8,
+     "tail": 0.4,
      "voices": [
       {
-       "id": "crush_p2_05",
+       "id": "crush_p2_04",
        "who": "main",
-       "text": "Écoute… je crois qu'on va trop vite. J'ai besoin d'air.",
+       "text": "Je crois qu'on va trop vite.",
        "at": 0.15,
        "voice": "3Tp5mYhT9wrfnry9pzvV"
       },
       {
-       "id": "crush_p2_05a",
+       "id": "crush_p2_04a",
        "who": "narrateur",
-       "text": "Elle te regarde longtemps. Une larme coule. Puis elle hoche la tête, et elle s'en va sans un mot. Tu te sens horriblement coupable.",
-       "after": "crush_p2_05",
+       "text": "Elle te regarde longtemps. Une larme coule. Elle s'en va sans un mot. Et tu te sens horriblement coupable.",
+       "after": "crush_p2_04",
        "at": 0,
+       "gap": 0.2,
        "voice": "3Tp5mYhT9wrfnry9pzvV"
       }
      ],
@@ -1580,7 +1633,7 @@
       },
       {
        "at": {
-        "word": "regarde"
+        "word": "vite"
        },
        "do": "expression",
        "expression": "triste",
@@ -1606,7 +1659,7 @@
       },
       {
        "at": {
-        "word": "mot"
+        "word": "coupable"
        },
        "do": "expression",
        "expression": "triste",
@@ -1628,14 +1681,6 @@
       },
       {
        "at": {
-        "word": "regarde"
-       },
-       "framing": "close",
-       "who": "c",
-       "ease": "cut"
-      },
-      {
-       "at": {
         "word": "larme"
        },
        "framing": "close",
@@ -1645,6 +1690,14 @@
       {
        "at": {
         "word": "mot"
+       },
+       "framing": "medium",
+       "with": "c",
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "coupable"
        },
        "framing": "face",
        "ease": "cut"
@@ -1672,16 +1725,16 @@
      "noExtras": true
     },
     {
-     "id": "p2_06",
+     "id": "p2_05",
      "decor": "salon",
      "time": "day",
      "duration": "auto",
-     "tail": 0.8,
+     "tail": 0.4,
      "voices": [
       {
-       "id": "crush_p2_06",
+       "id": "crush_p2_05",
        "who": "narrateur",
-       "text": "Une semaine passe. Plus aucun message. Plus rien. Tu respires enfin. Et bizarrement… elle te manque un peu. Tu relis ses vieux messages, un par un.",
+       "text": "Une semaine passe. Plus aucun message. Tu respires enfin. Et bizarrement… elle te manque.",
        "at": 0.15,
        "voice": "3Tp5mYhT9wrfnry9pzvV"
       }
@@ -1693,24 +1746,14 @@
      },
      "actions": [
       {
-       "at": {
-        "word": "message"
-       },
+       "at": 0,
        "do": "hold",
        "hand": "right",
        "item": "phone"
       },
       {
        "at": {
-        "word": "rien"
-       },
-       "do": "expression",
-       "expression": "sceptique",
-       "dur": 0.15
-      },
-      {
-       "at": {
-        "word": "respires"
+        "word": "message"
        },
        "do": "expression",
        "expression": "joie",
@@ -1756,58 +1799,52 @@
       },
       {
        "at": {
+        "word": "bizarrement"
+       },
+       "framing": "medium",
+       "offsetX": 0.3,
+       "ease": "cut"
+      },
+      {
+       "at": {
         "word": "manque"
        },
        "framing": "face",
        "ease": "smooth"
-      },
-      {
-       "at": {
-        "word": "relis"
-       },
-       "framing": "close",
-       "offsetX": 0.3,
-       "ease": "cut"
       }
      ],
      "effects": [
-      {
-       "at": {
-        "word": "respires"
-       },
-       "type": "symbol",
-       "item": "coeur"
-      },
       {
        "at": {
         "word": "manque"
        },
        "type": "thought",
        "item": "coeur",
-       "dur": 1.8
+       "dur": 1.6
       }
      ]
     },
     {
-     "id": "p2_07",
+     "id": "p2_06",
      "decor": "street",
      "time": "day",
      "duration": "auto",
-     "tail": 0.8,
+     "tail": 0.4,
      "voices": [
       {
-       "id": "crush_p2_07",
+       "id": "crush_p2_06",
        "who": "narrateur",
-       "text": "Puis tu la croises dans la rue. Main dans la main… avec ton meilleur ami.",
+       "text": "Puis tu la croises. Main dans la main… avec ton meilleur ami.",
        "at": 0.15,
        "voice": "3Tp5mYhT9wrfnry9pzvV"
       },
       {
-       "id": "crush_p2_07a",
+       "id": "crush_p2_06a",
        "who": "a",
-       "text": "Euh… on voulait te le dire. Elle a juste besoin de quelqu'un qui répond aux messages.",
-       "after": "crush_p2_07",
+       "text": "Elle voulait juste quelqu'un qui répond aux messages.",
+       "after": "crush_p2_06",
        "at": 0,
+       "gap": 0.2,
        "voice": "mvhJVdVoTWVUtL4keT7W"
       }
      ],
@@ -1843,7 +1880,7 @@
       },
       {
        "at": {
-        "word": "euh"
+        "word": "voulait"
        },
        "do": "expression",
        "expression": "gene",
@@ -1852,7 +1889,7 @@
       },
       {
        "at": {
-        "word": "besoin"
+        "word": "quelqu'un"
        },
        "do": "expression",
        "expression": "amoureux",
@@ -1891,18 +1928,10 @@
       },
       {
        "at": {
-        "word": "euh"
+        "word": "voulait"
        },
        "framing": "close",
        "who": "a",
-       "ease": "cut"
-      },
-      {
-       "at": {
-        "word": "besoin"
-       },
-       "framing": "close",
-       "who": "c",
        "ease": "cut"
       },
       {
@@ -1948,7 +1977,7 @@
       },
       {
        "at": {
-        "word": "besoin"
+        "word": "quelqu'un"
        },
        "type": "symbol",
        "item": "coeur",
@@ -1957,17 +1986,17 @@
      ]
     },
     {
-     "id": "p2_08",
+     "id": "p2_07",
      "decor": "street",
      "time": "day",
      "duration": "auto",
-     "tail": 1.3,
+     "tail": 1,
      "voices": [
       {
-       "id": "crush_p2_08",
+       "id": "crush_p2_07",
        "who": "narrateur",
-       "text": "Alors toi… tu l'aurais gardée, ta crush un peu trop amoureuse ? Dis-le en commentaire !",
-       "at": 0.2,
+       "text": "Et toi… tu l'aurais gardée, ta crush un peu trop amoureuse ? Dis-le en commentaire !",
+       "at": 0.15,
        "voice": "3Tp5mYhT9wrfnry9pzvV"
       }
      ],
@@ -2023,6 +2052,13 @@
       },
       {
        "at": {
+        "word": "amoureuse"
+       },
+       "framing": "close",
+       "ease": "cut"
+      },
+      {
+       "at": {
         "word": "commentaire"
        },
        "framing": "face",
@@ -2043,11 +2079,288 @@
        },
        "type": "punch",
        "amount": 0.1,
-       "dur": 0.8
+       "dur": 0.7
       }
      ]
     }
    ]
+  }
+ },
+ "hooks": {
+  "B": {
+   "id": "p1_01b",
+   "decor": "chambre",
+   "time": "night",
+   "duration": "auto",
+   "tail": 0.4,
+   "voices": [
+    {
+     "id": "crush_h_b",
+     "who": "main",
+     "text": "Ma crush est tombée amoureuse de moi. Maintenant, elle m'attend devant ma fenêtre.",
+     "at": 0.15,
+     "voice": "3Tp5mYhT9wrfnry9pzvV",
+     "profile": "hook"
+    }
+   ],
+   "character": {
+    "spot": "centre",
+    "pose": "debout",
+    "expression": "peur",
+    "facing": "camera"
+   },
+   "actions": [
+    {
+     "at": {
+      "word": "amoureuse"
+     },
+     "do": "expression",
+     "expression": "gene",
+     "dur": 0.15
+    },
+    {
+     "at": {
+      "word": "maintenant"
+     },
+     "do": "look",
+     "look": [
+      -0.7,
+      -0.2
+     ]
+    },
+    {
+     "at": {
+      "word": "m'attend"
+     },
+     "do": "expression",
+     "expression": "chocExtreme",
+     "dur": 0.1
+    },
+    {
+     "at": {
+      "word": "m'attend"
+     },
+     "do": "react",
+     "kind": "surprise"
+    },
+    {
+     "at": {
+      "word": "fenêtre"
+     },
+     "do": "expression",
+     "expression": "peur",
+     "dur": 0.3
+    }
+   ],
+   "camera": [
+    {
+     "at": 0,
+     "framing": "medium"
+    },
+    {
+     "at": 1.4,
+     "framing": "close",
+     "ease": "fast"
+    },
+    {
+     "at": {
+      "word": "maintenant"
+     },
+     "framing": "medium",
+     "offsetX": -0.4,
+     "ease": "cut"
+    },
+    {
+     "at": {
+      "word": "fenêtre"
+     },
+     "framing": "face",
+     "ease": "cut"
+    }
+   ],
+   "effects": [
+    {
+     "at": {
+      "word": "m'attend"
+     },
+     "type": "punch",
+     "amount": 0.18,
+     "dur": 0.9
+    },
+    {
+     "at": {
+      "word": "fenêtre"
+     },
+     "type": "symbol",
+     "item": "exclamation"
+    }
+   ],
+   "hook": true,
+   "sfx": [
+    {
+     "at": 0,
+     "src": "sfx/whoosh.mp3",
+     "volume": 0.35
+    },
+    {
+     "at": {
+      "word": "m'attend"
+     },
+     "src": "sfx/impact.mp3",
+     "volume": 0.45
+    }
+   ]
+  },
+  "C": {
+   "id": "p1_01c",
+   "decor": "salon",
+   "time": "day",
+   "duration": "auto",
+   "tail": 0.4,
+   "voices": [
+    {
+     "id": "crush_h_c",
+     "who": "narrateur",
+     "text": "Deux cents messages par jour. Ton prénom tatoué sur son bras. Et elle a tes clés.",
+     "at": 0.15,
+     "voice": "3Tp5mYhT9wrfnry9pzvV",
+     "profile": "hook"
+    }
+   ],
+   "character": {
+    "spot": "canape",
+    "pose": "assisFace",
+    "expression": "sceptique"
+   },
+   "actions": [
+    {
+     "at": 0,
+     "do": "hold",
+     "hand": "right",
+     "item": "phone"
+    },
+    {
+     "at": {
+      "word": "messages"
+     },
+     "do": "expression",
+     "expression": "surprise",
+     "dur": 0.15
+    },
+    {
+     "at": {
+      "word": "tatoué"
+     },
+     "do": "expression",
+     "expression": "chocExtreme",
+     "dur": 0.1
+    },
+    {
+     "at": {
+      "word": "tatoué"
+     },
+     "do": "react",
+     "kind": "flinch"
+    },
+    {
+     "at": {
+      "word": "clés"
+     },
+     "do": "expression",
+     "expression": "peur",
+     "dur": 0.3
+    }
+   ],
+   "camera": [
+    {
+     "at": 0,
+     "framing": "medium"
+    },
+    {
+     "at": 1.2,
+     "framing": "close",
+     "ease": "fast"
+    },
+    {
+     "at": {
+      "word": "tatoué"
+     },
+     "framing": "medium",
+     "offsetX": 0.3,
+     "ease": "cut"
+    },
+    {
+     "at": {
+      "word": "clés"
+     },
+     "framing": "face",
+     "ease": "cut"
+    }
+   ],
+   "effects": [
+    {
+     "at": {
+      "word": "messages"
+     },
+     "type": "punch",
+     "amount": 0.18,
+     "dur": 0.9
+    },
+    {
+     "at": {
+      "word": "messages"
+     },
+     "type": "symbol",
+     "item": "exclamation"
+    },
+    {
+     "at": {
+      "word": "tatoué"
+     },
+     "type": "thought",
+     "item": "coeur",
+     "dur": 1.3
+    },
+    {
+     "at": {
+      "word": "clés"
+     },
+     "type": "shake",
+     "amount": 0.3,
+     "dur": 0.5
+    }
+   ],
+   "hook": true,
+   "sfx": [
+    {
+     "at": 0,
+     "src": "sfx/whoosh.mp3",
+     "volume": 0.35
+    },
+    {
+     "at": {
+      "word": "messages"
+     },
+     "src": "sfx/impact.mp3",
+     "volume": 0.45
+    }
+   ]
+  }
+ },
+ "cover": {
+  "1": {
+   "scene": "p1_02",
+   "at": {
+    "word": "sourit",
+    "offset": 0.5
+   }
+  },
+  "2": {
+   "scene": "p2_06",
+   "at": {
+    "word": "ami",
+    "offset": 0.6
+   }
   }
  }
 }

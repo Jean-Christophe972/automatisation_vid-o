@@ -7,8 +7,8 @@
   "volume": 0.06
  },
  "histoire": {
-  "partie1": "Et si demain… tout ce que tu touchais se transformait en billets ? Ta tasse de café : billets. Ta télécommande : billets. Tu ris comme un fou. Tu touches les coussins, les rideaux, les murs. En une heure, ton petit salon est rempli d'argent jusqu'au plafond. Encore toi ? Tu me dois toujours quarante euros, je te signale. Garde tout. Et garde la monnaie. Tu dévalises les boutiques. Montres, costumes, couronne. Et en sortant, tu attrapes la poignée de la porte… qui tombe en billets. Premier problème : tu as faim. Tu prends un croissant : billets. Ton verre d'eau : billets. Tu ne peux plus rien avaler. Deuxième problème : ton lit. Tu t'allonges, et tu dors sur un matelas de billets qui gratte. Toute la nuit. Tu ne fermes pas l'œil. Hé ! Te voilà, le millionnaire ! Tope-là, mon pote ! Tu recules juste à temps. Tu ne peux plus toucher personne. Plus jamais. Trois jours sans manger. Et ce soir, on sonne. C'est ta mère. Elle a fait trois heures de train pour te voir. Elle ouvre grand les bras pour te serrer contre elle. Et toi… tu hésites.",
-  "partie2": "Tout ce que tu touches devient de l'argent… et ta mère t'ouvre les bras. Maman, je t'en supplie, ne me touche pas ! Elle s'arrête net. Elle ne comprend pas. Et tu vois ses yeux se remplir de larmes. Tu t'enfuis sous la pluie. Tu veux t'en débarrasser, de ce pouvoir. Il n'y a qu'un endroit où tout rendre : la banque. Monsieur, la banque est fermée. Sortez d'ici. Je veux tout rendre ! Tout ! Tu plaques tes mains sur le coffre. Il se change en une montagne de billets. Et l'alarme se déclenche. Tu cours encore. Et là, tu remarques un détail. Les gouttes de pluie qui tombent sur tes mains… restent des gouttes. Tu ne veux plus d'argent. Tu veux juste ta mère. Et ton pouvoir… s'est éteint. Tu rentres. Elle est toujours là, sur le canapé. Maman… je crois que je peux te serrer, maintenant. Elle te prend dans ses bras. Et rien ne se passe. Elle reste ta maman. Le lendemain matin, elle repart. Elle te fait un dernier signe, attrape la poignée de la porte… et la poignée tombe en billets. Alors toi… tu l'aurais serrée dans tes bras, au risque de tout perdre ? Dis-le en commentaire !"
+  "partie1": "Et si demain… tout ce que tu touchais se changeait en billets ? Même ta mère. Ça commence par ta tasse de café. Puis la télécommande, les coussins, les murs. En une heure, ton salon déborde d'argent. Encore toi ? Tu me dois quarante euros, je te signale. Garde la monnaie. Tu dévalises les boutiques. Montres, costume, couronne. Tu es le roi du quartier. Premier problème : ton croissant devient des billets. Ton verre d'eau aussi. Tu ne peux plus rien avaler. La nuit, ton lit devient un matelas de billets qui gratte. Impossible de fermer l'œil. Hé, le millionnaire ! Tope-là, mon pote ! Tu recules juste à temps. Tu ne peux plus toucher personne. Trois jours sans manger. Et ce soir, ta mère débarque. Elle ouvre grand les bras… et toi, tu hésites. La suite, partie deux, sur mon compte.",
+  "partie2": "Tout ce que tu touches devient de l'argent… et ta mère t'ouvre les bras. Maman, ne me touche pas ! Elle s'arrête net. Et ses yeux se remplissent de larmes. Tu t'enfuis sous la pluie. Il n'y a qu'un endroit où tout rendre : la banque. Monsieur, c'est fermé. Je veux tout rendre ! Tu plaques tes mains sur le coffre. Une montagne de billets. Et l'alarme se déclenche. Tu cours encore. Et là, un détail : la pluie sur tes mains… reste de la pluie. Ton pouvoir s'est éteint. Tu rentres. Ta mère est toujours là, sur le canapé. Maman… je peux te serrer, maintenant. Elle te prend dans ses bras. Et rien ne se passe. Le lendemain, elle repart. Elle attrape la poignée de la porte… qui tombe en billets. Et toi… tu l'aurais serrée dans tes bras, au risque de tout perdre ? Dis-le en commentaire !"
  },
  "parts": {
   "1": {
@@ -18,20 +18,22 @@
      "decor": "salon",
      "time": "day",
      "duration": "auto",
-     "tail": 0.7,
+     "tail": 0.4,
      "voices": [
       {
-       "id": "midas_p1_01",
+       "id": "midas_h_a",
        "who": "narrateur",
-       "text": "Et si demain… tout ce que tu touchais se transformait en billets ? Ta tasse de café : billets. Ta télécommande : billets.",
+       "text": "Et si demain… tout ce que tu touchais se changeait en billets ? Même ta mère.",
        "at": 0.15,
-       "voice": "3Tp5mYhT9wrfnry9pzvV"
+       "voice": "3Tp5mYhT9wrfnry9pzvV",
+       "profile": "hook"
       }
      ],
      "character": {
-      "spot": "canape",
-      "pose": "assisFace",
-      "expression": "fatigue"
+      "spot": "centre",
+      "pose": "debout",
+      "expression": "joie",
+      "facing": "right"
      },
      "actions": [
       {
@@ -42,25 +44,7 @@
       },
       {
        "at": {
-        "word": "tasse"
-       },
-       "do": "look",
-       "look": [
-        0.4,
-        0.3
-       ]
-      },
-      {
-       "at": {
-        "word": "café"
-       },
-       "do": "expression",
-       "expression": "surprise",
-       "dur": 0.15
-      },
-      {
-       "at": {
-        "word": "café"
+        "word": "billets"
        },
        "do": "hold",
        "hand": "right",
@@ -68,53 +52,73 @@
       },
       {
        "at": {
-        "word": "café"
+        "word": "billets"
+       },
+       "do": "expression",
+       "expression": "chocExtreme",
+       "dur": 0.1
+      },
+      {
+       "at": {
+        "word": "billets"
        },
        "do": "react",
        "kind": "surprise"
       },
       {
        "at": {
-        "word": "télécommande"
+        "word": "même"
+       },
+       "do": "look",
+       "look": [
+        0.7,
+        0
+       ]
+      },
+      {
+       "at": {
+        "word": "mère"
        },
        "do": "expression",
-       "expression": "chocExtreme",
-       "dur": 0.1
+       "expression": "peur",
+       "dur": 0.15
       }
      ],
      "camera": [
       {
        "at": 0,
-       "framing": "face"
+       "framing": "medium",
+       "with": "m"
+      },
+      {
+       "at": 1.6,
+       "framing": "close",
+       "ease": "fast"
       },
       {
        "at": {
-        "word": "transformait"
+        "word": "même"
        },
        "framing": "close",
+       "who": "m",
        "ease": "cut"
       },
       {
        "at": {
-        "word": "tasse"
+        "word": "mère"
        },
-       "framing": "medium",
+       "framing": "face",
        "ease": "cut"
-      },
+      }
+     ],
+     "others": [
       {
-       "at": {
-        "word": "café"
-       },
-       "framing": "close",
-       "ease": "cut"
-      },
-      {
-       "at": {
-        "word": "télécommande"
-       },
-       "framing": "medium",
-       "offsetX": 0.3,
-       "ease": "cut"
+       "id": "m",
+       "outfit": "parent",
+       "spot": "droite",
+       "pose": "victoire",
+       "expression": "amoureux",
+       "facing": "left"
       }
      ],
      "effects": [
@@ -123,23 +127,38 @@
         "word": "billets"
        },
        "type": "punch",
-       "amount": 0.15,
-       "dur": 0.8
+       "amount": 0.18,
+       "dur": 0.9
       },
       {
        "at": {
-        "word": "café"
+        "word": "billets"
        },
        "type": "money",
        "dur": 1.4
       },
       {
        "at": {
-        "word": "billets",
-        "nth": 3
+        "word": "mère"
        },
-       "type": "money",
-       "dur": 1.6
+       "type": "symbol",
+       "item": "coeur",
+       "who": "m"
+      }
+     ],
+     "hook": true,
+     "sfx": [
+      {
+       "at": 0,
+       "src": "sfx/whoosh.mp3",
+       "volume": 0.35
+      },
+      {
+       "at": {
+        "word": "billets"
+       },
+       "src": "sfx/impact.mp3",
+       "volume": 0.45
       }
      ]
     },
@@ -148,12 +167,12 @@
      "decor": "salon",
      "time": "day",
      "duration": "auto",
-     "tail": 0.8,
+     "tail": 0.4,
      "voices": [
       {
        "id": "midas_p1_02",
        "who": "narrateur",
-       "text": "Tu ris comme un fou. Tu touches les coussins, les rideaux, les murs. En une heure, ton petit salon est rempli d'argent jusqu'au plafond.",
+       "text": "Ça commence par ta tasse de café. Puis la télécommande, les coussins, les murs. En une heure, ton salon déborde d'argent.",
        "at": 0.15,
        "voice": "3Tp5mYhT9wrfnry9pzvV"
       }
@@ -161,23 +180,22 @@
      "character": {
       "spot": "centre",
       "pose": "debout",
-      "expression": "joie"
+      "expression": "surprise"
      },
      "actions": [
       {
-       "at": {
-        "word": "ris"
-       },
-       "do": "pose",
-       "pose": "sautJoie",
-       "spring": true
+       "at": 0,
+       "do": "hold",
+       "hand": "right",
+       "item": "bills"
       },
       {
        "at": {
-        "word": "ris"
+        "word": "télécommande"
        },
-       "do": "react",
-       "kind": "jump"
+       "do": "expression",
+       "expression": "chocExtreme",
+       "dur": 0.1
       },
       {
        "at": {
@@ -189,7 +207,7 @@
       },
       {
        "at": {
-        "word": "rideaux"
+        "word": "murs"
        },
        "do": "jab"
       },
@@ -198,12 +216,19 @@
         "word": "heure"
        },
        "do": "pose",
-       "pose": "danser",
-       "dur": 0.3
+       "pose": "sautJoie",
+       "spring": true
       },
       {
        "at": {
-        "word": "plafond"
+        "word": "heure"
+       },
+       "do": "react",
+       "kind": "jump"
+      },
+      {
+       "at": {
+        "word": "d'argent"
        },
        "do": "expression",
        "expression": "larmesDeJoie",
@@ -213,7 +238,14 @@
      "camera": [
       {
        "at": 0,
-       "framing": "medium"
+       "framing": "close"
+      },
+      {
+       "at": {
+        "word": "télécommande"
+       },
+       "framing": "medium",
+       "ease": "cut"
       },
       {
        "at": {
@@ -232,13 +264,20 @@
       },
       {
        "at": {
-        "word": "plafond"
+        "word": "d'argent"
        },
        "framing": "close",
        "ease": "cut"
       }
      ],
      "effects": [
+      {
+       "at": {
+        "word": "café"
+       },
+       "type": "money",
+       "dur": 1.2
+      },
       {
        "at": {
         "word": "coussins"
@@ -248,17 +287,10 @@
       },
       {
        "at": {
-        "word": "murs"
-       },
-       "type": "money",
-       "dur": 1.5
-      },
-      {
-       "at": {
-        "word": "plafond"
+        "word": "d'argent"
        },
        "type": "confetti",
-       "dur": 2
+       "dur": 1.6
       }
      ]
     },
@@ -267,21 +299,22 @@
      "decor": "tabac",
      "time": "day",
      "duration": "auto",
-     "tail": 0.8,
+     "tail": 0.4,
      "voices": [
       {
        "id": "midas_p1_03",
        "who": "p",
-       "text": "Encore toi ? Tu me dois toujours quarante euros, je te signale.",
+       "text": "Encore toi ? Tu me dois quarante euros, je te signale.",
        "at": 0.15,
        "voice": "TTtB1x9U8PF0Vgf20IAP"
       },
       {
        "id": "midas_p1_03a",
        "who": "main",
-       "text": "Garde tout. Et garde la monnaie.",
+       "text": "Garde la monnaie.",
        "after": "midas_p1_03",
        "at": 0,
+       "gap": 0.2,
        "voice": "3Tp5mYhT9wrfnry9pzvV"
       }
      ],
@@ -389,7 +422,7 @@
         "word": "garde"
        },
        "type": "money",
-       "dur": 1.6
+       "dur": 1.4
       },
       {
        "at": {
@@ -407,12 +440,12 @@
      "decor": "luxe",
      "time": "day",
      "duration": "auto",
-     "tail": 0.8,
+     "tail": 0.4,
      "voices": [
       {
        "id": "midas_p1_04",
        "who": "narrateur",
-       "text": "Tu dévalises les boutiques. Montres, costumes, couronne. Et en sortant, tu attrapes la poignée de la porte… qui tombe en billets.",
+       "text": "Tu dévalises les boutiques. Montres, costume, couronne. Tu es le roi du quartier.",
        "at": 0.15,
        "voice": "3Tp5mYhT9wrfnry9pzvV"
       }
@@ -433,7 +466,7 @@
       },
       {
        "at": {
-        "word": "costumes"
+        "word": "costume"
        },
        "do": "wear",
        "item": "costume"
@@ -447,7 +480,7 @@
       },
       {
        "at": {
-        "word": "couronne"
+        "word": "roi"
        },
        "do": "pose",
        "pose": "victoire",
@@ -455,18 +488,10 @@
       },
       {
        "at": {
-        "word": "poignée"
-       },
-       "do": "walk",
-       "to": "droite",
-       "speed": 1
-      },
-      {
-       "at": {
-        "word": "billets"
+        "word": "roi"
        },
        "do": "expression",
-       "expression": "gene",
+       "expression": "fierte",
        "dur": 0.15
       }
      ],
@@ -492,17 +517,10 @@
       },
       {
        "at": {
-        "word": "poignée"
+        "word": "roi"
        },
-       "framing": "medium",
+       "framing": "wide",
        "ease": "smooth"
-      },
-      {
-       "at": {
-        "word": "billets"
-       },
-       "framing": "close",
-       "ease": "cut"
       }
      ],
      "effects": [
@@ -515,17 +533,10 @@
       },
       {
        "at": {
-        "word": "billets"
+        "word": "roi"
        },
        "type": "money",
        "dur": 1.6
-      },
-      {
-       "at": {
-        "word": "billets"
-       },
-       "type": "symbol",
-       "item": "question"
       }
      ]
     },
@@ -534,12 +545,12 @@
      "decor": "cafe",
      "time": "day",
      "duration": "auto",
-     "tail": 0.8,
+     "tail": 0.4,
      "voices": [
       {
        "id": "midas_p1_05",
        "who": "narrateur",
-       "text": "Premier problème : tu as faim. Tu prends un croissant : billets. Ton verre d'eau : billets. Tu ne peux plus rien avaler.",
+       "text": "Premier problème : ton croissant devient des billets. Ton verre d'eau aussi. Tu ne peux plus rien avaler.",
        "at": 0.15,
        "voice": "3Tp5mYhT9wrfnry9pzvV"
       }
@@ -552,10 +563,10 @@
      "actions": [
       {
        "at": {
-        "word": "faim"
+        "word": "problème"
        },
        "do": "expression",
-       "expression": "fatigue",
+       "expression": "sceptique",
        "dur": 0.15
       },
       {
@@ -584,7 +595,7 @@
       },
       {
        "at": {
-        "word": "d'eau"
+        "word": "aussi"
        },
        "do": "expression",
        "expression": "chocExtreme",
@@ -645,7 +656,7 @@
       },
       {
        "at": {
-        "word": "d'eau"
+        "word": "aussi"
        },
        "type": "money",
        "dur": 1.2
@@ -666,12 +677,12 @@
      "decor": "chambre",
      "time": "night",
      "duration": "auto",
-     "tail": 0.8,
+     "tail": 0.4,
      "voices": [
       {
        "id": "midas_p1_06",
        "who": "narrateur",
-       "text": "Deuxième problème : ton lit. Tu t'allonges, et tu dors sur un matelas de billets qui gratte. Toute la nuit. Tu ne fermes pas l'œil.",
+       "text": "La nuit, ton lit devient un matelas de billets qui gratte. Impossible de fermer l'œil.",
        "at": 0.15,
        "voice": "3Tp5mYhT9wrfnry9pzvV"
       }
@@ -707,16 +718,6 @@
       },
       {
        "at": {
-        "word": "nuit"
-       },
-       "do": "look",
-       "look": [
-        0,
-        -0.6
-       ]
-      },
-      {
-       "at": {
         "word": "l'œil"
        },
        "do": "expression",
@@ -731,7 +732,7 @@
       },
       {
        "at": {
-        "word": "t'allonges"
+        "word": "matelas"
        },
        "framing": "medium",
        "ease": "cut"
@@ -773,21 +774,22 @@
      "decor": "street",
      "time": "day",
      "duration": "auto",
-     "tail": 0.8,
+     "tail": 0.4,
      "voices": [
       {
        "id": "midas_p1_07",
        "who": "a",
-       "text": "Hé ! Te voilà, le millionnaire ! Tope-là, mon pote !",
+       "text": "Hé, le millionnaire ! Tope-là, mon pote !",
        "at": 0.15,
        "voice": "mvhJVdVoTWVUtL4keT7W"
       },
       {
        "id": "midas_p1_07a",
        "who": "narrateur",
-       "text": "Tu recules juste à temps. Tu ne peux plus toucher personne. Plus jamais.",
+       "text": "Tu recules juste à temps. Tu ne peux plus toucher personne.",
        "after": "midas_p1_07",
        "at": 0,
+       "gap": 0.2,
        "voice": "3Tp5mYhT9wrfnry9pzvV"
       }
      ],
@@ -838,7 +840,7 @@
       },
       {
        "at": {
-        "word": "jamais"
+        "word": "personne"
        },
        "do": "expression",
        "expression": "triste",
@@ -867,7 +869,7 @@
       },
       {
        "at": {
-        "word": "jamais"
+        "word": "personne"
        },
        "framing": "face",
        "ease": "cut"
@@ -892,7 +894,7 @@
       },
       {
        "at": {
-        "word": "jamais"
+        "word": "personne"
        },
        "type": "symbol",
        "item": "exclamation"
@@ -904,13 +906,22 @@
      "decor": "salon",
      "time": "night",
      "duration": "auto",
-     "tail": 0.8,
+     "tail": 1.6,
      "voices": [
       {
        "id": "midas_p1_08",
        "who": "narrateur",
-       "text": "Trois jours sans manger. Et ce soir, on sonne. C'est ta mère. Elle a fait trois heures de train pour te voir.",
+       "text": "Trois jours sans manger. Et ce soir, ta mère débarque. Elle ouvre grand les bras… et toi, tu hésites.",
        "at": 0.15,
+       "voice": "3Tp5mYhT9wrfnry9pzvV"
+      },
+      {
+       "id": "midas_p1_08a",
+       "who": "narrateur",
+       "text": "La suite, partie deux, sur mon compte.",
+       "after": "midas_p1_08",
+       "at": 0,
+       "gap": 0.4,
        "voice": "3Tp5mYhT9wrfnry9pzvV"
       }
      ],
@@ -922,28 +933,11 @@
      "actions": [
       {
        "at": {
-        "word": "sonne"
-       },
-       "do": "react",
-       "kind": "surprise"
-      },
-      {
-       "at": {
-        "word": "sonne"
-       },
-       "do": "look",
-       "look": [
-        0.7,
-        0
-       ]
-      },
-      {
-       "at": {
         "word": "mère"
        },
        "do": "walk",
        "to": "droite",
-       "speed": 0.8,
+       "speed": 0.9,
        "who": "m"
       },
       {
@@ -956,101 +950,6 @@
       },
       {
        "at": {
-        "word": "voir"
-       },
-       "do": "expression",
-       "expression": "amoureux",
-       "dur": 0.2,
-       "who": "m"
-      },
-      {
-       "at": {
-        "word": "voir"
-       },
-       "do": "expression",
-       "expression": "larmesDeJoie",
-       "dur": 0.15
-      }
-     ],
-     "camera": [
-      {
-       "at": 0,
-       "framing": "medium"
-      },
-      {
-       "at": {
-        "word": "sonne"
-       },
-       "framing": "close",
-       "ease": "cut"
-      },
-      {
-       "at": {
-        "word": "mère"
-       },
-       "framing": "wide",
-       "ease": "cut"
-      },
-      {
-       "at": {
-        "word": "voir"
-       },
-       "framing": "medium",
-       "with": "m",
-       "ease": "cut"
-      }
-     ],
-     "others": [
-      {
-       "id": "m",
-       "outfit": "parent",
-       "spot": "horsChampDroite",
-       "pose": "debout",
-       "expression": "joie",
-       "facing": "left"
-      }
-     ],
-     "effects": [
-      {
-       "at": {
-        "word": "sonne"
-       },
-       "type": "symbol",
-       "item": "exclamation"
-      },
-      {
-       "at": {
-        "word": "voir"
-       },
-       "type": "symbol",
-       "item": "coeur",
-       "who": "m"
-      }
-     ]
-    },
-    {
-     "id": "p1_09",
-     "decor": "salon",
-     "time": "night",
-     "duration": "auto",
-     "tail": 1.9,
-     "voices": [
-      {
-       "id": "midas_p1_09",
-       "who": "narrateur",
-       "text": "Elle ouvre grand les bras pour te serrer contre elle. Et toi… tu hésites.",
-       "at": 0.15,
-       "voice": "3Tp5mYhT9wrfnry9pzvV"
-      }
-     ],
-     "character": {
-      "spot": "centre",
-      "pose": "debout",
-      "expression": "peur"
-     },
-     "actions": [
-      {
-       "at": {
         "word": "bras"
        },
        "do": "pose",
@@ -1060,7 +959,7 @@
       },
       {
        "at": {
-        "word": "serrer"
+        "word": "bras"
        },
        "do": "expression",
        "expression": "amoureux",
@@ -1096,8 +995,14 @@
      "camera": [
       {
        "at": 0,
-       "framing": "medium",
-       "with": "m"
+       "framing": "medium"
+      },
+      {
+       "at": {
+        "word": "mère"
+       },
+       "framing": "wide",
+       "ease": "cut"
       },
       {
        "at": {
@@ -1113,13 +1018,27 @@
        },
        "framing": "face",
        "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "suite"
+       },
+       "framing": "medium",
+       "ease": "smooth"
+      },
+      {
+       "at": {
+        "word": "compte"
+       },
+       "framing": "close",
+       "ease": "fast"
       }
      ],
      "others": [
       {
        "id": "m",
        "outfit": "parent",
-       "spot": "droite",
+       "spot": "horsChampDroite",
        "pose": "debout",
        "expression": "joie",
        "facing": "left"
@@ -1128,11 +1047,19 @@
      "effects": [
       {
        "at": {
+        "word": "bras"
+       },
+       "type": "symbol",
+       "item": "coeur",
+       "who": "m"
+      },
+      {
+       "at": {
         "word": "hésites"
        },
        "type": "punch",
        "amount": 0.16,
-       "dur": 1.2
+       "dur": 1
       },
       {
        "at": {
@@ -1141,7 +1068,7 @@
        "type": "sparks"
       }
      ],
-     "endText": "Partie 2 →"
+     "endText": "Partie 2 sur mon compte →"
     }
    ]
   },
@@ -1152,7 +1079,7 @@
      "decor": "salon",
      "time": "night",
      "duration": "auto",
-     "tail": 0.5,
+     "tail": 0.3,
      "voices": [
       {
        "id": "midas_p2_01",
@@ -1186,6 +1113,13 @@
       },
       {
        "at": {
+        "word": "l'argent"
+       },
+       "framing": "close",
+       "ease": "cut"
+      },
+      {
+       "at": {
         "word": "mère"
        },
        "framing": "medium",
@@ -1216,21 +1150,22 @@
      "decor": "salon",
      "time": "night",
      "duration": "auto",
-     "tail": 0.8,
+     "tail": 0.4,
      "voices": [
       {
        "id": "midas_p2_02",
        "who": "main",
-       "text": "Maman, je t'en supplie, ne me touche pas !",
+       "text": "Maman, ne me touche pas !",
        "at": 0.15,
        "voice": "3Tp5mYhT9wrfnry9pzvV"
       },
       {
        "id": "midas_p2_02a",
        "who": "narrateur",
-       "text": "Elle s'arrête net. Elle ne comprend pas. Et tu vois ses yeux se remplir de larmes.",
+       "text": "Elle s'arrête net. Et ses yeux se remplissent de larmes.",
        "after": "midas_p2_02",
        "at": 0,
+       "gap": 0.2,
        "voice": "3Tp5mYhT9wrfnry9pzvV"
       }
      ],
@@ -1242,7 +1177,7 @@
      "actions": [
       {
        "at": {
-        "word": "supplie"
+        "word": "maman"
        },
        "do": "pose",
        "pose": "panique",
@@ -1266,7 +1201,7 @@
       },
       {
        "at": {
-        "word": "comprend"
+        "word": "s'arrête"
        },
        "do": "expression",
        "expression": "triste",
@@ -1306,7 +1241,7 @@
       },
       {
        "at": {
-        "word": "comprend"
+        "word": "yeux"
        },
        "framing": "close",
        "who": "m",
@@ -1355,12 +1290,12 @@
      "decor": "street",
      "time": "rain",
      "duration": "auto",
-     "tail": 0.8,
+     "tail": 0.4,
      "voices": [
       {
        "id": "midas_p2_03",
        "who": "narrateur",
-       "text": "Tu t'enfuis sous la pluie. Tu veux t'en débarrasser, de ce pouvoir. Il n'y a qu'un endroit où tout rendre : la banque.",
+       "text": "Tu t'enfuis sous la pluie. Il n'y a qu'un endroit où tout rendre : la banque.",
        "at": 0.15,
        "voice": "3Tp5mYhT9wrfnry9pzvV"
       }
@@ -1382,14 +1317,14 @@
       },
       {
        "at": {
-        "word": "pouvoir"
+        "word": "endroit"
        },
        "do": "turn",
        "to": "camera"
       },
       {
        "at": {
-        "word": "pouvoir"
+        "word": "endroit"
        },
        "do": "expression",
        "expression": "colere",
@@ -1426,7 +1361,7 @@
       },
       {
        "at": {
-        "word": "pouvoir"
+        "word": "endroit"
        },
        "framing": "close",
        "ease": "cut"
@@ -1462,41 +1397,44 @@
      "decor": "banque",
      "time": "night",
      "duration": "auto",
-     "tail": 0.8,
+     "tail": 0.4,
      "voices": [
       {
        "id": "midas_p2_04",
        "who": "g",
-       "text": "Monsieur, la banque est fermée. Sortez d'ici.",
+       "text": "Monsieur, c'est fermé.",
        "at": 0.15,
        "voice": "R89ZQJowZAEgiPNyC3dQ"
       },
       {
        "id": "midas_p2_04a",
        "who": "main",
-       "text": "Je veux tout rendre ! Tout !",
+       "text": "Je veux tout rendre !",
        "after": "midas_p2_04",
        "at": 0,
+       "gap": 0.2,
        "voice": "3Tp5mYhT9wrfnry9pzvV"
       },
       {
        "id": "midas_p2_04b",
        "who": "narrateur",
-       "text": "Tu plaques tes mains sur le coffre. Il se change en une montagne de billets. Et l'alarme se déclenche.",
+       "text": "Tu plaques tes mains sur le coffre. Une montagne de billets. Et l'alarme se déclenche.",
        "after": "midas_p2_04a",
        "at": 0,
+       "gap": 0.2,
        "voice": "3Tp5mYhT9wrfnry9pzvV"
       }
      ],
      "character": {
       "spot": "centre",
       "pose": "debout",
-      "expression": "colere"
+      "expression": "colere",
+      "facing": "left"
      },
      "actions": [
       {
        "at": {
-        "word": "fermée"
+        "word": "fermé"
        },
        "do": "pose",
        "pose": "brasCroises",
@@ -1569,7 +1507,6 @@
         "word": "montagne"
        },
        "framing": "medium",
-       "offsetX": 0.4,
        "ease": "cut"
       },
       {
@@ -1584,10 +1521,10 @@
       {
        "id": "g",
        "outfit": "agent",
-       "spot": "droite",
+       "spot": "file",
        "pose": "debout",
        "expression": "sceptique",
-       "facing": "left"
+       "facing": "right"
       }
      ],
      "effects": [
@@ -1620,12 +1557,12 @@
      "decor": "street",
      "time": "rain",
      "duration": "auto",
-     "tail": 0.8,
+     "tail": 0.4,
      "voices": [
       {
        "id": "midas_p2_05",
        "who": "narrateur",
-       "text": "Tu cours encore. Et là, tu remarques un détail. Les gouttes de pluie qui tombent sur tes mains… restent des gouttes.",
+       "text": "Tu cours encore. Et là, un détail : la pluie sur tes mains… reste de la pluie.",
        "at": 0.15,
        "voice": "3Tp5mYhT9wrfnry9pzvV"
       }
@@ -1653,7 +1590,7 @@
       },
       {
        "at": {
-        "word": "gouttes"
+        "word": "mains"
        },
        "do": "look",
        "look": [
@@ -1663,7 +1600,7 @@
       },
       {
        "at": {
-        "word": "restent"
+        "word": "reste"
        },
        "do": "expression",
        "expression": "surprise",
@@ -1671,7 +1608,7 @@
       },
       {
        "at": {
-        "word": "restent"
+        "word": "reste"
        },
        "do": "react",
        "kind": "surprise"
@@ -1686,21 +1623,21 @@
        "at": {
         "word": "détail"
        },
-       "framing": "medium",
-       "ease": "cut"
-      },
-      {
-       "at": {
-        "word": "gouttes"
-       },
        "framing": "close",
        "ease": "cut"
       },
       {
        "at": {
-        "word": "restent"
+        "word": "mains"
        },
        "framing": "face",
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "reste"
+       },
+       "framing": "close",
        "ease": "cut"
       }
      ],
@@ -1714,7 +1651,7 @@
       },
       {
        "at": {
-        "word": "restent"
+        "word": "reste"
        },
        "type": "thought",
        "item": "idee",
@@ -1727,12 +1664,12 @@
      "decor": "salon",
      "time": "night",
      "duration": "auto",
-     "tail": 0.8,
+     "tail": 0.4,
      "voices": [
       {
        "id": "midas_p2_06",
        "who": "narrateur",
-       "text": "Tu ne veux plus d'argent. Tu veux juste ta mère. Et ton pouvoir… s'est éteint. Tu rentres. Elle est toujours là, sur le canapé.",
+       "text": "Ton pouvoir s'est éteint. Tu rentres. Ta mère est toujours là, sur le canapé.",
        "at": 0.15,
        "voice": "3Tp5mYhT9wrfnry9pzvV"
       }
@@ -1744,14 +1681,6 @@
       "facing": "left"
      },
      "actions": [
-      {
-       "at": {
-        "word": "mère"
-       },
-       "do": "expression",
-       "expression": "triste",
-       "dur": 0.15
-      },
       {
        "at": {
         "word": "éteint"
@@ -1777,19 +1706,20 @@
         -0.6,
         0
        ]
+      },
+      {
+       "at": {
+        "word": "canapé"
+       },
+       "do": "expression",
+       "expression": "triste",
+       "dur": 0.15
       }
      ],
      "camera": [
       {
        "at": 0,
        "framing": "close"
-      },
-      {
-       "at": {
-        "word": "juste"
-       },
-       "framing": "medium",
-       "ease": "cut"
       },
       {
        "at": {
@@ -1845,21 +1775,22 @@
      "decor": "salon",
      "time": "night",
      "duration": "auto",
-     "tail": 0.8,
+     "tail": 0.4,
      "voices": [
       {
        "id": "midas_p2_07",
        "who": "main",
-       "text": "Maman… je crois que je peux te serrer, maintenant.",
+       "text": "Maman… je peux te serrer, maintenant.",
        "at": 0.15,
        "voice": "3Tp5mYhT9wrfnry9pzvV"
       },
       {
        "id": "midas_p2_07a",
        "who": "narrateur",
-       "text": "Elle te prend dans ses bras. Et rien ne se passe. Elle reste ta maman.",
+       "text": "Elle te prend dans ses bras. Et rien ne se passe.",
        "after": "midas_p2_07",
        "at": 0,
+       "gap": 0.2,
        "voice": "3Tp5mYhT9wrfnry9pzvV"
       }
      ],
@@ -1906,7 +1837,7 @@
       },
       {
        "at": {
-        "word": "reste"
+        "word": "passe"
        },
        "do": "pose",
        "pose": "victoire",
@@ -1929,14 +1860,14 @@
       },
       {
        "at": {
-        "word": "passe"
+        "word": "bras"
        },
        "framing": "close",
        "ease": "cut"
       },
       {
        "at": {
-        "word": "reste"
+        "word": "passe"
        },
        "framing": "wide",
        "ease": "smooth"
@@ -1955,17 +1886,17 @@
      "effects": [
       {
        "at": {
-        "word": "passe"
+        "word": "bras"
        },
        "type": "symbol",
        "item": "coeur"
       },
       {
        "at": {
-        "word": "reste"
+        "word": "passe"
        },
        "type": "confetti",
-       "dur": 1.8
+       "dur": 1.6
       }
      ]
     },
@@ -1974,12 +1905,12 @@
      "decor": "salon",
      "time": "day",
      "duration": "auto",
-     "tail": 0.8,
+     "tail": 0.4,
      "voices": [
       {
        "id": "midas_p2_08",
        "who": "narrateur",
-       "text": "Le lendemain matin, elle repart. Elle te fait un dernier signe, attrape la poignée de la porte… et la poignée tombe en billets.",
+       "text": "Le lendemain, elle repart. Elle attrape la poignée de la porte… qui tombe en billets.",
        "at": 0.15,
        "voice": "3Tp5mYhT9wrfnry9pzvV"
       }
@@ -1992,7 +1923,7 @@
      "actions": [
       {
        "at": {
-        "word": "signe"
+        "word": "repart"
        },
        "do": "pose",
        "pose": "signeMain",
@@ -2041,7 +1972,7 @@
       },
       {
        "at": {
-        "word": "signe"
+        "word": "repart"
        },
        "framing": "close",
        "who": "m",
@@ -2095,13 +2026,13 @@
      "decor": "salon",
      "time": "day",
      "duration": "auto",
-     "tail": 1.3,
+     "tail": 1,
      "voices": [
       {
        "id": "midas_p2_09",
        "who": "narrateur",
-       "text": "Alors toi… tu l'aurais serrée dans tes bras, au risque de tout perdre ? Dis-le en commentaire !",
-       "at": 0.2,
+       "text": "Et toi… tu l'aurais serrée dans tes bras, au risque de tout perdre ? Dis-le en commentaire !",
+       "at": 0.15,
        "voice": "3Tp5mYhT9wrfnry9pzvV"
       }
      ],
@@ -2149,10 +2080,17 @@
       },
       {
        "at": {
-        "word": "risque"
+        "word": "bras"
        },
        "framing": "medium",
        "offsetX": 0.3,
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "perdre"
+       },
+       "framing": "close",
        "ease": "cut"
       },
       {
@@ -2177,11 +2115,306 @@
        },
        "type": "punch",
        "amount": 0.1,
-       "dur": 0.8
+       "dur": 0.7
       }
      ]
     }
    ]
+  }
+ },
+ "hooks": {
+  "B": {
+   "id": "p1_01b",
+   "decor": "street",
+   "time": "day",
+   "duration": "auto",
+   "tail": 0.4,
+   "voices": [
+    {
+     "id": "midas_h_b",
+     "who": "main",
+     "text": "J'ai refusé un câlin à ma propre mère. Tout ce que je touche devient de l'argent.",
+     "at": 0.15,
+     "voice": "3Tp5mYhT9wrfnry9pzvV",
+     "profile": "hook"
+    }
+   ],
+   "character": {
+    "spot": "centre",
+    "pose": "debout",
+    "expression": "triste"
+   },
+   "actions": [
+    {
+     "at": {
+      "word": "refusé"
+     },
+     "do": "look",
+     "look": [
+      0.4,
+      -0.3
+     ]
+    },
+    {
+     "at": {
+      "word": "mère"
+     },
+     "do": "expression",
+     "expression": "pleurs",
+     "dur": 0.3
+    },
+    {
+     "at": {
+      "word": "mère"
+     },
+     "do": "react",
+     "kind": "flinch"
+    },
+    {
+     "at": {
+      "word": "touche"
+     },
+     "do": "look",
+     "look": [
+      0,
+      0
+     ]
+    },
+    {
+     "at": {
+      "word": "l'argent"
+     },
+     "do": "hold",
+     "hand": "right",
+     "item": "bills"
+    },
+    {
+     "at": {
+      "word": "l'argent"
+     },
+     "do": "expression",
+     "expression": "colere",
+     "dur": 0.15
+    }
+   ],
+   "camera": [
+    {
+     "at": 0,
+     "framing": "medium"
+    },
+    {
+     "at": 1.4,
+     "framing": "close",
+     "ease": "fast"
+    },
+    {
+     "at": {
+      "word": "touche"
+     },
+     "framing": "face",
+     "ease": "cut"
+    },
+    {
+     "at": {
+      "word": "l'argent"
+     },
+     "framing": "close",
+     "offsetX": 0.3,
+     "ease": "cut"
+    }
+   ],
+   "effects": [
+    {
+     "at": {
+      "word": "mère"
+     },
+     "type": "punch",
+     "amount": 0.18,
+     "dur": 0.9
+    },
+    {
+     "at": {
+      "word": "l'argent"
+     },
+     "type": "money",
+     "dur": 1.4
+    }
+   ],
+   "hook": true,
+   "sfx": [
+    {
+     "at": 0,
+     "src": "sfx/whoosh.mp3",
+     "volume": 0.35
+    },
+    {
+     "at": {
+      "word": "mère"
+     },
+     "src": "sfx/impact.mp3",
+     "volume": 0.45
+    }
+   ]
+  },
+  "C": {
+   "id": "p1_01c",
+   "decor": "cafe",
+   "time": "day",
+   "duration": "auto",
+   "tail": 0.4,
+   "voices": [
+    {
+     "id": "midas_h_c",
+     "who": "narrateur",
+     "text": "Ton café ? Des billets. Ton croissant ? Des billets. Et tu n'as rien mangé depuis trois jours.",
+     "at": 0.15,
+     "voice": "3Tp5mYhT9wrfnry9pzvV",
+     "profile": "hook"
+    }
+   ],
+   "character": {
+    "spot": "chaiseGauche",
+    "pose": "assisTable",
+    "expression": "joie"
+   },
+   "actions": [
+    {
+     "at": 0,
+     "do": "hold",
+     "hand": "right",
+     "item": "coffee"
+    },
+    {
+     "at": {
+      "word": "billets"
+     },
+     "do": "hold",
+     "hand": "right",
+     "item": "bills"
+    },
+    {
+     "at": {
+      "word": "billets"
+     },
+     "do": "expression",
+     "expression": "chocExtreme",
+     "dur": 0.1
+    },
+    {
+     "at": {
+      "word": "croissant"
+     },
+     "do": "react",
+     "kind": "flinch"
+    },
+    {
+     "at": {
+      "word": "mangé"
+     },
+     "do": "expression",
+     "expression": "pleurs",
+     "dur": 0.3
+    },
+    {
+     "at": {
+      "word": "jours"
+     },
+     "do": "pose",
+     "pose": "effondre",
+     "dur": 0.4
+    }
+   ],
+   "camera": [
+    {
+     "at": 0,
+     "framing": "wide"
+    },
+    {
+     "at": 1.2,
+     "framing": "close",
+     "ease": "fast"
+    },
+    {
+     "at": {
+      "word": "croissant"
+     },
+     "framing": "medium",
+     "offsetX": 0.3,
+     "ease": "cut"
+    },
+    {
+     "at": {
+      "word": "mangé"
+     },
+     "framing": "face",
+     "ease": "cut"
+    }
+   ],
+   "effects": [
+    {
+     "at": {
+      "word": "billets"
+     },
+     "type": "punch",
+     "amount": 0.18,
+     "dur": 0.9
+    },
+    {
+     "at": {
+      "word": "billets"
+     },
+     "type": "money",
+     "dur": 1.2
+    },
+    {
+     "at": {
+      "word": "billets",
+      "nth": 2
+     },
+     "type": "money",
+     "dur": 1.2
+    },
+    {
+     "at": {
+      "word": "jours"
+     },
+     "type": "shake",
+     "amount": 0.3,
+     "dur": 0.5
+    }
+   ],
+   "noExtras": true,
+   "hook": true,
+   "sfx": [
+    {
+     "at": 0,
+     "src": "sfx/whoosh.mp3",
+     "volume": 0.35
+    },
+    {
+     "at": {
+      "word": "billets"
+     },
+     "src": "sfx/impact.mp3",
+     "volume": 0.45
+    }
+   ]
+  }
+ },
+ "cover": {
+  "1": {
+   "scene": "p1_02",
+   "at": {
+    "word": "heure",
+    "offset": 0.5
+   }
+  },
+  "2": {
+   "scene": "p2_02",
+   "at": {
+    "word": "maman",
+    "offset": 0.4
+   }
   }
  }
 }
