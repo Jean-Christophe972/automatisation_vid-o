@@ -19,6 +19,8 @@ export interface VoiceLine {
   who?: string;
   /** voix ElevenLabs (identifiant) ; défaut : la voix du compte (Hugo) */
   voice?: string;
+  /** réglages de voix (config/voice.json) : "normal" (défaut) ou "hook" (plus énergique, pour la phrase d'accroche) */
+  profile?: string;
 }
 
 export type Facing = "camera" | "left" | "right";
@@ -112,6 +114,13 @@ export interface Scenario {
   camera: CameraKey[];
   effects?: Effect[];
   captions?: { y?: number; hide?: boolean };
+  /**
+   * scène d'accroche : la PREMIÈRE réplique s'affiche en très gros à l'écran dès la première image (lisible sans le son),
+   * le mot prononcé passe en jaune ; les sous-titres normaux sont masqués pendant cette réplique.
+   */
+  hook?: boolean;
+  /** effets sonores (fichiers de public/, ex. sfx/whoosh.mp3), calés sur un temps ou un mot */
+  sfx?: { at: TimeRef; src: string; volume?: number }[];
   /** texte de fin à l'écran pendant la dernière seconde et demie (ex. « Partie 2 → ») */
   endText?: string;
   /** retire les figurants fixes du décor (quand un personnage animé les remplace pour parler) */

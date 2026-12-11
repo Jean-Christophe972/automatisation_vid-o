@@ -1,0 +1,8 @@
+{
+  "_aide": "Réglages ElevenLabs de la voix (envoyés dans voice_settings). stability : 0 = très expressif et variable, 1 = monotone. style : 0 = neutre, 1 = très appuyé. speed : 0.7 à 1.2 (1 = normal). similarity_boost : fidélité au timbre. Chaque réplique utilise le profil « normal », sauf la phrase de hook (profil « hook »). Changer une valeur ici régénère les voix concernées au prochain rendu.",
+  "model": "eleven_multilingual_v2",
+  "profiles": {
+    "normal": { "stability": 0.35, "similarity_boost": 0.8, "style": 0.6, "use_speaker_boost": true, "speed": 1.1 },
+    "hook": { "stability": 0.25, "similarity_boost": 0.8, "style": 0.85, "use_speaker_boost": true, "speed": 1.15 }
+  }
+}

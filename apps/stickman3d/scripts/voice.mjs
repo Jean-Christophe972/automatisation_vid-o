@@ -1,10 +1,12 @@
 // Génère une réplique avec ElevenLabs (avec horodatage par caractère) :
-//   node scripts/voice.mjs <id> "<texte>" [--voice ID] [--model ID] [--stability 0.3] [--style 0.6] [--speed 1.05] [--dir sous-dossier]
+//   node scripts/voice.mjs <id> "<texte>" [--profile normal|hook] [--voice ID] [--model ID] [--stability 0.3] [--style 0.6] [--speed 1.05] [--dir sous-dossier]
+// Réglages : config/voice.json (profils « normal » et « hook ») ; les options --stability/--style/--speed les surchargent.
 // → public/voice/<id>.mp3 et public/voice/<id>.json (mots + caractères avec leurs temps).
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadEnv } from "./env.mjs";
+import { voiceConfig, voiceSettings } from "./lib/voiceconfig.mjs";
 
 const argv = process.argv.slice(2);
 const opt = (name, def) => {
@@ -19,15 +21,10 @@ if (!env.ELEVENLABS_API_KEY) { console.error("ELEVENLABS_API_KEY absente du .env
 // parmi 5 essais ; modèle multilingue v2 (plus expressif que Flash). Surchargeable par .env ou --voice / --model.
 export const DEFAULT_VOICE = "3Tp5mYhT9wrfnry9pzvV";
 const voice = opt("voice", env.ELEVENLABS_VOICE_ID || DEFAULT_VOICE);
-const model = opt("model", env.ELEVENLABS_MODEL || "eleven_multilingual_v2");
-// voix vivante de conteur : stabilité basse, style haut (réglables)
-const settings = {
-  stability: Number(opt("stability", env.ELEVENLABS_STABILITY || 0.3)),
-  similarity_boost: 0.8,
-  style: Number(opt("style", env.ELEVENLABS_STYLE || 0.6)),
-  use_speaker_boost: true,
-  speed: Number(opt("speed", env.ELEVENLABS_SPEED || 1.05)),
-};
+const model = opt("model", env.ELEVENLABS_MODEL || voiceConfig().model);
+const profile = opt("profile", "normal");
+const settings = voiceSettings(profile);
+for (const k of ["stability", "style", "speed"]) if (opt(k) !== undefined) settings[k] = Number(opt(k));
 const r = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${voice}/with-timestamps?output_format=mp3_44100_128`, {
   method: "POST",
   headers: { "xi-api-key": env.ELEVENLABS_API_KEY, "content-type": "application/json" },
@@ -51,6 +48,6 @@ const out = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../publi
 mkdirSync(out, { recursive: true });
 writeFileSync(path.join(out, `${id}.mp3`), Buffer.from(data.audio_base64, "base64"));
 const duration = chars.length ? chars[chars.length - 1].t1 : 0;
-writeFileSync(path.join(out, `${id}.json`), JSON.stringify({ text, voice, model, settings, duration, words, chars }, null, 1));
+writeFileSync(path.join(out, `${id}.json`), JSON.stringify({ text, voice, model, profile, settings, duration, words, chars }, null, 1));
 console.log(`ok : ${words.length} mots, ${duration.toFixed(2)} s`);
 console.log(words.map((w) => `${w.w}@${w.t0.toFixed(2)}`).join(" "));

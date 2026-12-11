@@ -9,6 +9,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { voiceSettings } from "./lib/voiceconfig.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const app = path.resolve(here, "..");
@@ -20,8 +21,18 @@ const arg = (n) => {
   const i = process.argv.indexOf(`--${n}`);
   return i > 0 ? process.argv[i + 1] : null;
 };
-const only = arg("only")?.split(",") ?? null;
-const onlyPart = arg("part");
+let only = arg("only")?.split(",") ?? null;
+let onlyPart = arg("part");
+// --hook B : variante d'accroche (fichier de la file, champ « hooks ») ; seule la 1re scène de la partie 1 change,
+// les autres scènes déjà rendues sont réutilisées → renders/stickman3d/<id>_partie1_hookB.mp4
+const hookKey = arg("hook");
+if (hookKey) {
+  const alt = story.hooks?.[hookKey];
+  if (!alt) throw new Error(`accroche « ${hookKey} » absente du champ « hooks » de l'histoire`);
+  story.parts["1"].scenes[0] = alt;
+  only = [alt.id];
+  onlyPart = "1";
+}
 const out = path.join(root, "renders/stickman3d", story.id);
 mkdirSync(path.join(out, "frames"), { recursive: true });
 const ffdir = [app, root].map((d) => path.join(d, "node_modules/@remotion/compositor-darwin-arm64")).find((d) => existsSync(path.join(d, "ffmpeg")));
@@ -52,8 +63,10 @@ for (const [part, spec] of Object.entries(story.parts)) {
     }
     for (const v of sc.voices ?? []) {
       const json = path.join(app, "public/voice", `${v.id}.json`);
-      const same = existsSync(json) && JSON.parse(readFileSync(json, "utf8")).text === v.text;
-      if (!same) execFileSync(process.execPath, [path.join(here, "voice.mjs"), v.id, v.text, ...(v.voice ? ["--voice", v.voice] : [])], { stdio: "inherit" });
+      // régénérée si le texte ou les réglages du profil (config/voice.json) ont changé
+      const old = existsSync(json) ? JSON.parse(readFileSync(json, "utf8")) : null;
+      const same = old && old.text === v.text && JSON.stringify(old.settings) === JSON.stringify(voiceSettings(v.profile ?? "normal"));
+      if (!same) execFileSync(process.execPath, [path.join(here, "voice.mjs"), v.id, v.text, "--profile", v.profile ?? "normal", ...(v.voice ? ["--voice", v.voice] : [])], { stdio: "inherit" });
     }
     console.log(`scène ${sc.id} → rendu`);
     execFileSync("npx", ["remotion", "render", "src/index.ts", "Scenario", mp4, `--props=${props}`, "--gl=angle", "--crf=26", "--log=error"], { cwd: app, stdio: "inherit" });
@@ -64,7 +77,7 @@ for (const [part, spec] of Object.entries(story.parts)) {
   }
   const list = path.join(out, `partie${part}.txt`);
   writeFileSync(list, files.map((f) => `file '${f.replace(/'/g, "'\\''")}'`).join("\n"));
-  const final = path.join(root, "renders/stickman3d", `${story.id}_partie${part}.mp4`);
+  const final = path.join(root, "renders/stickman3d", `${story.id}_partie${part}${hookKey ? `_hook${hookKey}` : ""}.mp4`);
   ff(["-f", "concat", "-safe", "0", "-i", list, "-c", "copy", final]);
   const total = execFileSync(path.join(ffdir, "ffprobe"), ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", final], { env: { ...process.env, DYLD_LIBRARY_PATH: ffdir } }).toString().trim();
   console.log(`partie ${part} → ${path.relative(root, final)} (${parseFloat(total).toFixed(1)} s)`);
