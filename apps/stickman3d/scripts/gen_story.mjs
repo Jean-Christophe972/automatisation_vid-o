@@ -17,7 +17,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadEnv, ROOT } from "./env.mjs";
 import { loadLibrary } from "./lib/library.mjs";
-import { checkStory, normalize, PART_MAX, PART_MIN, VOICE_OF } from "./lib/check.mjs";
+import { checkStory, END_TEXT, normalize, PART_MAX, PART_MIN, VOICE_OF } from "./lib/check.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const app = path.resolve(here, "..");
@@ -90,8 +90,8 @@ const BIBLE = `Tu écris pour le compte TikTok / YouTube Shorts « Et si demain�
 avec un héros récurrent auquel on s'identifie (un stickman ordinaire, un peu fauché). Chaque histoire est un rêve qui tourne au cauchemar,
 avec de l'humour et des situations du quotidien. On peut s'inspirer de concepts connus (roi Midas…), avec notre touche.
 
-Structure obligatoire, 2 parties de 61 à 90 secondes chacune (environ 1 100 à 1 400 caractères de texte parlé par partie) :
-Partie 1 : hook « Et si demain… ? » dans les 2 premières secondes → le rêve et l'euphorie → les premiers problèmes, de plus en plus graves
+Structure obligatoire, 2 parties de 45 à 60 secondes chacune (environ 800 à 1 000 caractères de texte parlé par partie), rythme rapide, aucun passage lent :
+Partie 1 : une phrase choc qui jette direct dans l'enjeu dans les 2 premières secondes → le rêve et l'euphorie → les premiers problèmes, de plus en plus graves
 → un cliffhanger fort (on coupe au pire moment, une décision en suspens).
 Partie 2 : rappel express de la partie 1 (une phrase, 5 s max) → le drama monte → retournement final (surprenant mais logique)
 → question au public pour lancer les commentaires (« Et toi, tu aurais fait quoi ? » ou une variante liée à l'histoire).
@@ -157,8 +157,10 @@ Notes sur le catalogue :
   (un mot avec apostrophe se cite entier : "l'argent"). Les répliques s'enchaînent avec "after" (et "gap").
 
 Règles de mise en scène :
-- Partie 1, première scène : la première réplique commence par « Et si demain… » à "at": 0.15, plan "face" ou "close".
-- Dernière scène de la partie 1 : "endText": "Partie 2 →". Partie 2, première scène : le rappel (une réplique ≤ 5 s).
+- Partie 1, première scène : l'accroche, avec "hook": true. Sa première réplique (à "at": 0.15, 3 à 5 s) jette directement dans
+  l'enjeu, sans mise en place ; elle s'affiche en gros à l'écran. La caméra bouge dès la première image (2e plan en "smooth" ou "fast",
+  autre cadrage, avant 2,5 s) et un "punch" tombe sur le mot choc.
+- Dernière scène de la partie 1 : "endText": "${END_TEXT}". Partie 2, première scène : le rappel (une réplique ≤ 5 s).
 - Dernière scène de la partie 2 : la question au public, regard caméra (look [0, 0]).
 - Changer de cadrage toutes les 2 à 3 s (jamais plus de 4 s sur le même plan) : coupes ("ease": "cut") sur les changements d'idée,
   "punch" sur le mot fort, "with" pour un plan à deux pendant un dialogue, "who" pour cadrer un autre personnage.

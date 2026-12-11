@@ -5,6 +5,7 @@ import { CAST } from "../../src/engine/character/cast";
 import { HOLD_ITEMS, WEAR } from "../../src/engine/character/wear";
 import { DECORS } from "../../src/scenario/decors";
 export { validateScenario } from "../../src/scenario/validate";
+export { resolveTime } from "../../src/scenario/plan";
 
 export const catalog = () => ({
   decors: Object.fromEntries(

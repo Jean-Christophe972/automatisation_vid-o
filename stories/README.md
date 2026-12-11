@@ -37,8 +37,22 @@ Seuls la bibliothèque existante (décors, poses, expressions, personnages, obje
 | `node scripts/queue.mjs next` | chemin de la prochaine histoire à rendre |
 | `node scripts/queue.mjs make [fichier]` | voix ElevenLabs + rendu + assemblage → `renders/stickman3d/<id>_partie1.mp4` et `_partie2.mp4` |
 | `node scripts/queue.mjs mark <id>` | note l'histoire comme rendue (fichier `QUEUE_STATE`) |
-| `node scripts/queue.mjs export <id>` | dossier « prêt à poster » `renders/a_poster/NNN-<id>/` : `partie1.mp4`, `partie2.mp4` et `legende_partieN.txt` (titre, légende, hashtags) |
+| `node scripts/queue.mjs export <id>` | dossier « prêt à poster » `renders/a_poster/NNN-<id>/` : vidéos (`partie1_hookA/B/C.mp4` s'il y a un test d'accroches), `partieN_couverture.png`, `legende_partieN.txt` (titre, légende, hashtags) |
 | `node scripts/queue.mjs archive` | déplace vers `done/` les histoires notées comme rendues |
+
+## Règles de format (vérifiées par `check`)
+
+- 45 à 60 s par partie (estimation 46-59 s), un nouveau plan au moins toutes les 3 s.
+- Partie 1 : 1re scène `"hook": true`. La 1re réplique (3 à 5 s) jette direct dans l'enjeu ; elle s'affiche en gros
+  dès la 1re image, voix au profil « hook » (plus énergique), whoosh à 0 s et impact sur le 1er `punch` (ajoutés automatiquement),
+  caméra en mouvement dès la 1re image. Fin : `endText` « Partie 2 sur mon compte → ».
+- Partie 2 : rappel ≤ 5 s, question au public à la fin.
+- Test d'accroches : champ `hooks` `{ "B": scène, "C": scène }` (la 1re scène de la partie 1 est l'accroche A) →
+  `<id>_partie1_hookA.mp4`, `_hookB`, `_hookC` ; seule la 1re scène est rendue 3 fois.
+- Couverture : champ `cover` `{ "1": { "scene": "p1_08", "at": { "word": "fait", "offset": 0.5 } }, "2": … }`
+  (sinon : la 1re scène avec un zoom sec). Composition Remotion `Cover`.
+- Voix : réglages ElevenLabs dans `config/voice.json` (profils `normal` et `hook`) ; un changement régénère les voix concernées.
+- Photo de profil : composition `Avatar` (`renders/a_poster/profil/`).
 
 ## Source des histoires : `STORY_SOURCE`
 

@@ -10,6 +10,7 @@ import json, os
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../.."))
 MUSIC = {"src": "music/ascenseur.m4a", "volume": 0.06}
+END = "Partie 2 sur mon compte →"
 
 
 def W(word, nth=None, offset=None):
@@ -67,7 +68,8 @@ def H(spot, pose="debout", expression="neutre", **kw):
     return {"spot": spot, "pose": pose, "expression": expression, **kw}
 
 
-def S(id, decor, time, character, voices, actions, camera, effects=(), others=(), tail=0.8, **kw):
+def S(id, decor, time, character, voices, actions, camera, effects=(), others=(), tail=0.4, **kw):
+    """une scène ; hook=True pour l'accroche (1re scène de la partie 1)"""
     sc = {"id": id, "decor": decor, "time": time, "duration": "auto", "tail": tail, "voices": voices,
           "character": character, "actions": actions, "camera": camera}
     if others: sc["others"] = list(others)
@@ -76,11 +78,14 @@ def S(id, decor, time, character, voices, actions, camera, effects=(), others=()
     return sc
 
 
-def save(num, id, title, caption, p1, p2):
+def save(num, id, title, caption, p1, p2, hooks=None, cover=None):
+    """hooks : variantes d'accroche {"B": scène, "C": scène} ; la 1re scène de p1 est l'accroche A"""
     oral = lambda scenes: " ".join(v["text"] for s in scenes for v in s["voices"])
     story = {"id": id, "title": title, "caption": caption, "music": MUSIC,
              "histoire": {"partie1": oral(p1), "partie2": oral(p2)},
              "parts": {"1": {"scenes": p1}, "2": {"scenes": p2}}}
+    if hooks: story["hooks"] = hooks
+    if cover: story["cover"] = cover  # {"1": {"scene": "p1_08", "at": W("mot")}, "2": {...}} : image de couverture
     path = os.path.join(ROOT, "stories/queue", f"{num:03d}-{id}.json")
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w") as f:

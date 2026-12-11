@@ -5,7 +5,7 @@
 //   node scripts/queue.mjs next               chemin de la prochaine histoire à rendre (vide si la file est épuisée)
 //   node scripts/queue.mjs make [fichier]     voix + rendu + assemblage des 2 parties (défaut : la prochaine)
 //   node scripts/queue.mjs mark <id>          note l'histoire comme rendue (fichier d'état, voir QUEUE_STATE)
-//   node scripts/queue.mjs export <id>        dossier « prêt à poster » renders/a_poster/NNN-<id>/ : 2 vidéos + légendes et hashtags
+//   node scripts/queue.mjs export <id>        dossier « prêt à poster » renders/a_poster/NNN-<id>/ : vidéos (et variantes d accroche), couvertures, légendes
 //   node scripts/queue.mjs archive            déplace vers stories/done/ les histoires notées comme rendues (en local, avant un commit)
 //
 // Source des histoires (variable STORY_SOURCE) :
@@ -14,7 +14,7 @@
 //                    qui la dépose dans la file ; la suite de la chaîne est identique.
 // QUEUE_STATE : fichier des histoires déjà rendues (défaut renders/stickman3d/queue_state.json ; sur Railway, un volume).
 import { execFileSync } from "node:child_process";
-import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadEnv, ROOT } from "./env.mjs";
@@ -35,7 +35,7 @@ const state = () => (existsSync(STATE) ? read(STATE) : { rendered: [] });
 const rendered = () => new Set(state().rendered.map((r) => r.id));
 
 /** le vérificateur travaille sur { partie1: {scenes}, partie2: {scenes} } */
-const asParts = (s) => ({ partie1: s.parts?.["1"], partie2: s.parts?.["2"] });
+const asParts = (s) => ({ partie1: s.parts?.["1"], partie2: s.parts?.["2"], ...(s.hooks ? { hooks: s.hooks } : {}) });
 
 /** contrôles propres au fichier de file (en plus des règles de l'histoire et du moteur) */
 const checkFile = (s, file) => {
@@ -64,8 +64,9 @@ const check = async (files) => {
     const errors = [...checkFile(s, file), ...r.errors];
     // champs mécaniques complétés (voix, ids préfixés, durée auto) : le fichier devient prêt à rendre
     s.parts = { 1: parts.partie1, 2: parts.partie2 };
+    if (parts.hooks) s.hooks = parts.hooks;
     writeFileSync(file, `${JSON.stringify(s, null, 1)}\n`);
-    const est = `partie 1 ~${r.estimate.partie1?.toFixed(0)} s, partie 2 ~${r.estimate.partie2?.toFixed(0)} s`;
+    const est = Object.entries(r.estimate).map(([k, v]) => `${k.replace("partie", "partie ").replace("_hook", " hook ")} ~${v.toFixed(0)} s`).join(", ");
     console.log(`${errors.length ? "✗" : "✓"} ${path.basename(file)} (${est})`);
     errors.forEach((e) => console.log(`   - ${e}`));
     if (errors.length) bad++;
@@ -98,6 +99,13 @@ if (cmd === "check") {
   }
   if (await check([file])) process.exit(1);
   execFileSync(process.execPath, [path.join(here, "make_story.mjs"), file], { stdio: "inherit", cwd: app });
+  // variantes d'accroche : la partie 1 par défaut est l'accroche A ; B, C… ne re-rendent que leur 1re scène
+  const s = read(file);
+  if (s.hooks) {
+    const out = path.join(ROOT, "renders/stickman3d");
+    copyFileSync(path.join(out, `${s.id}_partie1.mp4`), path.join(out, `${s.id}_partie1_hookA.mp4`));
+    for (const key of Object.keys(s.hooks)) execFileSync(process.execPath, [path.join(here, "make_story.mjs"), file, "--hook", key], { stdio: "inherit", cwd: app });
+  }
 } else if (cmd === "mark") {
   const st = state();
   if (!st.rendered.some((r) => r.id === rest[0])) st.rendered.push({ id: rest[0], at: new Date().toISOString() });
@@ -122,8 +130,26 @@ if (cmd === "check") {
     if (!existsSync(mp4)) throw new Error(`vidéo absente : ${path.relative(ROOT, mp4)} (lancer « queue.mjs make » d'abord)`);
     copyFileSync(mp4, path.join(out, `partie${n}.mp4`));
     writeFileSync(path.join(out, `legende_partie${n}.txt`), `${legende[n]}\n`);
+    // couverture : scène choisie (champ « cover ») ou, par défaut, la 1re scène avec un zoom sec, au moment du zoom
+    const scenes = s.parts[n].scenes;
+    const pick = s.cover?.[n] ?? (() => {
+      const sc = (n === 1 ? scenes : scenes.slice(1)).find((x) => (x.effects ?? []).some((e) => e.type === "punch")) ?? scenes[0];
+      const punch = (sc.effects ?? []).find((e) => e.type === "punch");
+      return { scene: sc.id, at: punch ? (typeof punch.at === "number" ? punch.at + 0.5 : { ...punch.at, offset: (punch.at.offset ?? 0) + 0.5 }) : 1 };
+    })();
+    const scene = scenes.find((x) => x.id === pick.scene) ?? scenes[0];
+    const props = path.join(ROOT, "renders/stickman3d", s.id, `cover${n}.props.json`);
+    writeFileSync(props, JSON.stringify({ scene, at: pick.at, title: s.title, part: n }));
+    execFileSync("npx", ["remotion", "still", "src/index.ts", "Cover", path.join(out, `partie${n}_couverture.png`), `--props=${props}`, "--gl=angle", "--log=error"], { cwd: app, stdio: "inherit" });
   }
-  console.log(`prêt à poster : ${path.relative(ROOT, out)}/ (partie1.mp4, partie2.mp4 et leurs légendes)`);
+  // variantes d'accroche de la partie 1 (test A/B/C)
+  for (const key of ["A", ...Object.keys(s.hooks ?? {})]) {
+    const mp4 = path.join(ROOT, "renders/stickman3d", `${s.id}_partie1_hook${key}.mp4`);
+    if (s.hooks && existsSync(mp4)) copyFileSync(mp4, path.join(out, `partie1_hook${key}.mp4`));
+  }
+  // avec un test d'accroches, partie1.mp4 ferait doublon avec partie1_hookA.mp4
+  if (s.hooks && existsSync(path.join(out, "partie1_hookA.mp4"))) rmSync(path.join(out, "partie1.mp4"), { force: true });
+  console.log(`prêt à poster : ${path.relative(ROOT, out)}/ (vidéos, couvertures, légendes)`);
 } else if (cmd === "archive") {
   const done = rendered();
   mkdirSync(DONE, { recursive: true });
