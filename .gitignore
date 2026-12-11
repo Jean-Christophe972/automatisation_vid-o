@@ -30,3 +30,4 @@ tmp/
 build/
 *.tsbuildinfo
 reference/
+apps/stickman3d/scripts/.build/

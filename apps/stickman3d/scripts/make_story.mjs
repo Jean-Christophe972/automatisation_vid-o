@@ -1,6 +1,7 @@
 // Fabrique une histoire complète à partir de ses scènes (un scenario.json par scène) :
 //   node scripts/make_story.mjs stories/<id>/story.json [--only p1_03,p2_01] [--part 1]
 // story.json : { "id": "loto", "parts": { "1": ["p1_01.json", …], "2": [ … ] } } (chemins relatifs au dossier)
+//   ou, pour une histoire générée : { "parts": { "1": "partie1.json", "2": "partie2.json" } } où chaque fichier vaut { "scenes": [scenario, …] }
 // Pour chaque scène : voix manquantes (ElevenLabs), rendu compressé, une image clé au milieu.
 // Puis chaque partie est assemblée → renders/stickman3d/<id>_partie<N>.mp4
 import { execFileSync } from "node:child_process";
@@ -27,22 +28,18 @@ const ff = (args) => execFileSync(path.join(ffdir, "ffmpeg"), ["-loglevel", "err
 
 const probe = (f) => parseFloat(execFileSync(path.join(ffdir, "ffprobe"), ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f], { env: { ...process.env, DYLD_LIBRARY_PATH: ffdir } }).toString());
 
-for (const [part, scenes] of Object.entries(story.parts)) {
+for (const [part, spec] of Object.entries(story.parts)) {
   if (onlyPart && onlyPart !== part) continue;
+  // une scène = un objet scenario (lu depuis son fichier, ou directement dans le fichier de la partie)
+  const scenes = typeof spec === "string" ? JSON.parse(readFileSync(path.join(dir, spec), "utf8")).scenes : spec.map((rel) => JSON.parse(readFileSync(path.join(dir, rel), "utf8")));
   const files = [];
   // la musique continue d'une scène à l'autre : chaque scène reprend là où la précédente s'est arrêtée
   let musicAt = 0;
-  for (const rel of scenes) {
-    const scPath = path.join(dir, rel);
-    const sc = JSON.parse(readFileSync(scPath, "utf8"));
+  for (const [k, sc] of scenes.entries()) {
     const mp4 = path.join(out, `${sc.id}.mp4`);
     files.push(mp4);
-    const k = scenes.indexOf(rel);
-    let props = scPath;
-    if (story.music) {
-      props = path.join(out, `${sc.id}.props.json`);
-      writeFileSync(props, JSON.stringify({ ...sc, music: { ...story.music, start: musicAt, fadeIn: k === 0, fadeOut: k === scenes.length - 1 } }));
-    }
+    const props = path.join(out, `${sc.id}.props.json`);
+    writeFileSync(props, JSON.stringify(story.music ? { ...sc, music: { ...story.music, start: musicAt, fadeIn: k === 0, fadeOut: k === scenes.length - 1 } } : sc));
     if (only && !only.includes(sc.id) && existsSync(mp4)) {
       musicAt += probe(mp4);
       continue;
