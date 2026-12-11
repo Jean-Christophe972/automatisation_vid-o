@@ -2,6 +2,7 @@
 //   node scripts/make_story.mjs stories/<id>/story.json [--only p1_03,p2_01] [--part 1]
 // story.json : { "id": "loto", "parts": { "1": ["p1_01.json", …], "2": [ … ] } } (chemins relatifs au dossier)
 //   ou, pour une histoire générée : { "parts": { "1": "partie1.json", "2": "partie2.json" } } où chaque fichier vaut { "scenes": [scenario, …] }
+//   ou un fichier de la file stories/queue/ : { "id", "parts": { "1": { "scenes": [ … ] }, "2": { … } } }
 // Pour chaque scène : voix manquantes (ElevenLabs), rendu compressé, une image clé au milieu.
 // Puis chaque partie est assemblée → renders/stickman3d/<id>_partie<N>.mp4
 import { execFileSync } from "node:child_process";
@@ -31,7 +32,12 @@ const probe = (f) => parseFloat(execFileSync(path.join(ffdir, "ffprobe"), ["-v",
 for (const [part, spec] of Object.entries(story.parts)) {
   if (onlyPart && onlyPart !== part) continue;
   // une scène = un objet scenario (lu depuis son fichier, ou directement dans le fichier de la partie)
-  const scenes = typeof spec === "string" ? JSON.parse(readFileSync(path.join(dir, spec), "utf8")).scenes : spec.map((rel) => JSON.parse(readFileSync(path.join(dir, rel), "utf8")));
+  const scenes =
+    typeof spec === "string"
+      ? JSON.parse(readFileSync(path.join(dir, spec), "utf8")).scenes
+      : Array.isArray(spec)
+        ? spec.map((rel) => JSON.parse(readFileSync(path.join(dir, rel), "utf8")))
+        : spec.scenes; // fichier de la file (stories/queue/) : scènes directement dans l'histoire
   const files = [];
   // la musique continue d'une scène à l'autre : chaque scène reprend là où la précédente s'est arrêtée
   let musicAt = 0;

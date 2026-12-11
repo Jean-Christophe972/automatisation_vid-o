@@ -1,12 +1,14 @@
 // Générateur d'histoires « Et si demain… » : Claude écrit l'histoire puis la met en scène avec la bibliothèque existante.
-//   node scripts/gen_story.mjs [--sujet "tu pouvais lire dans les pensées"] [--make]
+//   STORY_SOURCE=api node scripts/gen_story.mjs [--sujet "tu pouvais lire dans les pensées"] [--make]
+// DÉSACTIVÉ par défaut (STORY_SOURCE=queue) : les histoires sont écrites à l'avance dans stories/queue/ (voir scripts/queue.mjs).
+// Avec STORY_SOURCE=api, l'histoire générée est déposée dans la file, au même format, et la suite de la chaîne ne change pas.
 // 1) Scénariste : 5 pitchs notés (hook, potentiel de drama), choix du meilleur, histoire orale en 2 parties
 //    (cliffhanger, rappel ≤ 5 s, retournement, question au public) → stories/<slug>/histoire.json
 // 2) Réalisateur : découpage en scènes au format scenario.json (catalogue lu dans le code du moteur)
-//    → stories/<slug>/partie1.json et partie2.json ({ scenes: [scenario, …] }) + story.json
+//    → stories/queue/<NNN>-<id>.json (format de la file, stories/README.md) ; brouillons dans renders/stickman3d/gen/<id>/
 // 3) Vérification sans dépense (validateur du moteur + règles de structure + durée estimée) ; en cas d'erreur,
 //    les messages sont renvoyés à Claude, qui corrige (3 tours max). Aucune retouche manuelle.
-// 4) --make : enchaîne voix + rendu + assemblage (scripts/make_story.mjs).
+// 4) --make : enchaîne voix + rendu + assemblage (scripts/queue.mjs make).
 // Modèle : LLM_MODEL dans .env (défaut claude-opus-5-5). Clé : ANTHROPIC_API_KEY dans .env.
 import Anthropic from "@anthropic-ai/sdk";
 import { execFileSync } from "node:child_process";
@@ -24,6 +26,10 @@ const arg = (n) => {
   return i > 0 ? process.argv[i + 1] : null;
 };
 const env = loadEnv();
+if ((process.env.STORY_SOURCE || env.STORY_SOURCE || "queue").toLowerCase() !== "api") {
+  console.error("Génération par API désactivée (STORY_SOURCE=queue) : les histoires viennent de stories/queue/. Mettre STORY_SOURCE=api pour l'activer.");
+  process.exit(4);
+}
 const apiKey = process.env.ANTHROPIC_API_KEY || env.ANTHROPIC_API_KEY;
 if (!apiKey) {
   console.error("ANTHROPIC_API_KEY absente : l'ajouter au .env à la racine du repo (jamais dans le code).");
@@ -70,8 +76,13 @@ const jsonOf = (text) => {
 
 // ---------- contexte commun ----------
 const loto = (f) => JSON.stringify(JSON.parse(readFileSync(path.join(app, "stories/loto", f), "utf8")));
-const done = readdirSync(path.join(app, "stories")).filter((d) => existsSync(path.join(app, "stories", d, "story.json")));
-const titles = done.map((d) => JSON.parse(readFileSync(path.join(app, "stories", d, "story.json"), "utf8")).title).filter(Boolean);
+const QUEUE = path.join(ROOT, "stories/queue");
+const jsons = (d) => (existsSync(d) ? readdirSync(d).filter((f) => f.endsWith(".json")).map((f) => path.join(d, f)) : []);
+const titles = [
+  ...readdirSync(path.join(app, "stories")).map((d) => path.join(app, "stories", d, "story.json")).filter(existsSync),
+  ...jsons(QUEUE),
+  ...jsons(path.join(ROOT, "stories/done")),
+].map((f) => JSON.parse(readFileSync(f, "utf8")).title).filter(Boolean);
 const speakers = Object.keys(VOICE_OF).filter((c) => c !== "heros");
 const usable = Object.fromEntries(Object.entries(cat.decors).filter(([k]) => k !== "voiture"));
 
@@ -108,13 +119,15 @@ Chaque scène se passe dans UN décor (avec day ou night) et dure 3 à 8 seconde
 Réponds par un seul bloc \`\`\`json avec cette forme :
 { "pitchs": [{ "titre": "...", "hook": 0, "drama": 0 }],
   "slug": "identifiant-court-sans-accents", "titre": "Et si demain… ?",
+  "caption": "texte de publication court, avec une question au public et 3 à 5 hashtags",
   "partie1": [{ "decor": "...", "time": "day|night", "personnages": ["ami", ...], "action": "ce qu'on voit",
                 "repliques": [{ "qui": "narrateur|main|<personnage>", "texte": "..." }] }],
   "partie2": [ ...même forme... ] }`;
 const w = await ask(BIBLE, [{ role: "user", content: writerMsg }], "Scénariste");
 const histoire = jsonOf(textOf(w));
-const slug = (histoire.slug || "histoire").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "").slice(0, 24);
-const dir = path.join(app, "stories", slug);
+const id = (histoire.slug || "histoire").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 24);
+const slug = id.replace(/-/g, "_"); // préfixe des ids de réplique (comme scripts/queue.mjs)
+const dir = path.join(ROOT, "renders/stickman3d/gen", id);
 mkdirSync(dir, { recursive: true });
 writeFileSync(path.join(dir, "histoire.json"), JSON.stringify(histoire, null, 1));
 console.log(`→ « ${histoire.titre} » (${slug})`);
@@ -192,14 +205,25 @@ for (let round = 1; round <= 4; round++) {
   });
 }
 
-writeFileSync(path.join(dir, "partie1.json"), JSON.stringify(story.partie1, null, 1));
-writeFileSync(path.join(dir, "partie2.json"), JSON.stringify(story.partie2, null, 1));
-writeFileSync(path.join(dir, "story.json"), JSON.stringify({ id: slug, title: histoire.titre, parts: { 1: "partie1.json", 2: "partie2.json" }, music: { src: "music/ascenseur.m4a", volume: 0.06 } }, null, 1));
+const oral = (scenes) => (scenes ?? []).flatMap((s) => (s.repliques ?? []).map((r) => r.texte)).join(" ");
+const entry = {
+  id,
+  title: histoire.titre,
+  caption: histoire.caption ?? `${histoire.titre} Et toi, tu aurais fait quoi ? #etsidemain #histoire`,
+  music: { src: "music/ascenseur.m4a", volume: 0.06 },
+  histoire: { partie1: oral(histoire.partie1), partie2: oral(histoire.partie2) },
+  parts: { 1: story.partie1, 2: story.partie2 },
+};
+writeFileSync(path.join(dir, "story.json"), JSON.stringify(entry, null, 1));
 const cost = ((usage.in + usage.cacheW * 1.25 + usage.cacheR * 0.1) * PRICE[0] + usage.out * PRICE[1]) / 1e6;
 console.log(`coût LLM (${MODEL}) : ~${cost.toFixed(2)} $ (${usage.in + usage.cacheR + usage.cacheW} jetons lus, ${usage.out} écrits)`);
 if (result.errors.length) {
-  console.error(`Histoire écrite dans ${path.relative(ROOT, dir)} mais encore ${result.errors.length} erreur(s) : pas de rendu.`);
+  console.error(`Brouillon dans ${path.relative(ROOT, dir)} mais encore ${result.errors.length} erreur(s) : pas déposé dans la file.`);
   process.exit(2);
 }
-console.log(`Histoire prête : ${path.relative(ROOT, dir)}/`);
-if (process.argv.includes("--make")) execFileSync(process.execPath, [path.join(here, "make_story.mjs"), path.join(dir, "story.json")], { stdio: "inherit", cwd: app });
+mkdirSync(QUEUE, { recursive: true });
+const num = Math.max(0, ...[...jsons(QUEUE), ...jsons(path.join(ROOT, "stories/done"))].map((f) => parseInt(path.basename(f)) || 0)) + 1;
+const file = path.join(QUEUE, `${String(num).padStart(3, "0")}-${id}.json`);
+writeFileSync(file, `${JSON.stringify(entry, null, 1)}\n`);
+console.log(`Histoire déposée dans la file : ${path.relative(ROOT, file)}`);
+if (process.argv.includes("--make")) execFileSync(process.execPath, [path.join(here, "queue.mjs"), "make", file], { stdio: "inherit", cwd: app });
