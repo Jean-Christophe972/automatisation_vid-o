@@ -5,6 +5,7 @@
 //   node scripts/queue.mjs next               chemin de la prochaine histoire à rendre (vide si la file est épuisée)
 //   node scripts/queue.mjs make [fichier]     voix + rendu + assemblage des 2 parties (défaut : la prochaine)
 //   node scripts/queue.mjs mark <id>          note l'histoire comme rendue (fichier d'état, voir QUEUE_STATE)
+//   node scripts/queue.mjs export <id>        dossier « prêt à poster » renders/a_poster/NNN-<id>/ : 2 vidéos + légendes et hashtags
 //   node scripts/queue.mjs archive            déplace vers stories/done/ les histoires notées comme rendues (en local, avant un commit)
 //
 // Source des histoires (variable STORY_SOURCE) :
@@ -13,7 +14,7 @@
 //                    qui la dépose dans la file ; la suite de la chaîne est identique.
 // QUEUE_STATE : fichier des histoires déjà rendues (défaut renders/stickman3d/queue_state.json ; sur Railway, un volume).
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadEnv, ROOT } from "./env.mjs";
@@ -103,6 +104,26 @@ if (cmd === "check") {
   mkdirSync(path.dirname(STATE), { recursive: true });
   writeFileSync(STATE, JSON.stringify(st, null, 1));
   console.log(`« ${rest[0]} » notée comme rendue (${path.relative(ROOT, STATE)}).`);
+} else if (cmd === "export") {
+  // dossier « prêt à poster » (publication manuelle en attendant l'API TikTok) : les 2 vidéos + leur légende
+  const file = queued().find((f) => read(f).id === rest[0]) ?? [...(existsSync(DONE) ? readdirSync(DONE) : [])].map((f) => path.join(DONE, f)).find((f) => read(f).id === rest[0]);
+  if (!file) throw new Error(`histoire « ${rest[0]} » introuvable dans stories/queue/ ni stories/done/`);
+  const s = read(file);
+  const out = path.join(ROOT, "renders/a_poster", path.basename(file, ".json"));
+  mkdirSync(out, { recursive: true });
+  const tags = (s.caption.match(/#[\p{L}\p{N}_]+/gu) ?? []).join(" ");
+  const text = s.caption.replace(/#[\p{L}\p{N}_]+/gu, "").trim();
+  const legende = {
+    1: `${s.title} (partie 1/2)\nLa suite dans la partie 2, sur mon profil 👉\n\n${tags} #partie1`,
+    2: `${s.title} (partie 2/2)\n${text}\n\n${tags} #partie2`,
+  };
+  for (const n of [1, 2]) {
+    const mp4 = path.join(ROOT, "renders/stickman3d", `${s.id}_partie${n}.mp4`);
+    if (!existsSync(mp4)) throw new Error(`vidéo absente : ${path.relative(ROOT, mp4)} (lancer « queue.mjs make » d'abord)`);
+    copyFileSync(mp4, path.join(out, `partie${n}.mp4`));
+    writeFileSync(path.join(out, `legende_partie${n}.txt`), `${legende[n]}\n`);
+  }
+  console.log(`prêt à poster : ${path.relative(ROOT, out)}/ (partie1.mp4, partie2.mp4 et leurs légendes)`);
 } else if (cmd === "archive") {
   const done = rendered();
   mkdirSync(DONE, { recursive: true });

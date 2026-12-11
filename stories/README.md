@@ -37,6 +37,7 @@ Seuls la bibliothèque existante (décors, poses, expressions, personnages, obje
 | `node scripts/queue.mjs next` | chemin de la prochaine histoire à rendre |
 | `node scripts/queue.mjs make [fichier]` | voix ElevenLabs + rendu + assemblage → `renders/stickman3d/<id>_partie1.mp4` et `_partie2.mp4` |
 | `node scripts/queue.mjs mark <id>` | note l'histoire comme rendue (fichier `QUEUE_STATE`) |
+| `node scripts/queue.mjs export <id>` | dossier « prêt à poster » `renders/a_poster/NNN-<id>/` : `partie1.mp4`, `partie2.mp4` et `legende_partieN.txt` (titre, légende, hashtags) |
 | `node scripts/queue.mjs archive` | déplace vers `done/` les histoires notées comme rendues |
 
 ## Source des histoires : `STORY_SOURCE`
