@@ -108,5 +108,10 @@ export const validateScenario = (sc: Scenario, voices: Record<string, VoiceData>
     if (!EFFECTS.includes(e.type)) errors.push(`effects[${i}] : type = ${EFFECTS.join(" | ")}.`);
     time(e.at, `effects[${i}]`);
   });
+  (sc.sfx ?? []).forEach((s, i) => {
+    if (!/^sfx\/[\w-]+\.(mp3|wav|m4a)$/.test(s.src ?? "")) errors.push(`sfx[${i}] : src = un fichier de public/sfx/ (ex. sfx/whoosh.mp3).`);
+    time(s.at, `sfx[${i}]`);
+  });
+  if (sc.hook && !(sc.voices ?? []).length) errors.push("hook : la scène d'accroche doit avoir une réplique.");
   return { errors, warnings };
 };

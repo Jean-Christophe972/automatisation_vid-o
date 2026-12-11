@@ -2,12 +2,13 @@ import { ThreeCanvas } from "@remotion/three";
 import React, { useMemo } from "react";
 import { AbsoluteFill, Audio, CalculateMetadataFunction, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { Captions } from "../engine/captions/Captions";
+import { HookTitle } from "../engine/captions/HookTitle";
 import { CameraRig } from "../engine/camera/CameraRig";
 import { VoiceData } from "../engine/character/anim";
 import { Character3D } from "../engine/character/Character3D";
 import { FinishPass } from "../engine/finish/FinishPass";
 import { SetView } from "../engine/scenes/SetView";
-import { cameraAt, characterAt, flashAt, FPS, resolveScenario } from "../scenario/plan";
+import { cameraAt, characterAt, flashAt, FPS, resolveScenario, resolveTime } from "../scenario/plan";
 import { drawEffects, EffectsOverlay } from "../engine/effects/Overlay";
 import { characterOrder } from "../scenario/decors";
 import { CAST } from "../engine/character/cast";
@@ -26,9 +27,12 @@ const EndText: React.FC<{ text: string; frame: number; total: number }> = ({ tex
     <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: "center", paddingBottom: 380 }}>
       <div
         style={{
+          maxWidth: 960,
+          textAlign: "center",
+          lineHeight: 1.05,
           fontFamily: "'Avenir Next', 'Futura', 'Arial Black', sans-serif",
           fontWeight: 900,
-          fontSize: 124,
+          fontSize: text.length > 14 ? 104 : 124,
           color: "#ffe21a",
           WebkitTextStroke: "16px #1b0e0a",
           paintOrder: "stroke fill",
@@ -43,7 +47,7 @@ const EndText: React.FC<{ text: string; frame: number; total: number }> = ({ tex
   );
 };
 
-export type ScenarioProps = Scenario & { _voices?: Record<string, VoiceData>; finish?: boolean } & Record<string, unknown>;
+export type ScenarioProps = Scenario & { _voices?: Record<string, VoiceData>; finish?: boolean; _frame?: number } & Record<string, unknown>;
 
 /** Charge les voix, vérifie le scénario (erreur claire avant tout rendu) et fixe la durée. */
 export const calculateScenarioMetadata: CalculateMetadataFunction<ScenarioProps> = async ({ props }) => {
@@ -73,7 +77,9 @@ export const calculateScenarioMetadata: CalculateMetadataFunction<ScenarioProps>
 
 /** Composition générique : toute vidéo du compte A est un scenario.json rendu par ce composant. */
 export const ScenarioVideo: React.FC<ScenarioProps> = (props) => {
-  const frame = useCurrentFrame();
+  // _frame : image imposée (couverture : une image fixe tirée de la scène)
+  const current = useCurrentFrame();
+  const frame = props._frame ?? current;
   const { width, height } = useVideoConfig();
   const R = useMemo(() => resolveScenario(props, props._voices ?? {}), [props]);
   const t = frame / FPS;
@@ -159,8 +165,21 @@ export const ScenarioVideo: React.FC<ScenarioProps> = (props) => {
           <Audio src={staticFile(`voice/${v.id}.mp3`)} volume={v.volume} />
         </Sequence>
       ))}
+      {(props.sfx ?? []).map((s, i) => (
+        <Sequence key={`sfx${i}`} from={Math.max(0, Math.round(resolveTime(s.at, R.sc, props._voices ?? {}) * FPS))}>
+          <Audio src={staticFile(s.src)} volume={s.volume ?? 0.8} />
+        </Sequence>
+      ))}
       <EffectsOverlay svg={fxSvg} />
-      {props.captions?.hide ? null : R.voices.map((v) => {
+      {props.hook && R.voices[0] ? (
+        <HookTitle
+          words={R.voices[0].words}
+          start={Math.round(R.voices[0].at * FPS)}
+          end={Math.round((R.voices[1]?.at ?? R.voices[0].at + R.voices[0].data.duration + 0.4) * FPS)}
+        />
+      ) : null}
+      {props.captions?.hide ? null : R.voices.map((v, k) => {
+        if (props.hook && k === 0) return null; // la phrase d'accroche est déjà affichée en gros
         // la ligne s'efface quand la réplique suivante commence
         const next = Math.min(...R.voices.filter((o) => o.at > v.at).map((o) => o.at));
         return <Captions key={v.id} words={v.words} start={Math.round(v.at * FPS)} end={Number.isFinite(next) ? Math.round(next * FPS) : undefined} y={props.captions?.y ?? 300} />;

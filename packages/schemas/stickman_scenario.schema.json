@@ -171,6 +171,10 @@
           "voice": {
             "type": "string",
             "description": "identifiant de voix ElevenLabs (défaut : Hugo)"
+          },
+          "profile": {
+            "type": "string",
+            "description": "réglages de voix de config/voice.json : normal (défaut) ou hook"
           }
         }
       }
@@ -427,6 +431,36 @@
           },
           "mirror": {
             "type": "boolean"
+          }
+        }
+      }
+    },
+    "hook": {
+      "type": "boolean",
+      "description": "scène d'accroche : la 1re réplique s'affiche en très gros dès la 1re image, mot prononcé en jaune"
+    },
+    "sfx": {
+      "type": "array",
+      "description": "effets sonores (public/sfx/)",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "at",
+          "src"
+        ],
+        "properties": {
+          "at": {
+            "$ref": "#/$defs/time"
+          },
+          "src": {
+            "type": "string",
+            "pattern": "^sfx/[\\w-]+\\.(mp3|wav|m4a)$"
+          },
+          "volume": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 2
           }
         }
       }
