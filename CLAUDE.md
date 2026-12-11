@@ -2,7 +2,7 @@
 
 ## Objectif
 Comptes TikTok + YouTube Shorts à thème, production automatisée, validation humaine en 1 clic sur Telegram.
-- Compte A « stories » (PRIORITÉ) : histoires « Et si demain… » en 2 parties d'environ 1 min (61-90 s chacune).
+- Compte A « stories » (PRIORITÉ) : histoires « Et si demain… » en 2 parties de 45-60 s chacune (décision du 11/12 : 75 s → 8,6 s de visionnage moyen).
 - Compte B « clips » : clips gaming (GTA 6, Call of Duty…) de campagnes Whop/Vyro AUTORISÉES uniquement. Après le compte A.
 Volume cible : 2 à 3 histoires par jour, en montant progressivement.
 On veut se démarquer des contenus faits vite : niche claire, personnage récurrent, communauté fidèle.
@@ -25,7 +25,9 @@ On veut se démarquer des contenus faits vite : niche claire, personnage récurr
 - On peut s'inspirer de concepts connus (roi Midas…), avec notre touche : humour, situations du quotidien.
 
 ### Structure d'une histoire
-Partie 1 : hook « Et si demain… ? » dans les 2 premières secondes → le rêve et l'euphorie → premiers problèmes, de plus en plus graves → cliffhanger fort, texte final « Partie 2 → ».
+Partie 1 : hook « Et si demain… ? » dans les 2 premières secondes → le rêve et l'euphorie → premiers problèmes, de plus en plus graves → cliffhanger fort, texte final « Partie 2 sur mon compte → ».
+Accroche : la 1re phrase jette direct dans l'enjeu (voix profil « hook », whoosh + impact, caméra qui bouge dès la 1re image),
+sous-titres normaux (quelques mots à la fois, pas de gros bloc de texte). Chaque histoire est testée avec 3 accroches (A/B/C).
 Partie 2 : rappel express de la partie 1 (5 s max) → le drama monte → retournement final → question au public (« Toi, tu aurais fait quoi ? »).
 
 ### Direction artistique (VERROUILLÉE le 01/12, remplace le style A, le rig v0.6 et les illustrations Flux v0.7)
@@ -63,7 +65,7 @@ Partie 2 : rappel express de la partie 1 (5 s max) → le drama monte → retour
 
 ## Pipeline du compte A
 sujet → histoire orale complète en 2 parties (validée) → découpage en plans mot pour mot (poses, expressions, décor de la bibliothèque, bulles)
-→ storyboard validé par packages/schemas → voix d'un bloc par partie, débit ajusté pour 61-90 s, coupes calées sur les pauses
+→ storyboard validé par packages/schemas → voix d'un bloc par partie, débit ajusté pour 45-60 s, coupes calées sur les pauses
 → rendu Remotion → contrôle qualité profil « story » (format, durée, son, images noires, silences, image figée) → validation Telegram → publication.
 Historique : v0.3 rendu Pillow (render.py), v0.4 décors fal, v0.5 dessin animé « style C » animé par LTX-2.3 (cartoon.py).
 Le rendu Remotion remplace l'animation IA et l'assemblage Pillow ; l'ancien chemin reste derrière un réglage jusqu'à validation, puis est supprimé.
