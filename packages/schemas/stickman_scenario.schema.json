@@ -437,7 +437,7 @@
     },
     "hook": {
       "type": "boolean",
-      "description": "scène d'accroche : la 1re réplique s'affiche en très gros dès la 1re image, mot prononcé en jaune"
+      "description": "scène d'accroche : voix énergique (profil hook), whoosh et impact, caméra en mouvement dès la 1re image"
     },
     "sfx": {
       "type": "array",

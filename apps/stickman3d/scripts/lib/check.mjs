@@ -75,7 +75,7 @@ export const normalize = (story, slug) => {
   return story;
 };
 
-/** l'accroche : phrase choc dès 0,15 s, en gros à l'écran, mouvement de caméra dès la 1re image, zoom sec sur le mot choc */
+/** l'accroche : phrase choc dès 0,15 s, sous-titrée comme le reste, mouvement de caméra dès la 1re image, zoom sec sur le mot choc */
 const checkHook = (sc, where, lines, voices, lib, errors) => {
   const first = lines[0];
   if (!first || first.at > 0.2) errors.push(`${where} : accroche : la première réplique doit démarrer à 0,15 s au plus tard.`);

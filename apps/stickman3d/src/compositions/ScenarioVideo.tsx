@@ -2,7 +2,6 @@ import { ThreeCanvas } from "@remotion/three";
 import React, { useMemo } from "react";
 import { AbsoluteFill, Audio, CalculateMetadataFunction, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { Captions } from "../engine/captions/Captions";
-import { HookTitle } from "../engine/captions/HookTitle";
 import { CameraRig } from "../engine/camera/CameraRig";
 import { VoiceData } from "../engine/character/anim";
 import { Character3D } from "../engine/character/Character3D";
@@ -171,15 +170,7 @@ export const ScenarioVideo: React.FC<ScenarioProps> = (props) => {
         </Sequence>
       ))}
       <EffectsOverlay svg={fxSvg} />
-      {props.hook && R.voices[0] ? (
-        <HookTitle
-          words={R.voices[0].words}
-          start={Math.round(R.voices[0].at * FPS)}
-          end={Math.round((R.voices[1]?.at ?? R.voices[0].at + R.voices[0].data.duration + 0.4) * FPS)}
-        />
-      ) : null}
       {props.captions?.hide ? null : R.voices.map((v, k) => {
-        if (props.hook && k === 0) return null; // la phrase d'accroche est déjà affichée en gros
         // la ligne s'efface quand la réplique suivante commence
         const next = Math.min(...R.voices.filter((o) => o.at > v.at).map((o) => o.at));
         return <Captions key={v.id} words={v.words} start={Math.round(v.at * FPS)} end={Number.isFinite(next) ? Math.round(next * FPS) : undefined} y={props.captions?.y ?? 300} />;

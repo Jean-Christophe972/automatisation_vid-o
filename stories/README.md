@@ -43,8 +43,8 @@ Seuls la bibliothèque existante (décors, poses, expressions, personnages, obje
 ## Règles de format (vérifiées par `check`)
 
 - 45 à 60 s par partie (estimation 46-59 s), un nouveau plan au moins toutes les 3 s.
-- Partie 1 : 1re scène `"hook": true`. La 1re réplique (3 à 5 s) jette direct dans l'enjeu ; elle s'affiche en gros
-  dès la 1re image, voix au profil « hook » (plus énergique), whoosh à 0 s et impact sur le 1er `punch` (ajoutés automatiquement),
+- Partie 1 : 1re scène `"hook": true`. La 1re réplique (3 à 5 s) jette direct dans l'enjeu ; sous-titres normaux
+  (quelques mots à la fois) dès la 1re image, voix au profil « hook » (plus énergique), whoosh à 0 s et impact sur le 1er `punch` (ajoutés automatiquement),
   caméra en mouvement dès la 1re image. Fin : `endText` « Partie 2 sur mon compte → ».
 - Partie 2 : rappel ≤ 5 s, question au public à la fin.
 - Test d'accroches : champ `hooks` `{ "B": scène, "C": scène }` (la 1re scène de la partie 1 est l'accroche A) →

@@ -158,7 +158,7 @@ Notes sur le catalogue :
 
 Règles de mise en scène :
 - Partie 1, première scène : l'accroche, avec "hook": true. Sa première réplique (à "at": 0.15, 3 à 5 s) jette directement dans
-  l'enjeu, sans mise en place ; elle s'affiche en gros à l'écran. La caméra bouge dès la première image (2e plan en "smooth" ou "fast",
+  l'enjeu, sans mise en place ; sous-titrée comme le reste. La caméra bouge dès la première image (2e plan en "smooth" ou "fast",
   autre cadrage, avant 2,5 s) et un "punch" tombe sur le mot choc.
 - Dernière scène de la partie 1 : "endText": "${END_TEXT}". Partie 2, première scène : le rappel (une réplique ≤ 5 s).
 - Dernière scène de la partie 2 : la question au public, regard caméra (look [0, 0]).
