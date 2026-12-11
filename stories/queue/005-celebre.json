@@ -1,0 +1,1960 @@
+{
+ "id": "celebre",
+ "title": "Et si demain… tu devenais célèbre du jour au lendemain ?",
+ "caption": "Cinquante millions de vues en une nuit… et puis la chute. Et toi, tu signerais une deuxième fois ? #etsidemain #histoire #celebrite #storytime",
+ "music": {
+  "src": "music/ascenseur.m4a",
+  "volume": 0.06
+ },
+ "histoire": {
+  "partie1": "Et si demain… tu te réveillais célèbre ? Cette nuit, une vidéo de toi en train de danser en pyjama a fait cinquante millions de vues. Dans la rue, tout le monde te reconnaît. On te prend en photo. On t'arrête pour un autographe. On t'appelle le danseur en pyjama. Pour toi, c'est gratuit, champion ! Mais d'abord… une photo avec moi ! Même ton buraliste, qui ne t'a jamais dit bonjour en dix ans. Le soir, carré VIP. Un homme en costume s'assoit à côté de toi. Un million. Pour danser en pyjama dans ma publicité. Tu signes ? Tu signes. Une semaine plus tard, tu vis dans un appartement en haut d'une tour, avec des lunettes de soleil, même la nuit. Mais dans la rue, on ne te laisse plus marcher. On te touche, on te filme, on te suit jusque devant chez toi. Tu es viré. Les clients ne viennent plus pour travailler. Ils viennent tous pour te filmer. Viré ? Mais… j'ai encore besoin de ce travail ! Et ce soir, ton meilleur ami débarque, livide. Mon pote… regarde ça. Une nouvelle vidéo de toi. Tu insultes tout le monde. Et tout le monde croit que c'est vrai.",
+  "partie2": "Tu es devenu célèbre… et une fausse vidéo de toi tourne partout. Mais ce n'est pas moi ! Je n'ai jamais dit ça ! Trop tard. Les commentaires pleuvent. Des millions. Et ils sont tous contre toi. Contrat annulé. Rends-moi les clés de l'appartement. Avant ce soir. En une journée, tu as tout perdu. Le travail, l'argent, et ta réputation. Tu marches sous la pluie. Ceux qui te prenaient en photo hier détournent les yeux. Tu es célèbre… et complètement seul. Je sais qui a fait la fausse vidéo. C'est l'homme au costume. Il lui fallait un scandale pour lancer sa nouvelle application. Lui ? Le type du contrat ? Alors tu fais la seule chose possible. Une vidéo, en pyjama, où tu racontes toute la vérité. Sans danser, cette fois. Le lendemain, cent millions de vues. Tout le monde te croit. Et on frappe à ta porte : l'homme au costume, tout sourire. Tu vois ? Je t'avais dit que tu étais fait pour ça. On signe pour la suite ? Alors toi… tu signerais une deuxième fois avec lui ? Dis-le en commentaire !"
+ },
+ "parts": {
+  "1": {
+   "scenes": [
+    {
+     "id": "p1_01",
+     "decor": "chambre",
+     "time": "day",
+     "duration": "auto",
+     "tail": 0.7,
+     "voices": [
+      {
+       "id": "celebre_p1_01",
+       "who": "narrateur",
+       "text": "Et si demain… tu te réveillais célèbre ? Cette nuit, une vidéo de toi en train de danser en pyjama a fait cinquante millions de vues.",
+       "at": 0.15,
+       "voice": "3Tp5mYhT9wrfnry9pzvV"
+      }
+     ],
+     "character": {
+      "spot": "lit",
+      "pose": "dormir",
+      "expression": "dort"
+     },
+     "actions": [
+      {
+       "at": {
+        "word": "réveillais"
+       },
+       "do": "expression",
+       "expression": "surprise",
+       "dur": 0.15
+      },
+      {
+       "at": {
+        "word": "vidéo"
+       },
+       "do": "hold",
+       "hand": "right",
+       "item": "phone"
+      },
+      {
+       "at": {
+        "word": "danser"
+       },
+       "do": "expression",
+       "expression": "gene",
+       "dur": 0.15
+      },
+      {
+       "at": {
+        "word": "cinquante"
+       },
+       "do": "expression",
+       "expression": "chocExtreme",
+       "dur": 0.1
+      },
+      {
+       "at": {
+        "word": "cinquante"
+       },
+       "do": "react",
+       "kind": "surprise"
+      }
+     ],
+     "camera": [
+      {
+       "at": 0,
+       "framing": "face"
+      },
+      {
+       "at": {
+        "word": "célèbre"
+       },
+       "framing": "medium",
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "danser"
+       },
+       "framing": "close",
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "cinquante"
+       },
+       "framing": "face",
+       "ease": "cut"
+      }
+     ],
+     "effects": [
+      {
+       "at": {
+        "word": "célèbre"
+       },
+       "type": "punch",
+       "amount": 0.15,
+       "dur": 0.8
+      },
+      {
+       "at": {
+        "word": "célèbre"
+       },
+       "type": "sparks"
+      },
+      {
+       "at": {
+        "word": "vues"
+       },
+       "type": "confetti",
+       "dur": 1.8
+      }
+     ]
+    },
+    {
+     "id": "p1_02",
+     "decor": "street",
+     "time": "day",
+     "duration": "auto",
+     "tail": 0.8,
+     "voices": [
+      {
+       "id": "celebre_p1_02",
+       "who": "narrateur",
+       "text": "Dans la rue, tout le monde te reconnaît. On te prend en photo. On t'arrête pour un autographe. On t'appelle le danseur en pyjama.",
+       "at": 0.15,
+       "voice": "3Tp5mYhT9wrfnry9pzvV"
+      }
+     ],
+     "character": {
+      "spot": "centre",
+      "pose": "debout",
+      "expression": "gene"
+     },
+     "actions": [
+      {
+       "at": {
+        "word": "reconnaît"
+       },
+       "do": "look",
+       "look": [
+        -0.7,
+        0
+       ]
+      },
+      {
+       "at": {
+        "word": "photo"
+       },
+       "do": "expression",
+       "expression": "surprise",
+       "dur": 0.15
+      },
+      {
+       "at": {
+        "word": "autographe"
+       },
+       "do": "pose",
+       "pose": "signeMain",
+       "spring": true
+      },
+      {
+       "at": {
+        "word": "pyjama"
+       },
+       "do": "expression",
+       "expression": "fierte",
+       "dur": 0.2
+      },
+      {
+       "at": {
+        "word": "pyjama"
+       },
+       "do": "pose",
+       "pose": "danser",
+       "dur": 0.3
+      }
+     ],
+     "camera": [
+      {
+       "at": 0,
+       "framing": "wide"
+      },
+      {
+       "at": {
+        "word": "photo"
+       },
+       "framing": "medium",
+       "who": "f1",
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "autographe"
+       },
+       "framing": "medium",
+       "with": "f2",
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "pyjama"
+       },
+       "framing": "close",
+       "ease": "cut"
+      }
+     ],
+     "others": [
+      {
+       "id": "f1",
+       "outfit": "figurant1",
+       "spot": "gauche",
+       "pose": "debout",
+       "expression": "joie",
+       "facing": "right"
+      },
+      {
+       "id": "f2",
+       "outfit": "figurant2",
+       "spot": "droite",
+       "pose": "debout",
+       "expression": "amoureux",
+       "facing": "left"
+      }
+     ],
+     "effects": [
+      {
+       "at": {
+        "word": "photo"
+       },
+       "type": "flash"
+      },
+      {
+       "at": {
+        "word": "autographe"
+       },
+       "type": "flash"
+      },
+      {
+       "at": {
+        "word": "pyjama"
+       },
+       "type": "confetti",
+       "dur": 1.6
+      }
+     ]
+    },
+    {
+     "id": "p1_03",
+     "decor": "tabac",
+     "time": "day",
+     "duration": "auto",
+     "tail": 0.8,
+     "voices": [
+      {
+       "id": "celebre_p1_03",
+       "who": "p",
+       "text": "Pour toi, c'est gratuit, champion ! Mais d'abord… une photo avec moi !",
+       "at": 0.15,
+       "voice": "TTtB1x9U8PF0Vgf20IAP"
+      },
+      {
+       "id": "celebre_p1_03a",
+       "who": "narrateur",
+       "text": "Même ton buraliste, qui ne t'a jamais dit bonjour en dix ans.",
+       "after": "celebre_p1_03",
+       "at": 0,
+       "voice": "3Tp5mYhT9wrfnry9pzvV"
+      }
+     ],
+     "character": {
+      "spot": "comptoir",
+      "pose": "debout",
+      "expression": "joie"
+     },
+     "actions": [
+      {
+       "at": {
+        "word": "gratuit"
+       },
+       "do": "pose",
+       "pose": "pouce",
+       "spring": true,
+       "who": "p"
+      },
+      {
+       "at": {
+        "word": "champion"
+       },
+       "do": "expression",
+       "expression": "joie",
+       "dur": 0.15,
+       "who": "p"
+      },
+      {
+       "at": {
+        "word": "photo"
+       },
+       "do": "hold",
+       "hand": "left",
+       "item": "phone",
+       "who": "p"
+      },
+      {
+       "at": {
+        "word": "buraliste"
+       },
+       "do": "expression",
+       "expression": "sceptique",
+       "dur": 0.15
+      },
+      {
+       "at": {
+        "word": "ans"
+       },
+       "do": "pose",
+       "pose": "haussement",
+       "spring": true
+      }
+     ],
+     "camera": [
+      {
+       "at": 0,
+       "framing": "close",
+       "who": "p"
+      },
+      {
+       "at": {
+        "word": "champion"
+       },
+       "framing": "medium",
+       "with": "p",
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "buraliste"
+       },
+       "framing": "close",
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "ans"
+       },
+       "framing": "medium",
+       "with": "p",
+       "ease": "cut"
+      }
+     ],
+     "others": [
+      {
+       "id": "p",
+       "outfit": "patron",
+       "spot": "droite",
+       "pose": "debout",
+       "expression": "amoureux",
+       "facing": "left"
+      }
+     ],
+     "effects": [
+      {
+       "at": {
+        "word": "photo"
+       },
+       "type": "flash"
+      },
+      {
+       "at": {
+        "word": "ans"
+       },
+       "type": "symbol",
+       "item": "question"
+      }
+     ],
+     "noExtras": true
+    },
+    {
+     "id": "p1_04",
+     "decor": "boite",
+     "time": "night",
+     "duration": "auto",
+     "tail": 0.8,
+     "voices": [
+      {
+       "id": "celebre_p1_04",
+       "who": "narrateur",
+       "text": "Le soir, carré VIP. Un homme en costume s'assoit à côté de toi.",
+       "at": 0.15,
+       "voice": "3Tp5mYhT9wrfnry9pzvV"
+      },
+      {
+       "id": "celebre_p1_04a",
+       "who": "r",
+       "text": "Un million. Pour danser en pyjama dans ma publicité. Tu signes ?",
+       "after": "celebre_p1_04",
+       "at": 0,
+       "voice": "TTtB1x9U8PF0Vgf20IAP"
+      }
+     ],
+     "character": {
+      "spot": "centre",
+      "pose": "debout",
+      "expression": "fierte"
+     },
+     "actions": [
+      {
+       "at": 0.2,
+       "do": "pose",
+       "pose": "danser",
+       "spring": true
+      },
+      {
+       "at": {
+        "word": "homme"
+       },
+       "do": "walk",
+       "to": "droite",
+       "speed": 0.8,
+       "who": "r"
+      },
+      {
+       "at": {
+        "word": "million"
+       },
+       "do": "expression",
+       "expression": "chocExtreme",
+       "dur": 0.1
+      },
+      {
+       "at": {
+        "word": "million"
+       },
+       "do": "react",
+       "kind": "jump"
+      },
+      {
+       "at": {
+        "word": "signes"
+       },
+       "do": "hold",
+       "hand": "left",
+       "item": "card",
+       "who": "r"
+      },
+      {
+       "at": {
+        "word": "signes"
+       },
+       "do": "pose",
+       "pose": "victoire",
+       "spring": true
+      }
+     ],
+     "camera": [
+      {
+       "at": 0,
+       "framing": "wide"
+      },
+      {
+       "at": {
+        "word": "homme"
+       },
+       "framing": "medium",
+       "with": "r",
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "million"
+       },
+       "framing": "close",
+       "who": "r",
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "pyjama"
+       },
+       "framing": "close",
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "signes"
+       },
+       "framing": "medium",
+       "with": "r",
+       "ease": "cut"
+      }
+     ],
+     "others": [
+      {
+       "id": "r",
+       "outfit": "riche",
+       "spot": "horsChampDroite",
+       "pose": "debout",
+       "expression": "sourireEnCoin",
+       "facing": "left"
+      }
+     ],
+     "effects": [
+      {
+       "at": {
+        "word": "vip"
+       },
+       "type": "confetti",
+       "dur": 1.4
+      },
+      {
+       "at": {
+        "word": "million"
+       },
+       "type": "punch",
+       "amount": 0.15,
+       "dur": 0.8
+      },
+      {
+       "at": {
+        "word": "signes"
+       },
+       "type": "money",
+       "dur": 2
+      }
+     ],
+     "noExtras": true
+    },
+    {
+     "id": "p1_05",
+     "decor": "penthouse",
+     "time": "night",
+     "duration": "auto",
+     "tail": 0.8,
+     "voices": [
+      {
+       "id": "celebre_p1_05",
+       "who": "narrateur",
+       "text": "Tu signes. Une semaine plus tard, tu vis dans un appartement en haut d'une tour, avec des lunettes de soleil, même la nuit.",
+       "at": 0.15,
+       "voice": "3Tp5mYhT9wrfnry9pzvV"
+      }
+     ],
+     "character": {
+      "spot": "centre",
+      "pose": "debout",
+      "expression": "fierte",
+      "facing": "right"
+     },
+     "actions": [
+      {
+       "at": {
+        "word": "signes"
+       },
+       "do": "hold",
+       "hand": "right",
+       "item": "keys"
+      },
+      {
+       "at": {
+        "word": "appartement"
+       },
+       "do": "walk",
+       "to": "baie",
+       "speed": 0.8
+      },
+      {
+       "at": {
+        "word": "lunettes"
+       },
+       "do": "wear",
+       "item": "lunettesSoleil"
+      },
+      {
+       "at": {
+        "word": "nuit"
+       },
+       "do": "turn",
+       "to": "camera"
+      },
+      {
+       "at": {
+        "word": "nuit"
+       },
+       "do": "pose",
+       "pose": "pouce",
+       "spring": true
+      }
+     ],
+     "camera": [
+      {
+       "at": 0,
+       "framing": "medium"
+      },
+      {
+       "at": {
+        "word": "appartement"
+       },
+       "framing": "wide",
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "lunettes"
+       },
+       "framing": "close",
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "nuit"
+       },
+       "framing": "medium",
+       "offsetX": 0.3,
+       "ease": "cut"
+      }
+     ],
+     "effects": [
+      {
+       "at": {
+        "word": "signes"
+       },
+       "type": "money",
+       "dur": 1.6
+      },
+      {
+       "at": {
+        "word": "nuit"
+       },
+       "type": "sparks"
+      }
+     ]
+    },
+    {
+     "id": "p1_06",
+     "decor": "street",
+     "time": "day",
+     "duration": "auto",
+     "tail": 0.8,
+     "voices": [
+      {
+       "id": "celebre_p1_06",
+       "who": "narrateur",
+       "text": "Mais dans la rue, on ne te laisse plus marcher. On te touche, on te filme, on te suit jusque devant chez toi.",
+       "at": 0.15,
+       "voice": "3Tp5mYhT9wrfnry9pzvV"
+      }
+     ],
+     "character": {
+      "spot": "gauche",
+      "pose": "courir",
+      "expression": "peur",
+      "facing": "right"
+     },
+     "actions": [
+      {
+       "at": {
+        "word": "rue"
+       },
+       "do": "walk",
+       "to": "droite",
+       "speed": 1.8
+      },
+      {
+       "at": {
+        "word": "touche"
+       },
+       "do": "expression",
+       "expression": "peur",
+       "dur": 0.15
+      },
+      {
+       "at": {
+        "word": "filme"
+       },
+       "do": "turn",
+       "to": "camera"
+      },
+      {
+       "at": {
+        "word": "suit"
+       },
+       "do": "pose",
+       "pose": "panique",
+       "dur": 0.3
+      },
+      {
+       "at": {
+        "word": "toi"
+       },
+       "do": "expression",
+       "expression": "chocExtreme",
+       "dur": 0.1
+      }
+     ],
+     "camera": [
+      {
+       "at": 0,
+       "framing": "wide"
+      },
+      {
+       "at": {
+        "word": "marcher"
+       },
+       "framing": "medium",
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "filme"
+       },
+       "framing": "close",
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "toi"
+       },
+       "framing": "face",
+       "ease": "cut"
+      }
+     ],
+     "effects": [
+      {
+       "at": {
+        "word": "rue"
+       },
+       "type": "speedlines",
+       "dur": 1.5
+      },
+      {
+       "at": {
+        "word": "filme"
+       },
+       "type": "flash"
+      },
+      {
+       "at": {
+        "word": "suit"
+       },
+       "type": "flash"
+      },
+      {
+       "at": {
+        "word": "toi"
+       },
+       "type": "shake",
+       "amount": 0.3,
+       "dur": 0.5
+      }
+     ]
+    },
+    {
+     "id": "p1_07",
+     "decor": "openspace",
+     "time": "day",
+     "duration": "auto",
+     "tail": 0.8,
+     "voices": [
+      {
+       "id": "celebre_p1_07",
+       "who": "b",
+       "text": "Tu es viré. Les clients ne viennent plus pour travailler. Ils viennent tous pour te filmer.",
+       "at": 0.15,
+       "voice": "TTtB1x9U8PF0Vgf20IAP"
+      },
+      {
+       "id": "celebre_p1_07a",
+       "who": "main",
+       "text": "Viré ? Mais… j'ai encore besoin de ce travail !",
+       "after": "celebre_p1_07",
+       "at": 0,
+       "voice": "3Tp5mYhT9wrfnry9pzvV"
+      }
+     ],
+     "character": {
+      "spot": "centre",
+      "pose": "debout",
+      "expression": "gene"
+     },
+     "actions": [
+      {
+       "at": {
+        "word": "viré"
+       },
+       "do": "pose",
+       "pose": "pointe",
+       "spring": true,
+       "who": "b"
+      },
+      {
+       "at": {
+        "word": "viré"
+       },
+       "do": "expression",
+       "expression": "chocExtreme",
+       "dur": 0.1
+      },
+      {
+       "at": {
+        "word": "filmer"
+       },
+       "do": "expression",
+       "expression": "colere",
+       "dur": 0.15,
+       "who": "b"
+      },
+      {
+       "at": {
+        "word": "besoin"
+       },
+       "do": "pose",
+       "pose": "tomberGenoux",
+       "dur": 0.4
+      },
+      {
+       "at": {
+        "word": "besoin"
+       },
+       "do": "expression",
+       "expression": "pleurs",
+       "dur": 0.15
+      }
+     ],
+     "camera": [
+      {
+       "at": 0,
+       "framing": "close",
+       "who": "b"
+      },
+      {
+       "at": {
+        "word": "clients"
+       },
+       "framing": "medium",
+       "with": "b",
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "filmer"
+       },
+       "framing": "close",
+       "who": "b",
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "besoin"
+       },
+       "framing": "face",
+       "ease": "cut"
+      }
+     ],
+     "others": [
+      {
+       "id": "b",
+       "outfit": "patron",
+       "spot": "droite",
+       "pose": "debout",
+       "expression": "colere",
+       "facing": "left"
+      }
+     ],
+     "effects": [
+      {
+       "at": {
+        "word": "viré"
+       },
+       "type": "punch",
+       "amount": 0.14,
+       "dur": 0.8
+      },
+      {
+       "at": {
+        "word": "besoin"
+       },
+       "type": "symbol",
+       "item": "exclamation"
+      }
+     ],
+     "outfit": "bureau",
+     "noExtras": true
+    },
+    {
+     "id": "p1_08",
+     "decor": "salon",
+     "time": "night",
+     "duration": "auto",
+     "tail": 1.9,
+     "voices": [
+      {
+       "id": "celebre_p1_08",
+       "who": "narrateur",
+       "text": "Et ce soir, ton meilleur ami débarque, livide.",
+       "at": 0.15,
+       "voice": "3Tp5mYhT9wrfnry9pzvV"
+      },
+      {
+       "id": "celebre_p1_08a",
+       "who": "a",
+       "text": "Mon pote… regarde ça. Une nouvelle vidéo de toi. Tu insultes tout le monde. Et tout le monde croit que c'est vrai.",
+       "after": "celebre_p1_08",
+       "at": 0,
+       "voice": "mvhJVdVoTWVUtL4keT7W"
+      }
+     ],
+     "character": {
+      "spot": "canape",
+      "pose": "assisFace",
+      "expression": "fatigue"
+     },
+     "actions": [
+      {
+       "at": {
+        "word": "débarque"
+       },
+       "do": "walk",
+       "to": "droite",
+       "speed": 1.3,
+       "who": "a"
+      },
+      {
+       "at": {
+        "word": "regarde"
+       },
+       "do": "hold",
+       "hand": "left",
+       "item": "phone",
+       "who": "a"
+      },
+      {
+       "at": {
+        "word": "insultes"
+       },
+       "do": "expression",
+       "expression": "chocExtreme",
+       "dur": 0.1
+      },
+      {
+       "at": {
+        "word": "insultes"
+       },
+       "do": "react",
+       "kind": "surprise"
+      },
+      {
+       "at": {
+        "word": "vrai"
+       },
+       "do": "look",
+       "look": [
+        0,
+        0
+       ]
+      }
+     ],
+     "camera": [
+      {
+       "at": 0,
+       "framing": "wide"
+      },
+      {
+       "at": {
+        "word": "pote"
+       },
+       "framing": "medium",
+       "with": "a",
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "insultes"
+       },
+       "framing": "close",
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "croit"
+       },
+       "framing": "close",
+       "who": "a",
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "vrai"
+       },
+       "framing": "face",
+       "ease": "cut"
+      }
+     ],
+     "others": [
+      {
+       "id": "a",
+       "outfit": "ami",
+       "spot": "horsChampDroite",
+       "pose": "debout",
+       "expression": "peur",
+       "facing": "left"
+      }
+     ],
+     "effects": [
+      {
+       "at": {
+        "word": "insultes"
+       },
+       "type": "sparks"
+      },
+      {
+       "at": {
+        "word": "vrai"
+       },
+       "type": "punch",
+       "amount": 0.16,
+       "dur": 1.2
+      },
+      {
+       "at": {
+        "word": "vrai"
+       },
+       "type": "symbol",
+       "item": "question"
+      }
+     ],
+     "endText": "Partie 2 →"
+    }
+   ]
+  },
+  "2": {
+   "scenes": [
+    {
+     "id": "p2_01",
+     "decor": "salon",
+     "time": "night",
+     "duration": "auto",
+     "tail": 0.5,
+     "voices": [
+      {
+       "id": "celebre_p2_01",
+       "who": "narrateur",
+       "text": "Tu es devenu célèbre… et une fausse vidéo de toi tourne partout.",
+       "at": 0.1,
+       "voice": "3Tp5mYhT9wrfnry9pzvV"
+      }
+     ],
+     "character": {
+      "spot": "canape",
+      "pose": "assisFace",
+      "expression": "peur"
+     },
+     "actions": [
+      {
+       "at": {
+        "word": "vidéo"
+       },
+       "do": "look",
+       "look": [
+        0.7,
+        0
+       ]
+      }
+     ],
+     "camera": [
+      {
+       "at": 0,
+       "framing": "medium"
+      },
+      {
+       "at": {
+        "word": "vidéo"
+       },
+       "framing": "medium",
+       "with": "a",
+       "ease": "cut"
+      }
+     ],
+     "others": [
+      {
+       "id": "a",
+       "outfit": "ami",
+       "spot": "droite",
+       "pose": "debout",
+       "expression": "peur",
+       "facing": "left"
+      }
+     ],
+     "effects": [
+      {
+       "at": 0.1,
+       "type": "flash"
+      }
+     ]
+    },
+    {
+     "id": "p2_02",
+     "decor": "salon",
+     "time": "night",
+     "duration": "auto",
+     "tail": 0.8,
+     "voices": [
+      {
+       "id": "celebre_p2_02",
+       "who": "main",
+       "text": "Mais ce n'est pas moi ! Je n'ai jamais dit ça !",
+       "at": 0.15,
+       "voice": "3Tp5mYhT9wrfnry9pzvV"
+      },
+      {
+       "id": "celebre_p2_02a",
+       "who": "narrateur",
+       "text": "Trop tard. Les commentaires pleuvent. Des millions. Et ils sont tous contre toi.",
+       "after": "celebre_p2_02",
+       "at": 0,
+       "voice": "3Tp5mYhT9wrfnry9pzvV"
+      }
+     ],
+     "character": {
+      "spot": "canape",
+      "pose": "assisFace",
+      "expression": "triste"
+     },
+     "actions": [
+      {
+       "at": {
+        "word": "moi"
+       },
+       "do": "pose",
+       "pose": "panique",
+       "dur": 0.3
+      },
+      {
+       "at": {
+        "word": "commentaires"
+       },
+       "do": "hold",
+       "hand": "right",
+       "item": "phone"
+      },
+      {
+       "at": {
+        "word": "commentaires"
+       },
+       "do": "pose",
+       "pose": "regarderTelephone",
+       "dur": 0.3
+      },
+      {
+       "at": {
+        "word": "millions"
+       },
+       "do": "expression",
+       "expression": "pleurs",
+       "dur": 0.15
+      },
+      {
+       "at": {
+        "word": "contre"
+       },
+       "do": "react",
+       "kind": "flinch"
+      }
+     ],
+     "camera": [
+      {
+       "at": 0,
+       "framing": "close"
+      },
+      {
+       "at": {
+        "word": "trop"
+       },
+       "framing": "medium",
+       "with": "a",
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "millions"
+       },
+       "framing": "close",
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "contre"
+       },
+       "framing": "face",
+       "ease": "cut"
+      }
+     ],
+     "others": [
+      {
+       "id": "a",
+       "outfit": "ami",
+       "spot": "droite",
+       "pose": "debout",
+       "expression": "triste",
+       "facing": "left"
+      }
+     ],
+     "effects": [
+      {
+       "at": {
+        "word": "pleuvent"
+       },
+       "type": "symbol",
+       "item": "colere"
+      },
+      {
+       "at": {
+        "word": "contre"
+       },
+       "type": "shake",
+       "amount": 0.4,
+       "dur": 0.6
+      }
+     ]
+    },
+    {
+     "id": "p2_03",
+     "decor": "penthouse",
+     "time": "day",
+     "duration": "auto",
+     "tail": 0.8,
+     "voices": [
+      {
+       "id": "celebre_p2_03",
+       "who": "r",
+       "text": "Contrat annulé. Rends-moi les clés de l'appartement. Avant ce soir.",
+       "at": 0.15,
+       "voice": "TTtB1x9U8PF0Vgf20IAP"
+      },
+      {
+       "id": "celebre_p2_03a",
+       "who": "narrateur",
+       "text": "En une journée, tu as tout perdu. Le travail, l'argent, et ta réputation.",
+       "after": "celebre_p2_03",
+       "at": 0,
+       "voice": "3Tp5mYhT9wrfnry9pzvV"
+      }
+     ],
+     "character": {
+      "spot": "centre",
+      "pose": "debout",
+      "expression": "peur"
+     },
+     "actions": [
+      {
+       "at": {
+        "word": "annulé"
+       },
+       "do": "pose",
+       "pose": "brasCroises",
+       "spring": true,
+       "who": "r"
+      },
+      {
+       "at": {
+        "word": "clés"
+       },
+       "do": "hold",
+       "hand": "right",
+       "item": "keys"
+      },
+      {
+       "at": {
+        "word": "soir"
+       },
+       "do": "expression",
+       "expression": "triste",
+       "dur": 0.15
+      },
+      {
+       "at": {
+        "word": "perdu"
+       },
+       "do": "pose",
+       "pose": "effondre",
+       "dur": 0.4
+      },
+      {
+       "at": {
+        "word": "réputation"
+       },
+       "do": "expression",
+       "expression": "pleurs",
+       "dur": 0.15
+      }
+     ],
+     "camera": [
+      {
+       "at": 0,
+       "framing": "close",
+       "who": "r"
+      },
+      {
+       "at": {
+        "word": "clés"
+       },
+       "framing": "medium",
+       "with": "r",
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "journée"
+       },
+       "framing": "close",
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "réputation"
+       },
+       "framing": "wide",
+       "ease": "smooth"
+      }
+     ],
+     "others": [
+      {
+       "id": "r",
+       "outfit": "riche",
+       "spot": "droite",
+       "pose": "debout",
+       "expression": "colere",
+       "facing": "left"
+      }
+     ],
+     "effects": [
+      {
+       "at": {
+        "word": "annulé"
+       },
+       "type": "punch",
+       "amount": 0.12,
+       "dur": 0.7
+      },
+      {
+       "at": {
+        "word": "perdu"
+       },
+       "type": "symbol",
+       "item": "question"
+      }
+     ]
+    },
+    {
+     "id": "p2_04",
+     "decor": "street",
+     "time": "rain",
+     "duration": "auto",
+     "tail": 0.8,
+     "voices": [
+      {
+       "id": "celebre_p2_04",
+       "who": "narrateur",
+       "text": "Tu marches sous la pluie. Ceux qui te prenaient en photo hier détournent les yeux. Tu es célèbre… et complètement seul.",
+       "at": 0.15,
+       "voice": "3Tp5mYhT9wrfnry9pzvV"
+      }
+     ],
+     "character": {
+      "spot": "gauche",
+      "pose": "debout",
+      "expression": "triste",
+      "facing": "right"
+     },
+     "actions": [
+      {
+       "at": {
+        "word": "marches"
+       },
+       "do": "walk",
+       "to": "centre",
+       "speed": 0.6
+      },
+      {
+       "at": {
+        "word": "photo"
+       },
+       "do": "turn",
+       "to": "camera"
+      },
+      {
+       "at": {
+        "word": "yeux"
+       },
+       "do": "expression",
+       "expression": "triste",
+       "dur": 0.15
+      },
+      {
+       "at": {
+        "word": "seul"
+       },
+       "do": "look",
+       "look": [
+        0,
+        0.4
+       ]
+      },
+      {
+       "at": {
+        "word": "seul"
+       },
+       "do": "expression",
+       "expression": "pleurs",
+       "dur": 0.3
+      }
+     ],
+     "camera": [
+      {
+       "at": 0,
+       "framing": "wide"
+      },
+      {
+       "at": {
+        "word": "photo"
+       },
+       "framing": "medium",
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "célèbre"
+       },
+       "framing": "close",
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "seul"
+       },
+       "framing": "face",
+       "ease": "smooth"
+      }
+     ],
+     "effects": [
+      {
+       "at": {
+        "word": "seul"
+       },
+       "type": "symbol",
+       "item": "question"
+      }
+     ]
+    },
+    {
+     "id": "p2_05",
+     "decor": "cafe",
+     "time": "day",
+     "duration": "auto",
+     "tail": 0.8,
+     "voices": [
+      {
+       "id": "celebre_p2_05",
+       "who": "a",
+       "text": "Je sais qui a fait la fausse vidéo. C'est l'homme au costume. Il lui fallait un scandale pour lancer sa nouvelle application.",
+       "at": 0.15,
+       "voice": "mvhJVdVoTWVUtL4keT7W"
+      },
+      {
+       "id": "celebre_p2_05a",
+       "who": "main",
+       "text": "Lui ? Le type du contrat ?",
+       "after": "celebre_p2_05",
+       "at": 0,
+       "voice": "3Tp5mYhT9wrfnry9pzvV"
+      }
+     ],
+     "character": {
+      "spot": "chaiseGauche",
+      "pose": "assisTable",
+      "expression": "fatigue"
+     },
+     "actions": [
+      {
+       "at": {
+        "word": "sais"
+       },
+       "do": "pose",
+       "pose": "pointe",
+       "spring": true,
+       "who": "a"
+      },
+      {
+       "at": {
+        "word": "costume"
+       },
+       "do": "expression",
+       "expression": "chocExtreme",
+       "dur": 0.1
+      },
+      {
+       "at": {
+        "word": "costume"
+       },
+       "do": "react",
+       "kind": "surprise"
+      },
+      {
+       "at": {
+        "word": "scandale"
+       },
+       "do": "expression",
+       "expression": "colere",
+       "dur": 0.15
+      },
+      {
+       "at": {
+        "word": "contrat"
+       },
+       "do": "pose",
+       "pose": "haussement",
+       "spring": true
+      }
+     ],
+     "camera": [
+      {
+       "at": 0,
+       "framing": "close",
+       "who": "a"
+      },
+      {
+       "at": {
+        "word": "costume"
+       },
+       "framing": "close",
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "scandale"
+       },
+       "framing": "medium",
+       "with": "a",
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "lancer"
+       },
+       "framing": "close",
+       "who": "a",
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "lui"
+       },
+       "framing": "close",
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "contrat"
+       },
+       "framing": "face",
+       "ease": "cut"
+      }
+     ],
+     "others": [
+      {
+       "id": "a",
+       "outfit": "ami",
+       "spot": "chaiseDroite",
+       "pose": "assisTable",
+       "expression": "sceptique",
+       "mirror": true
+      }
+     ],
+     "effects": [
+      {
+       "at": {
+        "word": "costume"
+       },
+       "type": "sparks"
+      },
+      {
+       "at": {
+        "word": "scandale"
+       },
+       "type": "symbol",
+       "item": "colere"
+      },
+      {
+       "at": {
+        "word": "contrat"
+       },
+       "type": "thought",
+       "item": "idee",
+       "dur": 1.6
+      }
+     ],
+     "noExtras": true
+    },
+    {
+     "id": "p2_06",
+     "decor": "chambre",
+     "time": "night",
+     "duration": "auto",
+     "tail": 0.8,
+     "voices": [
+      {
+       "id": "celebre_p2_06",
+       "who": "narrateur",
+       "text": "Alors tu fais la seule chose possible. Une vidéo, en pyjama, où tu racontes toute la vérité. Sans danser, cette fois.",
+       "at": 0.15,
+       "voice": "3Tp5mYhT9wrfnry9pzvV"
+      }
+     ],
+     "character": {
+      "spot": "centre",
+      "pose": "debout",
+      "expression": "fierte"
+     },
+     "actions": [
+      {
+       "at": {
+        "word": "chose"
+       },
+       "do": "hold",
+       "hand": "right",
+       "item": "phone"
+      },
+      {
+       "at": {
+        "word": "vidéo"
+       },
+       "do": "pose",
+       "pose": "telephoneOreille",
+       "dur": 0.3
+      },
+      {
+       "at": {
+        "word": "vérité"
+       },
+       "do": "expression",
+       "expression": "fierte",
+       "dur": 0.15
+      },
+      {
+       "at": {
+        "word": "danser"
+       },
+       "do": "pose",
+       "pose": "haussement",
+       "spring": true
+      },
+      {
+       "at": {
+        "word": "fois"
+       },
+       "do": "expression",
+       "expression": "sourireEnCoin",
+       "dur": 0.15
+      }
+     ],
+     "camera": [
+      {
+       "at": 0,
+       "framing": "wide"
+      },
+      {
+       "at": {
+        "word": "vidéo"
+       },
+       "framing": "medium",
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "vérité"
+       },
+       "framing": "close",
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "danser"
+       },
+       "framing": "face",
+       "ease": "cut"
+      }
+     ],
+     "effects": [
+      {
+       "at": {
+        "word": "vérité"
+       },
+       "type": "sparks"
+      },
+      {
+       "at": {
+        "word": "fois"
+       },
+       "type": "symbol",
+       "item": "idee"
+      }
+     ]
+    },
+    {
+     "id": "p2_07",
+     "decor": "penthouse",
+     "time": "day",
+     "duration": "auto",
+     "tail": 0.8,
+     "voices": [
+      {
+       "id": "celebre_p2_07",
+       "who": "narrateur",
+       "text": "Le lendemain, cent millions de vues. Tout le monde te croit. Et on frappe à ta porte : l'homme au costume, tout sourire.",
+       "at": 0.15,
+       "voice": "3Tp5mYhT9wrfnry9pzvV"
+      },
+      {
+       "id": "celebre_p2_07a",
+       "who": "r",
+       "text": "Tu vois ? Je t'avais dit que tu étais fait pour ça. On signe pour la suite ?",
+       "after": "celebre_p2_07",
+       "at": 0,
+       "voice": "TTtB1x9U8PF0Vgf20IAP"
+      }
+     ],
+     "character": {
+      "spot": "centre",
+      "pose": "debout",
+      "expression": "joie"
+     },
+     "actions": [
+      {
+       "at": {
+        "word": "cent"
+       },
+       "do": "expression",
+       "expression": "larmesDeJoie",
+       "dur": 0.15
+      },
+      {
+       "at": {
+        "word": "cent"
+       },
+       "do": "react",
+       "kind": "jump"
+      },
+      {
+       "at": {
+        "word": "frappe"
+       },
+       "do": "walk",
+       "to": "droite",
+       "speed": 1,
+       "who": "r"
+      },
+      {
+       "at": {
+        "word": "sourire"
+       },
+       "do": "expression",
+       "expression": "chocExtreme",
+       "dur": 0.1
+      },
+      {
+       "at": {
+        "word": "signe"
+       },
+       "do": "hold",
+       "hand": "left",
+       "item": "card",
+       "who": "r"
+      },
+      {
+       "at": {
+        "word": "suite"
+       },
+       "do": "expression",
+       "expression": "sceptique",
+       "dur": 0.15
+      }
+     ],
+     "camera": [
+      {
+       "at": 0,
+       "framing": "medium"
+      },
+      {
+       "at": {
+        "word": "croit"
+       },
+       "framing": "wide",
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "frappe"
+       },
+       "framing": "medium",
+       "with": "r",
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "vois"
+       },
+       "framing": "close",
+       "who": "r",
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "suite"
+       },
+       "framing": "face",
+       "ease": "cut"
+      }
+     ],
+     "others": [
+      {
+       "id": "r",
+       "outfit": "riche",
+       "spot": "horsChampDroite",
+       "pose": "debout",
+       "expression": "sourireEnCoin",
+       "facing": "left"
+      }
+     ],
+     "effects": [
+      {
+       "at": {
+        "word": "cent"
+       },
+       "type": "confetti",
+       "dur": 1.8
+      },
+      {
+       "at": {
+        "word": "sourire"
+       },
+       "type": "punch",
+       "amount": 0.14,
+       "dur": 0.9
+      },
+      {
+       "at": {
+        "word": "suite"
+       },
+       "type": "symbol",
+       "item": "question"
+      }
+     ]
+    },
+    {
+     "id": "p2_08",
+     "decor": "penthouse",
+     "time": "day",
+     "duration": "auto",
+     "tail": 1.3,
+     "voices": [
+      {
+       "id": "celebre_p2_08",
+       "who": "narrateur",
+       "text": "Alors toi… tu signerais une deuxième fois avec lui ? Dis-le en commentaire !",
+       "at": 0.2,
+       "voice": "3Tp5mYhT9wrfnry9pzvV"
+      }
+     ],
+     "character": {
+      "spot": "centre",
+      "pose": "debout",
+      "expression": "sourireEnCoin",
+      "facing": "camera"
+     },
+     "actions": [
+      {
+       "at": {
+        "word": "toi"
+       },
+       "do": "pose",
+       "pose": "pointe",
+       "spring": true
+      },
+      {
+       "at": {
+        "word": "deuxième"
+       },
+       "do": "jab"
+      },
+      {
+       "at": {
+        "word": "commentaire"
+       },
+       "do": "expression",
+       "expression": "malice",
+       "dur": 0.2
+      }
+     ],
+     "camera": [
+      {
+       "at": 0,
+       "framing": "medium"
+      },
+      {
+       "at": {
+        "word": "toi"
+       },
+       "framing": "close",
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "deuxième"
+       },
+       "framing": "medium",
+       "offsetX": 0.3,
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "commentaire"
+       },
+       "framing": "face",
+       "ease": "fast"
+      }
+     ],
+     "effects": [
+      {
+       "at": {
+        "word": "deuxième"
+       },
+       "type": "symbol",
+       "item": "question"
+      },
+      {
+       "at": {
+        "word": "commentaire"
+       },
+       "type": "punch",
+       "amount": 0.1,
+       "dur": 0.8
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

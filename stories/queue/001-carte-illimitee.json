@@ -1,0 +1,2045 @@
+{
+ "id": "carte-illimitee",
+ "title": "Et si demain… ta carte bancaire était illimitée ?",
+ "caption": "Une carte sans plafond… mais qui paie vraiment ? Et toi, tu l'aurais prise, la carte noire ? #etsidemain #histoire #argent #storytime",
+ "music": {
+  "src": "music/ascenseur.m4a",
+  "volume": 0.06
+ },
+ "histoire": {
+  "partie1": "Et si demain… ta carte bancaire était illimitée ? Pas de plafond. Pas de découvert. Tu paies, ça passe. Toujours. Tu testes d'abord avec un café. Ça passe. Puis avec dix cafés pour toute la terrasse. Ça passe encore. Tu commences à sourire. Alors tu vas plus loin. Les sacs, les montres, le costume sur mesure. Le vendeur te regarde comme un prince. Le soir même, tu signes pour un appartement tout en haut d'une tour. Vue sur toute la ville. Tu ne regardes même plus les prix. Une semaine plus tard, tu es au bout du monde. Lunettes de soleil, cocktail à la main, et zéro facture à payer. Et puis un matin, ton téléphone sonne. Numéro masqué. C'est ta banque. Oui, allô ? Un problème avec ma carte ? Une heure plus tard, tu es au guichet. Le conseiller a l'air très gêné. Votre carte n'a pas de plafond, c'est vrai. Mais tout ce que vous dépensez… quelqu'un doit le payer. Payer ? Mais qui ? Votre carte est reliée au compte de quelqu'un d'autre. Et cette personne vient de s'en rendre compte. Le soir, devant chez toi, un homme en costume t'attend. Il tient ta dernière facture. Bonsoir. C'est donc toi qui dépenses mon argent ?",
+  "partie2": "Ta carte illimitée… payait avec l'argent d'un inconnu. Deux millions. En trois semaines. Tu as jusqu'à demain midi pour tout me rendre. Demain midi ? Mais j'ai tout dépensé ! Tu fais tes comptes. L'appartement, les montres, le voyage… il ne te reste rien. Même pas de quoi payer un ticket de métro. Et lui, il ne plaisantait pas. Impossible de dormir. Fuir ? Il connaît ton adresse. Tout vendre ? Ça ne suffira jamais. Alors tu prends une décision complètement folle. Le lendemain, tu lui donnes rendez-vous au café. Tu as les mains qui tremblent. Je ne peux pas vous rembourser. Mais je peux travailler pour vous. Le temps qu'il faudra. Tu sais ce que je fais, dans la vie ? Je donne des cartes illimitées à des gens comme toi. Et je regarde ce qu'ils en font. Tous les autres ont fui. Toi, tu es venu me voir. Alors ta dette est effacée. Et il pose une nouvelle carte sur la table. Noire. Sans aucune limite. Alors toi… tu la prends, cette nouvelle carte ? Ou tu pars en courant ? Dis-le en commentaire !"
+ },
+ "parts": {
+  "1": {
+   "scenes": [
+    {
+     "id": "p1_01",
+     "decor": "banque",
+     "time": "day",
+     "duration": "auto",
+     "tail": 0.7,
+     "voices": [
+      {
+       "id": "carte_illimitee_p1_01",
+       "who": "narrateur",
+       "text": "Et si demain… ta carte bancaire était illimitée ? Pas de plafond. Pas de découvert. Tu paies, ça passe. Toujours.",
+       "at": 0.15,
+       "voice": "3Tp5mYhT9wrfnry9pzvV"
+      }
+     ],
+     "character": {
+      "spot": "centre",
+      "pose": "debout",
+      "expression": "neutre"
+     },
+     "actions": [
+      {
+       "at": 0,
+       "do": "hold",
+       "hand": "right",
+       "item": "card"
+      },
+      {
+       "at": {
+        "word": "plafond"
+       },
+       "do": "look",
+       "look": [
+        0.5,
+        -0.4
+       ]
+      },
+      {
+       "at": {
+        "word": "toujours"
+       },
+       "do": "pose",
+       "pose": "victoire",
+       "spring": true
+      },
+      {
+       "at": {
+        "word": "toujours"
+       },
+       "do": "expression",
+       "expression": "joie",
+       "dur": 0.15
+      },
+      {
+       "at": {
+        "word": "toujours"
+       },
+       "do": "react",
+       "kind": "jump"
+      }
+     ],
+     "camera": [
+      {
+       "at": 0,
+       "framing": "face"
+      },
+      {
+       "at": {
+        "word": "plafond"
+       },
+       "framing": "medium",
+       "offsetX": -0.3,
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "paies"
+       },
+       "framing": "close",
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "toujours"
+       },
+       "framing": "medium",
+       "ease": "fast"
+      }
+     ],
+     "effects": [
+      {
+       "at": {
+        "word": "illimitée"
+       },
+       "type": "punch",
+       "amount": 0.15,
+       "dur": 0.8
+      },
+      {
+       "at": {
+        "word": "illimitée"
+       },
+       "type": "sparks"
+      },
+      {
+       "at": {
+        "word": "toujours"
+       },
+       "type": "confetti",
+       "dur": 2
+      }
+     ]
+    },
+    {
+     "id": "p1_02",
+     "decor": "cafe",
+     "time": "day",
+     "duration": "auto",
+     "tail": 0.8,
+     "voices": [
+      {
+       "id": "carte_illimitee_p1_02",
+       "who": "narrateur",
+       "text": "Tu testes d'abord avec un café. Ça passe. Puis avec dix cafés pour toute la terrasse. Ça passe encore. Tu commences à sourire.",
+       "at": 0.15,
+       "voice": "3Tp5mYhT9wrfnry9pzvV"
+      }
+     ],
+     "character": {
+      "spot": "centre",
+      "pose": "debout",
+      "expression": "sceptique"
+     },
+     "actions": [
+      {
+       "at": {
+        "word": "café"
+       },
+       "do": "hold",
+       "hand": "right",
+       "item": "coffee"
+      },
+      {
+       "at": {
+        "word": "passe"
+       },
+       "do": "look",
+       "look": [
+        0.3,
+        0
+       ]
+      },
+      {
+       "at": {
+        "word": "dix"
+       },
+       "do": "pose",
+       "pose": "pointe",
+       "spring": true
+      },
+      {
+       "at": {
+        "word": "terrasse"
+       },
+       "do": "expression",
+       "expression": "surprise",
+       "dur": 0.15
+      },
+      {
+       "at": {
+        "word": "encore"
+       },
+       "do": "react",
+       "kind": "surprise"
+      },
+      {
+       "at": {
+        "word": "sourire"
+       },
+       "do": "expression",
+       "expression": "sourireEnCoin",
+       "dur": 0.3
+      }
+     ],
+     "camera": [
+      {
+       "at": 0,
+       "framing": "medium"
+      },
+      {
+       "at": {
+        "word": "dix"
+       },
+       "framing": "wide",
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "encore"
+       },
+       "framing": "close",
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "sourire"
+       },
+       "framing": "face",
+       "ease": "fast"
+      }
+     ],
+     "effects": [
+      {
+       "at": {
+        "word": "dix"
+       },
+       "type": "symbol",
+       "item": "exclamation"
+      },
+      {
+       "at": {
+        "word": "sourire"
+       },
+       "type": "thought",
+       "item": "argent",
+       "dur": 2
+      }
+     ]
+    },
+    {
+     "id": "p1_03",
+     "decor": "luxe",
+     "time": "day",
+     "duration": "auto",
+     "tail": 0.8,
+     "voices": [
+      {
+       "id": "carte_illimitee_p1_03",
+       "who": "narrateur",
+       "text": "Alors tu vas plus loin. Les sacs, les montres, le costume sur mesure. Le vendeur te regarde comme un prince.",
+       "at": 0.15,
+       "voice": "3Tp5mYhT9wrfnry9pzvV"
+      }
+     ],
+     "character": {
+      "spot": "centre",
+      "pose": "debout",
+      "expression": "joie"
+     },
+     "actions": [
+      {
+       "at": {
+        "word": "sacs"
+       },
+       "do": "hold",
+       "hand": "right",
+       "item": "bag"
+      },
+      {
+       "at": {
+        "word": "montres"
+       },
+       "do": "expression",
+       "expression": "amoureux",
+       "dur": 0.15
+      },
+      {
+       "at": {
+        "word": "costume"
+       },
+       "do": "wear",
+       "item": "costume"
+      },
+      {
+       "at": {
+        "word": "costume"
+       },
+       "do": "pose",
+       "pose": "victoire",
+       "spring": true
+      },
+      {
+       "at": {
+        "word": "prince"
+       },
+       "do": "expression",
+       "expression": "fierte",
+       "dur": 0.2
+      }
+     ],
+     "camera": [
+      {
+       "at": 0,
+       "framing": "wide"
+      },
+      {
+       "at": {
+        "word": "sacs"
+       },
+       "framing": "medium",
+       "offsetX": 0.3,
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "costume"
+       },
+       "framing": "close",
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "vendeur"
+       },
+       "framing": "medium",
+       "offsetX": -0.4,
+       "ease": "cut"
+      }
+     ],
+     "effects": [
+      {
+       "at": {
+        "word": "montres"
+       },
+       "type": "symbol",
+       "item": "coeur"
+      },
+      {
+       "at": {
+        "word": "costume"
+       },
+       "type": "sparks"
+      },
+      {
+       "at": {
+        "word": "prince"
+       },
+       "type": "confetti",
+       "dur": 1.6
+      }
+     ]
+    },
+    {
+     "id": "p1_04",
+     "decor": "penthouse",
+     "time": "night",
+     "duration": "auto",
+     "tail": 0.8,
+     "voices": [
+      {
+       "id": "carte_illimitee_p1_04",
+       "who": "narrateur",
+       "text": "Le soir même, tu signes pour un appartement tout en haut d'une tour. Vue sur toute la ville. Tu ne regardes même plus les prix.",
+       "at": 0.15,
+       "voice": "3Tp5mYhT9wrfnry9pzvV"
+      }
+     ],
+     "character": {
+      "spot": "centre",
+      "pose": "debout",
+      "expression": "joie",
+      "facing": "right"
+     },
+     "actions": [
+      {
+       "at": 0,
+       "do": "wear",
+       "item": "costume"
+      },
+      {
+       "at": {
+        "word": "signes"
+       },
+       "do": "hold",
+       "hand": "right",
+       "item": "keys"
+      },
+      {
+       "at": {
+        "word": "vue"
+       },
+       "do": "walk",
+       "to": "baie",
+       "speed": 0.9
+      },
+      {
+       "at": {
+        "word": "ville"
+       },
+       "do": "turn",
+       "to": "camera"
+      },
+      {
+       "at": {
+        "word": "prix"
+       },
+       "do": "pose",
+       "pose": "haussement",
+       "spring": true
+      },
+      {
+       "at": {
+        "word": "prix"
+       },
+       "do": "expression",
+       "expression": "sourireEnCoin",
+       "dur": 0.15
+      }
+     ],
+     "camera": [
+      {
+       "at": 0,
+       "framing": "medium"
+      },
+      {
+       "at": {
+        "word": "appartement"
+       },
+       "framing": "wide",
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "ville"
+       },
+       "framing": "medium",
+       "offsetX": 0.4,
+       "ease": "smooth"
+      },
+      {
+       "at": {
+        "word": "prix"
+       },
+       "framing": "close",
+       "ease": "cut"
+      }
+     ],
+     "effects": [
+      {
+       "at": {
+        "word": "signes"
+       },
+       "type": "symbol",
+       "item": "exclamation"
+      },
+      {
+       "at": {
+        "word": "prix"
+       },
+       "type": "money",
+       "dur": 2
+      }
+     ]
+    },
+    {
+     "id": "p1_05",
+     "decor": "plage",
+     "time": "day",
+     "duration": "auto",
+     "tail": 0.8,
+     "voices": [
+      {
+       "id": "carte_illimitee_p1_05",
+       "who": "narrateur",
+       "text": "Une semaine plus tard, tu es au bout du monde. Lunettes de soleil, cocktail à la main, et zéro facture à payer.",
+       "at": 0.15,
+       "voice": "3Tp5mYhT9wrfnry9pzvV"
+      }
+     ],
+     "character": {
+      "spot": "serviette",
+      "pose": "allonge",
+      "expression": "dort"
+     },
+     "actions": [
+      {
+       "at": 0,
+       "do": "wear",
+       "item": "lunettesSoleil"
+      },
+      {
+       "at": {
+        "word": "cocktail"
+       },
+       "do": "hold",
+       "hand": "right",
+       "item": "glass"
+      },
+      {
+       "at": {
+        "word": "cocktail"
+       },
+       "do": "expression",
+       "expression": "joie",
+       "dur": 0.15
+      },
+      {
+       "at": {
+        "word": "zéro"
+       },
+       "do": "pose",
+       "pose": "pouce",
+       "spring": true
+      },
+      {
+       "at": {
+        "word": "facture"
+       },
+       "do": "expression",
+       "expression": "malice",
+       "dur": 0.15
+      }
+     ],
+     "camera": [
+      {
+       "at": 0,
+       "framing": "wide"
+      },
+      {
+       "at": {
+        "word": "lunettes"
+       },
+       "framing": "medium",
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "cocktail"
+       },
+       "framing": "close",
+       "ease": "smooth"
+      },
+      {
+       "at": {
+        "word": "zéro"
+       },
+       "framing": "face",
+       "ease": "cut"
+      }
+     ],
+     "effects": [
+      {
+       "at": {
+        "word": "zéro"
+       },
+       "type": "symbol",
+       "item": "coeur"
+      },
+      {
+       "at": {
+        "word": "payer"
+       },
+       "type": "confetti",
+       "dur": 1.5
+      }
+     ]
+    },
+    {
+     "id": "p1_06",
+     "decor": "salon",
+     "time": "day",
+     "duration": "auto",
+     "tail": 0.8,
+     "voices": [
+      {
+       "id": "carte_illimitee_p1_06",
+       "who": "narrateur",
+       "text": "Et puis un matin, ton téléphone sonne. Numéro masqué. C'est ta banque.",
+       "at": 0.15,
+       "voice": "3Tp5mYhT9wrfnry9pzvV"
+      },
+      {
+       "id": "carte_illimitee_p1_06a",
+       "who": "main",
+       "text": "Oui, allô ? Un problème avec ma carte ?",
+       "after": "carte_illimitee_p1_06",
+       "at": 0,
+       "voice": "3Tp5mYhT9wrfnry9pzvV"
+      }
+     ],
+     "character": {
+      "spot": "canape",
+      "pose": "assisFace",
+      "expression": "joie"
+     },
+     "actions": [
+      {
+       "at": {
+        "word": "sonne"
+       },
+       "do": "react",
+       "kind": "surprise"
+      },
+      {
+       "at": {
+        "word": "téléphone"
+       },
+       "do": "hold",
+       "hand": "right",
+       "item": "phone"
+      },
+      {
+       "at": {
+        "word": "allô"
+       },
+       "do": "pose",
+       "pose": "telephoneOreille",
+       "dur": 0.3
+      },
+      {
+       "at": {
+        "word": "banque"
+       },
+       "do": "expression",
+       "expression": "sceptique",
+       "dur": 0.15
+      },
+      {
+       "at": {
+        "word": "problème"
+       },
+       "do": "expression",
+       "expression": "gene",
+       "dur": 0.15
+      }
+     ],
+     "camera": [
+      {
+       "at": 0,
+       "framing": "wide"
+      },
+      {
+       "at": {
+        "word": "sonne"
+       },
+       "framing": "medium",
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "banque"
+       },
+       "framing": "close",
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "problème"
+       },
+       "framing": "face",
+       "ease": "cut"
+      }
+     ],
+     "effects": [
+      {
+       "at": {
+        "word": "sonne"
+       },
+       "type": "symbol",
+       "item": "exclamation"
+      },
+      {
+       "at": {
+        "word": "banque"
+       },
+       "type": "punch",
+       "amount": 0.1,
+       "dur": 0.6
+      }
+     ]
+    },
+    {
+     "id": "p1_07",
+     "decor": "banque",
+     "time": "day",
+     "duration": "auto",
+     "tail": 0.8,
+     "voices": [
+      {
+       "id": "carte_illimitee_p1_07",
+       "who": "narrateur",
+       "text": "Une heure plus tard, tu es au guichet. Le conseiller a l'air très gêné.",
+       "at": 0.15,
+       "voice": "3Tp5mYhT9wrfnry9pzvV"
+      },
+      {
+       "id": "carte_illimitee_p1_07a",
+       "who": "g",
+       "text": "Votre carte n'a pas de plafond, c'est vrai. Mais tout ce que vous dépensez… quelqu'un doit le payer.",
+       "after": "carte_illimitee_p1_07",
+       "at": 0,
+       "voice": "R89ZQJowZAEgiPNyC3dQ"
+      }
+     ],
+     "character": {
+      "spot": "guichet",
+      "pose": "debout",
+      "expression": "sceptique",
+      "facing": "right"
+     },
+     "actions": [
+      {
+       "at": {
+        "word": "gêné"
+       },
+       "do": "expression",
+       "expression": "sceptique",
+       "dur": 0.15,
+       "who": "g"
+      },
+      {
+       "at": {
+        "word": "plafond"
+       },
+       "do": "pose",
+       "pose": "haussement",
+       "spring": true,
+       "who": "g"
+      },
+      {
+       "at": {
+        "word": "quelqu'un"
+       },
+       "do": "expression",
+       "expression": "peur",
+       "dur": 0.15
+      },
+      {
+       "at": {
+        "word": "quelqu'un"
+       },
+       "do": "react",
+       "kind": "flinch"
+      },
+      {
+       "at": {
+        "word": "payer"
+       },
+       "do": "look",
+       "look": [
+        0,
+        0
+       ]
+      }
+     ],
+     "camera": [
+      {
+       "at": 0,
+       "framing": "wide"
+      },
+      {
+       "at": {
+        "word": "conseiller"
+       },
+       "framing": "medium",
+       "with": "g",
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "plafond"
+       },
+       "framing": "close",
+       "who": "g",
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "quelqu'un"
+       },
+       "framing": "close",
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "payer"
+       },
+       "framing": "face",
+       "ease": "cut"
+      }
+     ],
+     "others": [
+      {
+       "id": "g",
+       "outfit": "guichetier",
+       "spot": "derriereGuichet",
+       "pose": "debout",
+       "expression": "gene",
+       "facing": "left"
+      }
+     ],
+     "effects": [
+      {
+       "at": {
+        "word": "quelqu'un"
+       },
+       "type": "punch",
+       "amount": 0.14,
+       "dur": 0.9
+      },
+      {
+       "at": {
+        "word": "payer"
+       },
+       "type": "symbol",
+       "item": "question"
+      }
+     ],
+     "noExtras": true
+    },
+    {
+     "id": "p1_08",
+     "decor": "banque",
+     "time": "day",
+     "duration": "auto",
+     "tail": 0.8,
+     "voices": [
+      {
+       "id": "carte_illimitee_p1_08",
+       "who": "main",
+       "text": "Payer ? Mais qui ?",
+       "at": 0.15,
+       "voice": "3Tp5mYhT9wrfnry9pzvV"
+      },
+      {
+       "id": "carte_illimitee_p1_08a",
+       "who": "g",
+       "text": "Votre carte est reliée au compte de quelqu'un d'autre. Et cette personne vient de s'en rendre compte.",
+       "after": "carte_illimitee_p1_08",
+       "at": 0,
+       "voice": "R89ZQJowZAEgiPNyC3dQ"
+      }
+     ],
+     "character": {
+      "spot": "guichet",
+      "pose": "debout",
+      "expression": "peur",
+      "facing": "right"
+     },
+     "actions": [
+      {
+       "at": {
+        "word": "qui"
+       },
+       "do": "pose",
+       "pose": "haussement",
+       "spring": true
+      },
+      {
+       "at": {
+        "word": "reliée"
+       },
+       "do": "expression",
+       "expression": "chocExtreme",
+       "dur": 0.1
+      },
+      {
+       "at": {
+        "word": "reliée"
+       },
+       "do": "react",
+       "kind": "surprise"
+      },
+      {
+       "at": {
+        "word": "personne"
+       },
+       "do": "pose",
+       "pose": "pointe",
+       "spring": true,
+       "who": "g"
+      },
+      {
+       "at": {
+        "word": "compte",
+        "nth": 2
+       },
+       "do": "pose",
+       "pose": "cacherVisage",
+       "dur": 0.4
+      },
+      {
+       "at": {
+        "word": "compte",
+        "nth": 2
+       },
+       "do": "expression",
+       "expression": "pleurs",
+       "dur": 0.15
+      }
+     ],
+     "camera": [
+      {
+       "at": 0,
+       "framing": "close"
+      },
+      {
+       "at": {
+        "word": "reliée"
+       },
+       "framing": "medium",
+       "with": "g",
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "personne"
+       },
+       "framing": "close",
+       "who": "g",
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "rendre"
+       },
+       "framing": "face",
+       "ease": "cut"
+      }
+     ],
+     "others": [
+      {
+       "id": "g",
+       "outfit": "guichetier",
+       "spot": "derriereGuichet",
+       "pose": "debout",
+       "expression": "sceptique",
+       "facing": "left"
+      }
+     ],
+     "effects": [
+      {
+       "at": {
+        "word": "reliée"
+       },
+       "type": "sparks"
+      },
+      {
+       "at": {
+        "word": "rendre"
+       },
+       "type": "shake",
+       "amount": 0.5,
+       "dur": 0.6
+      }
+     ],
+     "noExtras": true
+    },
+    {
+     "id": "p1_09",
+     "decor": "street",
+     "time": "night",
+     "duration": "auto",
+     "tail": 1.9,
+     "voices": [
+      {
+       "id": "carte_illimitee_p1_09",
+       "who": "narrateur",
+       "text": "Le soir, devant chez toi, un homme en costume t'attend. Il tient ta dernière facture.",
+       "at": 0.15,
+       "voice": "3Tp5mYhT9wrfnry9pzvV"
+      },
+      {
+       "id": "carte_illimitee_p1_09a",
+       "who": "r",
+       "text": "Bonsoir. C'est donc toi qui dépenses mon argent ?",
+       "after": "carte_illimitee_p1_09",
+       "at": 0,
+       "voice": "TTtB1x9U8PF0Vgf20IAP"
+      }
+     ],
+     "character": {
+      "spot": "centre",
+      "pose": "debout",
+      "expression": "fatigue",
+      "facing": "camera"
+     },
+     "actions": [
+      {
+       "at": {
+        "word": "homme"
+       },
+       "do": "walk",
+       "to": "droite",
+       "speed": 0.8,
+       "who": "r"
+      },
+      {
+       "at": {
+        "word": "homme"
+       },
+       "do": "look",
+       "look": [
+        0.7,
+        0
+       ]
+      },
+      {
+       "at": {
+        "word": "facture"
+       },
+       "do": "hold",
+       "hand": "left",
+       "item": "bills",
+       "who": "r"
+      },
+      {
+       "at": {
+        "word": "bonsoir"
+       },
+       "do": "expression",
+       "expression": "sourireEnCoin",
+       "dur": 0.15,
+       "who": "r"
+      },
+      {
+       "at": {
+        "word": "argent"
+       },
+       "do": "expression",
+       "expression": "chocExtreme",
+       "dur": 0.1
+      },
+      {
+       "at": {
+        "word": "argent"
+       },
+       "do": "pose",
+       "pose": "surpris",
+       "dur": 0.15
+      }
+     ],
+     "camera": [
+      {
+       "at": 0,
+       "framing": "wide"
+      },
+      {
+       "at": {
+        "word": "homme"
+       },
+       "framing": "medium",
+       "with": "r",
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "bonsoir"
+       },
+       "framing": "close",
+       "who": "r",
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "argent"
+       },
+       "framing": "face",
+       "ease": "cut"
+      }
+     ],
+     "others": [
+      {
+       "id": "r",
+       "outfit": "riche",
+       "spot": "horsChampDroite",
+       "pose": "debout",
+       "expression": "neutre",
+       "facing": "left"
+      }
+     ],
+     "effects": [
+      {
+       "at": {
+        "word": "bonsoir"
+       },
+       "type": "symbol",
+       "item": "exclamation"
+      },
+      {
+       "at": {
+        "word": "argent"
+       },
+       "type": "punch",
+       "amount": 0.16,
+       "dur": 1.2
+      },
+      {
+       "at": {
+        "word": "argent"
+       },
+       "type": "sparks"
+      }
+     ],
+     "endText": "Partie 2 →"
+    }
+   ]
+  },
+  "2": {
+   "scenes": [
+    {
+     "id": "p2_01",
+     "decor": "street",
+     "time": "night",
+     "duration": "auto",
+     "tail": 0.5,
+     "voices": [
+      {
+       "id": "carte_illimitee_p2_01",
+       "who": "narrateur",
+       "text": "Ta carte illimitée… payait avec l'argent d'un inconnu.",
+       "at": 0.1,
+       "voice": "3Tp5mYhT9wrfnry9pzvV"
+      }
+     ],
+     "character": {
+      "spot": "centre",
+      "pose": "debout",
+      "expression": "peur"
+     },
+     "actions": [
+      {
+       "at": {
+        "word": "inconnu"
+       },
+       "do": "look",
+       "look": [
+        0.7,
+        0
+       ]
+      }
+     ],
+     "camera": [
+      {
+       "at": 0,
+       "framing": "medium"
+      },
+      {
+       "at": {
+        "word": "inconnu"
+       },
+       "framing": "medium",
+       "with": "r",
+       "ease": "cut"
+      }
+     ],
+     "others": [
+      {
+       "id": "r",
+       "outfit": "riche",
+       "spot": "droite",
+       "pose": "brasCroises",
+       "expression": "sceptique",
+       "facing": "left"
+      }
+     ],
+     "effects": [
+      {
+       "at": 0.1,
+       "type": "money",
+       "dur": 1.4
+      }
+     ]
+    },
+    {
+     "id": "p2_02",
+     "decor": "street",
+     "time": "night",
+     "duration": "auto",
+     "tail": 0.8,
+     "voices": [
+      {
+       "id": "carte_illimitee_p2_02",
+       "who": "r",
+       "text": "Deux millions. En trois semaines. Tu as jusqu'à demain midi pour tout me rendre.",
+       "at": 0.15,
+       "voice": "TTtB1x9U8PF0Vgf20IAP"
+      },
+      {
+       "id": "carte_illimitee_p2_02a",
+       "who": "main",
+       "text": "Demain midi ? Mais j'ai tout dépensé !",
+       "after": "carte_illimitee_p2_02",
+       "at": 0,
+       "voice": "3Tp5mYhT9wrfnry9pzvV"
+      }
+     ],
+     "character": {
+      "spot": "centre",
+      "pose": "debout",
+      "expression": "peur",
+      "facing": "right"
+     },
+     "actions": [
+      {
+       "at": {
+        "word": "deux"
+       },
+       "do": "pose",
+       "pose": "pointe",
+       "spring": true,
+       "who": "r"
+      },
+      {
+       "at": {
+        "word": "semaines"
+       },
+       "do": "jab",
+       "who": "r"
+      },
+      {
+       "at": {
+        "word": "midi"
+       },
+       "do": "expression",
+       "expression": "colere",
+       "dur": 0.15,
+       "who": "r"
+      },
+      {
+       "at": {
+        "word": "dépensé"
+       },
+       "do": "pose",
+       "pose": "panique",
+       "dur": 0.3
+      },
+      {
+       "at": {
+        "word": "dépensé"
+       },
+       "do": "expression",
+       "expression": "chocExtreme",
+       "dur": 0.15
+      }
+     ],
+     "camera": [
+      {
+       "at": 0,
+       "framing": "close",
+       "who": "r"
+      },
+      {
+       "at": {
+        "word": "semaines"
+       },
+       "framing": "medium",
+       "with": "r",
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "midi"
+       },
+       "framing": "close",
+       "who": "r",
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "j'ai"
+       },
+       "framing": "close",
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "dépensé"
+       },
+       "framing": "face",
+       "ease": "cut"
+      }
+     ],
+     "others": [
+      {
+       "id": "r",
+       "outfit": "riche",
+       "spot": "droite",
+       "pose": "brasCroises",
+       "expression": "sceptique",
+       "facing": "left"
+      }
+     ],
+     "effects": [
+      {
+       "at": {
+        "word": "millions"
+       },
+       "type": "punch",
+       "amount": 0.12,
+       "dur": 0.7
+      },
+      {
+       "at": {
+        "word": "dépensé"
+       },
+       "type": "shake",
+       "amount": 0.4,
+       "dur": 0.6
+      },
+      {
+       "at": {
+        "word": "dépensé"
+       },
+       "type": "sparks"
+      }
+     ]
+    },
+    {
+     "id": "p2_03",
+     "decor": "salon",
+     "time": "night",
+     "duration": "auto",
+     "tail": 0.8,
+     "voices": [
+      {
+       "id": "carte_illimitee_p2_03",
+       "who": "narrateur",
+       "text": "Tu fais tes comptes. L'appartement, les montres, le voyage… il ne te reste rien. Même pas de quoi payer un ticket de métro. Et lui, il ne plaisantait pas.",
+       "at": 0.15,
+       "voice": "3Tp5mYhT9wrfnry9pzvV"
+      }
+     ],
+     "character": {
+      "spot": "canape",
+      "pose": "assisFace",
+      "expression": "triste"
+     },
+     "actions": [
+      {
+       "at": {
+        "word": "comptes"
+       },
+       "do": "hold",
+       "hand": "right",
+       "item": "phone"
+      },
+      {
+       "at": {
+        "word": "rien"
+       },
+       "do": "pose",
+       "pose": "effondre",
+       "dur": 0.4
+      },
+      {
+       "at": {
+        "word": "rien"
+       },
+       "do": "expression",
+       "expression": "pleurs",
+       "dur": 0.15
+      },
+      {
+       "at": {
+        "word": "métro"
+       },
+       "do": "look",
+       "look": [
+        0,
+        0.4
+       ]
+      }
+     ],
+     "camera": [
+      {
+       "at": 0,
+       "framing": "wide"
+      },
+      {
+       "at": {
+        "word": "montres"
+       },
+       "framing": "medium",
+       "offsetX": 0.3,
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "rien"
+       },
+       "framing": "close",
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "métro"
+       },
+       "framing": "face",
+       "ease": "smooth"
+      }
+     ],
+     "effects": [
+      {
+       "at": {
+        "word": "voyage"
+       },
+       "type": "thought",
+       "item": "argent",
+       "dur": 1.5
+      },
+      {
+       "at": {
+        "word": "rien"
+       },
+       "type": "symbol",
+       "item": "question"
+      }
+     ]
+    },
+    {
+     "id": "p2_04",
+     "decor": "chambre",
+     "time": "night",
+     "duration": "auto",
+     "tail": 0.8,
+     "voices": [
+      {
+       "id": "carte_illimitee_p2_04",
+       "who": "narrateur",
+       "text": "Impossible de dormir. Fuir ? Il connaît ton adresse. Tout vendre ? Ça ne suffira jamais. Alors tu prends une décision complètement folle.",
+       "at": 0.15,
+       "voice": "3Tp5mYhT9wrfnry9pzvV"
+      }
+     ],
+     "character": {
+      "spot": "lit",
+      "pose": "dormir",
+      "expression": "fatigue"
+     },
+     "actions": [
+      {
+       "at": {
+        "word": "fuir"
+       },
+       "do": "expression",
+       "expression": "peur",
+       "dur": 0.15
+      },
+      {
+       "at": {
+        "word": "adresse"
+       },
+       "do": "look",
+       "look": [
+        0.6,
+        -0.2
+       ]
+      },
+      {
+       "at": {
+        "word": "vendre"
+       },
+       "do": "expression",
+       "expression": "triste",
+       "dur": 0.15
+      },
+      {
+       "at": {
+        "word": "décision"
+       },
+       "do": "expression",
+       "expression": "sourireEnCoin",
+       "dur": 0.3
+      },
+      {
+       "at": {
+        "word": "folle"
+       },
+       "do": "blink"
+      }
+     ],
+     "camera": [
+      {
+       "at": 0,
+       "framing": "wide"
+      },
+      {
+       "at": {
+        "word": "fuir"
+       },
+       "framing": "medium",
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "vendre"
+       },
+       "framing": "close",
+       "offsetX": -0.3,
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "décision"
+       },
+       "framing": "face",
+       "ease": "cut"
+      }
+     ],
+     "effects": [
+      {
+       "at": {
+        "word": "fuir"
+       },
+       "type": "thought",
+       "item": "question",
+       "dur": 1.6
+      },
+      {
+       "at": {
+        "word": "décision"
+       },
+       "type": "thought",
+       "item": "idee",
+       "dur": 2
+      }
+     ]
+    },
+    {
+     "id": "p2_05",
+     "decor": "cafe",
+     "time": "day",
+     "duration": "auto",
+     "tail": 0.8,
+     "voices": [
+      {
+       "id": "carte_illimitee_p2_05",
+       "who": "narrateur",
+       "text": "Le lendemain, tu lui donnes rendez-vous au café. Tu as les mains qui tremblent.",
+       "at": 0.15,
+       "voice": "3Tp5mYhT9wrfnry9pzvV"
+      },
+      {
+       "id": "carte_illimitee_p2_05a",
+       "who": "main",
+       "text": "Je ne peux pas vous rembourser. Mais je peux travailler pour vous. Le temps qu'il faudra.",
+       "after": "carte_illimitee_p2_05",
+       "at": 0,
+       "voice": "3Tp5mYhT9wrfnry9pzvV"
+      }
+     ],
+     "character": {
+      "spot": "chaiseGauche",
+      "pose": "assisTable",
+      "expression": "gene"
+     },
+     "actions": [
+      {
+       "at": {
+        "word": "tremblent"
+       },
+       "do": "expression",
+       "expression": "peur",
+       "dur": 0.15
+      },
+      {
+       "at": {
+        "word": "tremblent"
+       },
+       "do": "react",
+       "kind": "flinch"
+      },
+      {
+       "at": {
+        "word": "rembourser"
+       },
+       "do": "expression",
+       "expression": "gene",
+       "dur": 0.15
+      },
+      {
+       "at": {
+        "word": "travailler"
+       },
+       "do": "pose",
+       "pose": "signeMain",
+       "dur": 0.3
+      },
+      {
+       "at": {
+        "word": "travailler"
+       },
+       "do": "expression",
+       "expression": "fierte",
+       "dur": 0.15,
+       "who": "r"
+      }
+     ],
+     "camera": [
+      {
+       "at": 0,
+       "framing": "wide"
+      },
+      {
+       "at": {
+        "word": "mains"
+       },
+       "framing": "close",
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "rembourser"
+       },
+       "framing": "medium",
+       "with": "r",
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "temps"
+       },
+       "framing": "close",
+       "who": "r",
+       "ease": "cut"
+      }
+     ],
+     "others": [
+      {
+       "id": "r",
+       "outfit": "riche",
+       "spot": "chaiseDroite",
+       "pose": "assisTable",
+       "expression": "sceptique",
+       "mirror": true
+      }
+     ],
+     "effects": [
+      {
+       "at": {
+        "word": "tremblent"
+       },
+       "type": "shake",
+       "amount": 0.2,
+       "dur": 0.5
+      }
+     ],
+     "noExtras": true
+    },
+    {
+     "id": "p2_06",
+     "decor": "cafe",
+     "time": "day",
+     "duration": "auto",
+     "tail": 0.8,
+     "voices": [
+      {
+       "id": "carte_illimitee_p2_06",
+       "who": "r",
+       "text": "Tu sais ce que je fais, dans la vie ? Je donne des cartes illimitées à des gens comme toi. Et je regarde ce qu'ils en font.",
+       "at": 0.15,
+       "voice": "TTtB1x9U8PF0Vgf20IAP"
+      }
+     ],
+     "character": {
+      "spot": "chaiseGauche",
+      "pose": "assisTable",
+      "expression": "gene"
+     },
+     "actions": [
+      {
+       "at": {
+        "word": "vie"
+       },
+       "do": "expression",
+       "expression": "sourireEnCoin",
+       "dur": 0.15,
+       "who": "r"
+      },
+      {
+       "at": {
+        "word": "cartes"
+       },
+       "do": "hold",
+       "hand": "left",
+       "item": "card",
+       "who": "r"
+      },
+      {
+       "at": {
+        "word": "illimitées"
+       },
+       "do": "expression",
+       "expression": "surprise",
+       "dur": 0.15
+      },
+      {
+       "at": {
+        "word": "illimitées"
+       },
+       "do": "react",
+       "kind": "surprise"
+      },
+      {
+       "at": {
+        "word": "regarde"
+       },
+       "do": "expression",
+       "expression": "malice",
+       "dur": 0.15,
+       "who": "r"
+      }
+     ],
+     "camera": [
+      {
+       "at": 0,
+       "framing": "medium",
+       "with": "r"
+      },
+      {
+       "at": {
+        "word": "cartes"
+       },
+       "framing": "close",
+       "who": "r",
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "illimitées"
+       },
+       "framing": "close",
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "regarde"
+       },
+       "framing": "face",
+       "who": "r",
+       "ease": "cut"
+      }
+     ],
+     "others": [
+      {
+       "id": "r",
+       "outfit": "riche",
+       "spot": "chaiseDroite",
+       "pose": "assisTable",
+       "expression": "neutre",
+       "mirror": true
+      }
+     ],
+     "effects": [
+      {
+       "at": {
+        "word": "illimitées"
+       },
+       "type": "symbol",
+       "item": "question"
+      },
+      {
+       "at": {
+        "word": "regarde"
+       },
+       "type": "punch",
+       "amount": 0.1,
+       "dur": 0.7
+      }
+     ],
+     "noExtras": true
+    },
+    {
+     "id": "p2_07",
+     "decor": "cafe",
+     "time": "day",
+     "duration": "auto",
+     "tail": 0.8,
+     "voices": [
+      {
+       "id": "carte_illimitee_p2_07",
+       "who": "r",
+       "text": "Tous les autres ont fui. Toi, tu es venu me voir. Alors ta dette est effacée.",
+       "at": 0.15,
+       "voice": "TTtB1x9U8PF0Vgf20IAP"
+      },
+      {
+       "id": "carte_illimitee_p2_07a",
+       "who": "narrateur",
+       "text": "Et il pose une nouvelle carte sur la table. Noire. Sans aucune limite.",
+       "after": "carte_illimitee_p2_07",
+       "at": 0,
+       "voice": "3Tp5mYhT9wrfnry9pzvV"
+      }
+     ],
+     "character": {
+      "spot": "chaiseGauche",
+      "pose": "assisTable",
+      "expression": "surprise"
+     },
+     "actions": [
+      {
+       "at": {
+        "word": "fui"
+       },
+       "do": "pose",
+       "pose": "haussement",
+       "spring": true,
+       "who": "r"
+      },
+      {
+       "at": {
+        "word": "effacée"
+       },
+       "do": "pose",
+       "pose": "pouce",
+       "spring": true,
+       "who": "r"
+      },
+      {
+       "at": {
+        "word": "effacée"
+       },
+       "do": "expression",
+       "expression": "larmesDeJoie",
+       "dur": 0.15
+      },
+      {
+       "at": {
+        "word": "carte"
+       },
+       "do": "hold",
+       "hand": "left",
+       "item": "card",
+       "who": "r"
+      },
+      {
+       "at": {
+        "word": "noire"
+       },
+       "do": "expression",
+       "expression": "chocExtreme",
+       "dur": 0.1
+      },
+      {
+       "at": {
+        "word": "limite"
+       },
+       "do": "look",
+       "look": [
+        0,
+        0
+       ]
+      }
+     ],
+     "camera": [
+      {
+       "at": 0,
+       "framing": "close",
+       "who": "r"
+      },
+      {
+       "at": {
+        "word": "venu"
+       },
+       "framing": "medium",
+       "with": "r",
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "effacée"
+       },
+       "framing": "close",
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "carte"
+       },
+       "framing": "close",
+       "who": "r",
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "noire"
+       },
+       "framing": "face",
+       "ease": "cut"
+      }
+     ],
+     "others": [
+      {
+       "id": "r",
+       "outfit": "riche",
+       "spot": "chaiseDroite",
+       "pose": "assisTable",
+       "expression": "sourireEnCoin",
+       "mirror": true
+      }
+     ],
+     "effects": [
+      {
+       "at": {
+        "word": "effacée"
+       },
+       "type": "confetti",
+       "dur": 1.4
+      },
+      {
+       "at": {
+        "word": "noire"
+       },
+       "type": "punch",
+       "amount": 0.15,
+       "dur": 1
+      },
+      {
+       "at": {
+        "word": "noire"
+       },
+       "type": "sparks"
+      }
+     ],
+     "noExtras": true
+    },
+    {
+     "id": "p2_08",
+     "decor": "cafe",
+     "time": "day",
+     "duration": "auto",
+     "tail": 1.3,
+     "voices": [
+      {
+       "id": "carte_illimitee_p2_08",
+       "who": "narrateur",
+       "text": "Alors toi… tu la prends, cette nouvelle carte ? Ou tu pars en courant ? Dis-le en commentaire !",
+       "at": 0.2,
+       "voice": "3Tp5mYhT9wrfnry9pzvV"
+      }
+     ],
+     "character": {
+      "spot": "centre",
+      "pose": "debout",
+      "expression": "sceptique",
+      "facing": "camera"
+     },
+     "actions": [
+      {
+       "at": 0,
+       "do": "hold",
+       "hand": "right",
+       "item": "card"
+      },
+      {
+       "at": {
+        "word": "toi"
+       },
+       "do": "pose",
+       "pose": "pointe",
+       "spring": true
+      },
+      {
+       "at": {
+        "word": "carte"
+       },
+       "do": "jab"
+      },
+      {
+       "at": {
+        "word": "courant"
+       },
+       "do": "expression",
+       "expression": "malice",
+       "dur": 0.2
+      },
+      {
+       "at": {
+        "word": "commentaire"
+       },
+       "do": "look",
+       "look": [
+        0,
+        0
+       ]
+      }
+     ],
+     "camera": [
+      {
+       "at": 0,
+       "framing": "medium"
+      },
+      {
+       "at": {
+        "word": "toi"
+       },
+       "framing": "close",
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "courant"
+       },
+       "framing": "medium",
+       "offsetX": 0.3,
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "commentaire"
+       },
+       "framing": "face",
+       "ease": "fast"
+      }
+     ],
+     "effects": [
+      {
+       "at": {
+        "word": "carte"
+       },
+       "type": "symbol",
+       "item": "question"
+      },
+      {
+       "at": {
+        "word": "commentaire"
+       },
+       "type": "punch",
+       "amount": 0.1,
+       "dur": 0.8
+      }
+     ],
+     "noExtras": true
+    }
+   ]
+  }
+ }
+}

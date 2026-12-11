@@ -1,0 +1,2121 @@
+{
+ "id": "pensees",
+ "title": "Et si demain… tu pouvais lire dans les pensées ?",
+ "caption": "Tu entends tout… même ce que ton meilleur ami te cache. Et toi, tu voudrais savoir ce que tes amis pensent vraiment ? #etsidemain #histoire #amitie #storytime",
+ "music": {
+  "src": "music/ascenseur.m4a",
+  "volume": 0.06
+ },
+ "histoire": {
+  "partie1": "Et si demain… tu pouvais lire dans les pensées ? Tu te réveilles, et tu entends tout. Absolument tout. Même ce que pense ton voisin du dessous. Dans la rue, c'est un vacarme. Lui pense à son loyer. Elle, à son ex. Et le monsieur, là-bas, pense très fort à un sandwich. Au bureau, c'est encore mieux. Ton patron sourit pendant la réunion… mais dans sa tête, il cherche déjà qui il va virer. Une idée pour sauver le projet, quelqu'un ? Moi ! Et je sais exactement ce que vous voulez entendre. Résultat : promotion immédiate. Le soir, tu invites enfin ta crush au café. Elle sourit. Elle dit que tout va bien. Mais toi, tu entends ce qu'elle pense vraiment. Elle pense que tu es gentil. Juste gentil. Et qu'elle préfère, de loin, ton meilleur ami. Tu rentres chez toi, abattu. Et devant ta porte, qui est là ? Ton meilleur ami. Salut mon pote ! Ça va ? T'as une sale tête. Alors tu écoutes ses pensées. Et ce que tu entends te glace le sang. Il pense : surtout, il ne doit jamais savoir ce que j'ai fait.",
+  "partie2": "Tu entends toutes les pensées… et ton meilleur ami te cache quelque chose. Qu'est-ce que tu m'as fait ? Je l'entends dans ta tête ! Dans ma tête ? Euh… rien ! Il faut que j'y aille. Et il s'enfuit en courant. Toute la nuit, tu imagines le pire. Il t'a volé ? Il sort avec ta crush ? Il a tout raconté à ton patron ? Au petit matin, tu files à la banque vérifier ton compte. Personne ne vous a rien volé, monsieur. Au contraire. Quelqu'un paie votre loyer depuis six mois. Mon loyer ? Mais qui ? Votre ami. Il a demandé qu'on ne vous dise rien. Pour ne pas vous vexer. Tu cours chez lui. Son secret, c'était ça. Il payait pour toi, en cachette, depuis six mois. Et toi, tu l'as traité de voleur. Je voulais juste que tu t'en sortes, mon pote. C'est tout. Et pour la première fois, tu n'as pas besoin de lire dans ses pensées. Le soir, plus une seule pensée. Le silence total. Ton pouvoir a disparu. Puis une petite voix, la tienne, te murmure : et toi, qu'est-ce que tu caches ? Et toi… tu voudrais vraiment savoir ce que tes amis pensent de toi ? Dis-le en commentaire !"
+ },
+ "parts": {
+  "1": {
+   "scenes": [
+    {
+     "id": "p1_01",
+     "decor": "chambre",
+     "time": "day",
+     "duration": "auto",
+     "tail": 0.7,
+     "voices": [
+      {
+       "id": "pensees_p1_01",
+       "who": "narrateur",
+       "text": "Et si demain… tu pouvais lire dans les pensées ? Tu te réveilles, et tu entends tout. Absolument tout. Même ce que pense ton voisin du dessous.",
+       "at": 0.15,
+       "voice": "3Tp5mYhT9wrfnry9pzvV"
+      }
+     ],
+     "character": {
+      "spot": "lit",
+      "pose": "dormir",
+      "expression": "dort"
+     },
+     "actions": [
+      {
+       "at": {
+        "word": "réveilles"
+       },
+       "do": "expression",
+       "expression": "surprise",
+       "dur": 0.15
+      },
+      {
+       "at": {
+        "word": "réveilles"
+       },
+       "do": "react",
+       "kind": "surprise"
+      },
+      {
+       "at": {
+        "word": "entends"
+       },
+       "do": "look",
+       "look": [
+        0.5,
+        -0.3
+       ]
+      },
+      {
+       "at": {
+        "word": "absolument"
+       },
+       "do": "expression",
+       "expression": "chocExtreme",
+       "dur": 0.1
+      },
+      {
+       "at": {
+        "word": "voisin"
+       },
+       "do": "look",
+       "look": [
+        0,
+        0.6
+       ]
+      },
+      {
+       "at": {
+        "word": "dessous"
+       },
+       "do": "expression",
+       "expression": "degout",
+       "dur": 0.15
+      }
+     ],
+     "camera": [
+      {
+       "at": 0,
+       "framing": "face"
+      },
+      {
+       "at": {
+        "word": "réveilles"
+       },
+       "framing": "medium",
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "absolument"
+       },
+       "framing": "close",
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "voisin"
+       },
+       "framing": "medium",
+       "offsetX": 0.3,
+       "ease": "cut"
+      }
+     ],
+     "effects": [
+      {
+       "at": {
+        "word": "pensées"
+       },
+       "type": "punch",
+       "amount": 0.15,
+       "dur": 0.8
+      },
+      {
+       "at": {
+        "word": "pensées"
+       },
+       "type": "thought",
+       "item": "idee",
+       "dur": 1.6
+      },
+      {
+       "at": {
+        "word": "absolument"
+       },
+       "type": "sparks"
+      },
+      {
+       "at": {
+        "word": "dessous"
+       },
+       "type": "symbol",
+       "item": "question"
+      }
+     ]
+    },
+    {
+     "id": "p1_02",
+     "decor": "street",
+     "time": "day",
+     "duration": "auto",
+     "tail": 0.8,
+     "voices": [
+      {
+       "id": "pensees_p1_02",
+       "who": "narrateur",
+       "text": "Dans la rue, c'est un vacarme. Lui pense à son loyer. Elle, à son ex. Et le monsieur, là-bas, pense très fort à un sandwich.",
+       "at": 0.15,
+       "voice": "3Tp5mYhT9wrfnry9pzvV"
+      }
+     ],
+     "character": {
+      "spot": "centre",
+      "pose": "debout",
+      "expression": "surprise"
+     },
+     "actions": [
+      {
+       "at": {
+        "word": "lui"
+       },
+       "do": "look",
+       "look": [
+        -0.7,
+        0
+       ]
+      },
+      {
+       "at": {
+        "word": "elle"
+       },
+       "do": "look",
+       "look": [
+        0.7,
+        0
+       ]
+      },
+      {
+       "at": {
+        "word": "sandwich"
+       },
+       "do": "expression",
+       "expression": "sceptique",
+       "dur": 0.15
+      },
+      {
+       "at": {
+        "word": "sandwich"
+       },
+       "do": "pose",
+       "pose": "haussement",
+       "spring": true
+      }
+     ],
+     "camera": [
+      {
+       "at": 0,
+       "framing": "wide"
+      },
+      {
+       "at": {
+        "word": "lui"
+       },
+       "framing": "medium",
+       "who": "f1",
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "elle"
+       },
+       "framing": "medium",
+       "who": "f2",
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "monsieur"
+       },
+       "framing": "close",
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "sandwich"
+       },
+       "framing": "medium",
+       "ease": "smooth"
+      }
+     ],
+     "others": [
+      {
+       "id": "f1",
+       "outfit": "figurant1",
+       "spot": "gauche",
+       "pose": "debout",
+       "expression": "neutre",
+       "facing": "right"
+      },
+      {
+       "id": "f2",
+       "outfit": "figurant2",
+       "spot": "droite",
+       "pose": "debout",
+       "expression": "neutre",
+       "facing": "left"
+      }
+     ],
+     "effects": [
+      {
+       "at": {
+        "word": "loyer"
+       },
+       "type": "thought",
+       "item": "argent",
+       "who": "f1",
+       "dur": 1.5
+      },
+      {
+       "at": {
+        "word": "ex"
+       },
+       "type": "thought",
+       "item": "coeur",
+       "who": "f2",
+       "dur": 1.5
+      },
+      {
+       "at": {
+        "word": "sandwich"
+       },
+       "type": "symbol",
+       "item": "question"
+      }
+     ]
+    },
+    {
+     "id": "p1_03",
+     "decor": "openspace",
+     "time": "day",
+     "duration": "auto",
+     "tail": 0.8,
+     "voices": [
+      {
+       "id": "pensees_p1_03",
+       "who": "narrateur",
+       "text": "Au bureau, c'est encore mieux. Ton patron sourit pendant la réunion… mais dans sa tête, il cherche déjà qui il va virer.",
+       "at": 0.15,
+       "voice": "3Tp5mYhT9wrfnry9pzvV"
+      }
+     ],
+     "character": {
+      "spot": "centre",
+      "pose": "debout",
+      "expression": "neutre"
+     },
+     "actions": [
+      {
+       "at": {
+        "word": "mieux"
+       },
+       "do": "expression",
+       "expression": "malice",
+       "dur": 0.15
+      },
+      {
+       "at": {
+        "word": "sourit"
+       },
+       "do": "expression",
+       "expression": "joie",
+       "dur": 0.15,
+       "who": "b"
+      },
+      {
+       "at": {
+        "word": "tête"
+       },
+       "do": "look",
+       "look": [
+        0.7,
+        0
+       ]
+      },
+      {
+       "at": {
+        "word": "virer"
+       },
+       "do": "expression",
+       "expression": "peur",
+       "dur": 0.15
+      },
+      {
+       "at": {
+        "word": "virer"
+       },
+       "do": "react",
+       "kind": "flinch"
+      }
+     ],
+     "camera": [
+      {
+       "at": 0,
+       "framing": "wide"
+      },
+      {
+       "at": {
+        "word": "patron"
+       },
+       "framing": "medium",
+       "with": "b",
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "tête"
+       },
+       "framing": "close",
+       "who": "b",
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "virer"
+       },
+       "framing": "close",
+       "ease": "cut"
+      }
+     ],
+     "others": [
+      {
+       "id": "b",
+       "outfit": "patron",
+       "spot": "droite",
+       "pose": "debout",
+       "expression": "joie",
+       "facing": "left"
+      }
+     ],
+     "effects": [
+      {
+       "at": {
+        "word": "tête"
+       },
+       "type": "thought",
+       "item": "question",
+       "who": "b",
+       "dur": 1.8
+      },
+      {
+       "at": {
+        "word": "virer"
+       },
+       "type": "punch",
+       "amount": 0.12,
+       "dur": 0.7
+      }
+     ],
+     "outfit": "bureau",
+     "noExtras": true
+    },
+    {
+     "id": "p1_04",
+     "decor": "openspace",
+     "time": "day",
+     "duration": "auto",
+     "tail": 0.8,
+     "voices": [
+      {
+       "id": "pensees_p1_04",
+       "who": "b",
+       "text": "Une idée pour sauver le projet, quelqu'un ?",
+       "at": 0.15,
+       "voice": "TTtB1x9U8PF0Vgf20IAP"
+      },
+      {
+       "id": "pensees_p1_04a",
+       "who": "main",
+       "text": "Moi ! Et je sais exactement ce que vous voulez entendre.",
+       "after": "pensees_p1_04",
+       "at": 0,
+       "voice": "3Tp5mYhT9wrfnry9pzvV"
+      },
+      {
+       "id": "pensees_p1_04b",
+       "who": "narrateur",
+       "text": "Résultat : promotion immédiate.",
+       "after": "pensees_p1_04a",
+       "at": 0,
+       "voice": "3Tp5mYhT9wrfnry9pzvV"
+      }
+     ],
+     "character": {
+      "spot": "centre",
+      "pose": "debout",
+      "expression": "malice"
+     },
+     "actions": [
+      {
+       "at": {
+        "word": "idée"
+       },
+       "do": "pose",
+       "pose": "haussement",
+       "spring": true,
+       "who": "b"
+      },
+      {
+       "at": {
+        "word": "moi"
+       },
+       "do": "pose",
+       "pose": "pointe",
+       "spring": true
+      },
+      {
+       "at": {
+        "word": "exactement"
+       },
+       "do": "jab"
+      },
+      {
+       "at": {
+        "word": "promotion"
+       },
+       "do": "expression",
+       "expression": "fierte",
+       "dur": 0.15
+      },
+      {
+       "at": {
+        "word": "promotion"
+       },
+       "do": "pose",
+       "pose": "victoire",
+       "spring": true
+      },
+      {
+       "at": {
+        "word": "promotion"
+       },
+       "do": "pose",
+       "pose": "applaudir",
+       "spring": true,
+       "who": "b"
+      }
+     ],
+     "camera": [
+      {
+       "at": 0,
+       "framing": "close",
+       "who": "b"
+      },
+      {
+       "at": {
+        "word": "moi"
+       },
+       "framing": "medium",
+       "with": "b",
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "entendre"
+       },
+       "framing": "close",
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "promotion"
+       },
+       "framing": "wide",
+       "ease": "fast"
+      }
+     ],
+     "others": [
+      {
+       "id": "b",
+       "outfit": "patron",
+       "spot": "droite",
+       "pose": "debout",
+       "expression": "sceptique",
+       "facing": "left"
+      }
+     ],
+     "effects": [
+      {
+       "at": {
+        "word": "moi"
+       },
+       "type": "symbol",
+       "item": "idee"
+      },
+      {
+       "at": {
+        "word": "promotion"
+       },
+       "type": "confetti",
+       "dur": 2
+      }
+     ],
+     "outfit": "bureau",
+     "noExtras": true
+    },
+    {
+     "id": "p1_05",
+     "decor": "cafe",
+     "time": "night",
+     "duration": "auto",
+     "tail": 0.8,
+     "voices": [
+      {
+       "id": "pensees_p1_05",
+       "who": "narrateur",
+       "text": "Le soir, tu invites enfin ta crush au café. Elle sourit. Elle dit que tout va bien. Mais toi, tu entends ce qu'elle pense vraiment.",
+       "at": 0.15,
+       "voice": "3Tp5mYhT9wrfnry9pzvV"
+      }
+     ],
+     "character": {
+      "spot": "chaiseGauche",
+      "pose": "assisTable",
+      "expression": "amoureux"
+     },
+     "actions": [
+      {
+       "at": {
+        "word": "crush"
+       },
+       "do": "expression",
+       "expression": "amoureux",
+       "dur": 0.15,
+       "who": "c"
+      },
+      {
+       "at": {
+        "word": "sourit"
+       },
+       "do": "expression",
+       "expression": "joie",
+       "dur": 0.15,
+       "who": "c"
+      },
+      {
+       "at": {
+        "word": "vraiment"
+       },
+       "do": "look",
+       "look": [
+        0.6,
+        0
+       ]
+      },
+      {
+       "at": {
+        "word": "vraiment"
+       },
+       "do": "expression",
+       "expression": "sceptique",
+       "dur": 0.15
+      }
+     ],
+     "camera": [
+      {
+       "at": 0,
+       "framing": "wide"
+      },
+      {
+       "at": {
+        "word": "crush"
+       },
+       "framing": "medium",
+       "with": "c",
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "sourit"
+       },
+       "framing": "close",
+       "who": "c",
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "mais"
+       },
+       "framing": "close",
+       "ease": "cut"
+      }
+     ],
+     "others": [
+      {
+       "id": "c",
+       "outfit": "crush",
+       "spot": "chaiseDroite",
+       "pose": "assisTable",
+       "expression": "joie",
+       "mirror": true
+      }
+     ],
+     "effects": [
+      {
+       "at": {
+        "word": "crush"
+       },
+       "type": "symbol",
+       "item": "coeur"
+      },
+      {
+       "at": {
+        "word": "vraiment"
+       },
+       "type": "thought",
+       "item": "question",
+       "who": "c",
+       "dur": 1.8
+      }
+     ],
+     "noExtras": true
+    },
+    {
+     "id": "p1_06",
+     "decor": "cafe",
+     "time": "night",
+     "duration": "auto",
+     "tail": 0.8,
+     "voices": [
+      {
+       "id": "pensees_p1_06",
+       "who": "narrateur",
+       "text": "Elle pense que tu es gentil. Juste gentil. Et qu'elle préfère, de loin, ton meilleur ami.",
+       "at": 0.15,
+       "voice": "3Tp5mYhT9wrfnry9pzvV"
+      }
+     ],
+     "character": {
+      "spot": "chaiseGauche",
+      "pose": "assisTable",
+      "expression": "sceptique"
+     },
+     "actions": [
+      {
+       "at": {
+        "word": "gentil"
+       },
+       "do": "expression",
+       "expression": "gene",
+       "dur": 0.15
+      },
+      {
+       "at": {
+        "word": "juste"
+       },
+       "do": "expression",
+       "expression": "triste",
+       "dur": 0.15
+      },
+      {
+       "at": {
+        "word": "préfère"
+       },
+       "do": "expression",
+       "expression": "chocExtreme",
+       "dur": 0.1
+      },
+      {
+       "at": {
+        "word": "préfère"
+       },
+       "do": "react",
+       "kind": "flinch"
+      },
+      {
+       "at": {
+        "word": "ami"
+       },
+       "do": "pose",
+       "pose": "cacherVisage",
+       "dur": 0.4
+      }
+     ],
+     "camera": [
+      {
+       "at": 0,
+       "framing": "medium",
+       "with": "c"
+      },
+      {
+       "at": {
+        "word": "juste"
+       },
+       "framing": "close",
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "préfère"
+       },
+       "framing": "close",
+       "who": "c",
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "ami"
+       },
+       "framing": "face",
+       "ease": "cut"
+      }
+     ],
+     "others": [
+      {
+       "id": "c",
+       "outfit": "crush",
+       "spot": "chaiseDroite",
+       "pose": "assisTable",
+       "expression": "joie",
+       "mirror": true
+      }
+     ],
+     "effects": [
+      {
+       "at": {
+        "word": "gentil"
+       },
+       "type": "thought",
+       "item": "coeur",
+       "who": "c",
+       "dur": 1.2
+      },
+      {
+       "at": {
+        "word": "préfère"
+       },
+       "type": "sparks"
+      },
+      {
+       "at": {
+        "word": "ami"
+       },
+       "type": "shake",
+       "amount": 0.3,
+       "dur": 0.5
+      }
+     ],
+     "noExtras": true
+    },
+    {
+     "id": "p1_07",
+     "decor": "salon",
+     "time": "night",
+     "duration": "auto",
+     "tail": 0.8,
+     "voices": [
+      {
+       "id": "pensees_p1_07",
+       "who": "narrateur",
+       "text": "Tu rentres chez toi, abattu. Et devant ta porte, qui est là ? Ton meilleur ami.",
+       "at": 0.15,
+       "voice": "3Tp5mYhT9wrfnry9pzvV"
+      },
+      {
+       "id": "pensees_p1_07a",
+       "who": "a",
+       "text": "Salut mon pote ! Ça va ? T'as une sale tête.",
+       "after": "pensees_p1_07",
+       "at": 0,
+       "voice": "mvhJVdVoTWVUtL4keT7W"
+      }
+     ],
+     "character": {
+      "spot": "centre",
+      "pose": "debout",
+      "expression": "triste"
+     },
+     "actions": [
+      {
+       "at": {
+        "word": "porte"
+       },
+       "do": "walk",
+       "to": "droite",
+       "speed": 1,
+       "who": "a"
+      },
+      {
+       "at": {
+        "word": "porte"
+       },
+       "do": "look",
+       "look": [
+        0.7,
+        0
+       ]
+      },
+      {
+       "at": {
+        "word": "ami"
+       },
+       "do": "expression",
+       "expression": "colere",
+       "dur": 0.15
+      },
+      {
+       "at": {
+        "word": "salut"
+       },
+       "do": "pose",
+       "pose": "signeMain",
+       "spring": true,
+       "who": "a"
+      },
+      {
+       "at": {
+        "word": "sale"
+       },
+       "do": "expression",
+       "expression": "sceptique",
+       "dur": 0.15
+      }
+     ],
+     "camera": [
+      {
+       "at": 0,
+       "framing": "medium"
+      },
+      {
+       "at": {
+        "word": "porte"
+       },
+       "framing": "wide",
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "ami"
+       },
+       "framing": "close",
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "salut"
+       },
+       "framing": "medium",
+       "with": "a",
+       "ease": "cut"
+      }
+     ],
+     "others": [
+      {
+       "id": "a",
+       "outfit": "ami",
+       "spot": "horsChampDroite",
+       "pose": "debout",
+       "expression": "joie",
+       "facing": "left"
+      }
+     ],
+     "effects": [
+      {
+       "at": {
+        "word": "ami"
+       },
+       "type": "symbol",
+       "item": "colere"
+      }
+     ]
+    },
+    {
+     "id": "p1_08",
+     "decor": "salon",
+     "time": "night",
+     "duration": "auto",
+     "tail": 1.9,
+     "voices": [
+      {
+       "id": "pensees_p1_08",
+       "who": "narrateur",
+       "text": "Alors tu écoutes ses pensées. Et ce que tu entends te glace le sang. Il pense : surtout, il ne doit jamais savoir ce que j'ai fait.",
+       "at": 0.15,
+       "voice": "3Tp5mYhT9wrfnry9pzvV"
+      }
+     ],
+     "character": {
+      "spot": "centre",
+      "pose": "debout",
+      "expression": "sceptique"
+     },
+     "actions": [
+      {
+       "at": {
+        "word": "écoutes"
+       },
+       "do": "look",
+       "look": [
+        0.7,
+        0
+       ]
+      },
+      {
+       "at": {
+        "word": "glace"
+       },
+       "do": "expression",
+       "expression": "peur",
+       "dur": 0.15
+      },
+      {
+       "at": {
+        "word": "glace"
+       },
+       "do": "react",
+       "kind": "surprise"
+      },
+      {
+       "at": {
+        "word": "jamais"
+       },
+       "do": "expression",
+       "expression": "gene",
+       "dur": 0.15,
+       "who": "a"
+      },
+      {
+       "at": {
+        "word": "fait"
+       },
+       "do": "expression",
+       "expression": "chocExtreme",
+       "dur": 0.1
+      },
+      {
+       "at": {
+        "word": "fait"
+       },
+       "do": "look",
+       "look": [
+        0,
+        0
+       ]
+      }
+     ],
+     "camera": [
+      {
+       "at": 0,
+       "framing": "medium",
+       "with": "a"
+      },
+      {
+       "at": {
+        "word": "glace"
+       },
+       "framing": "close",
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "pense"
+       },
+       "framing": "close",
+       "who": "a",
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "fait"
+       },
+       "framing": "face",
+       "ease": "cut"
+      }
+     ],
+     "others": [
+      {
+       "id": "a",
+       "outfit": "ami",
+       "spot": "droite",
+       "pose": "debout",
+       "expression": "sourireEnCoin",
+       "facing": "left"
+      }
+     ],
+     "effects": [
+      {
+       "at": {
+        "word": "écoutes"
+       },
+       "type": "thought",
+       "item": "question",
+       "who": "a",
+       "dur": 1.5
+      },
+      {
+       "at": {
+        "word": "fait"
+       },
+       "type": "punch",
+       "amount": 0.16,
+       "dur": 1.2
+      },
+      {
+       "at": {
+        "word": "fait"
+       },
+       "type": "sparks"
+      }
+     ],
+     "endText": "Partie 2 →"
+    }
+   ]
+  },
+  "2": {
+   "scenes": [
+    {
+     "id": "p2_01",
+     "decor": "salon",
+     "time": "night",
+     "duration": "auto",
+     "tail": 0.5,
+     "voices": [
+      {
+       "id": "pensees_p2_01",
+       "who": "narrateur",
+       "text": "Tu entends toutes les pensées… et ton meilleur ami te cache quelque chose.",
+       "at": 0.1,
+       "voice": "3Tp5mYhT9wrfnry9pzvV"
+      }
+     ],
+     "character": {
+      "spot": "centre",
+      "pose": "debout",
+      "expression": "colere"
+     },
+     "actions": [
+      {
+       "at": {
+        "word": "ami"
+       },
+       "do": "look",
+       "look": [
+        0.7,
+        0
+       ]
+      }
+     ],
+     "camera": [
+      {
+       "at": 0,
+       "framing": "medium"
+      },
+      {
+       "at": {
+        "word": "ami"
+       },
+       "framing": "medium",
+       "with": "a",
+       "ease": "cut"
+      }
+     ],
+     "others": [
+      {
+       "id": "a",
+       "outfit": "ami",
+       "spot": "droite",
+       "pose": "debout",
+       "expression": "gene",
+       "facing": "left"
+      }
+     ],
+     "effects": [
+      {
+       "at": 0.1,
+       "type": "thought",
+       "item": "question",
+       "dur": 1.4
+      }
+     ]
+    },
+    {
+     "id": "p2_02",
+     "decor": "salon",
+     "time": "night",
+     "duration": "auto",
+     "tail": 0.8,
+     "voices": [
+      {
+       "id": "pensees_p2_02",
+       "who": "main",
+       "text": "Qu'est-ce que tu m'as fait ? Je l'entends dans ta tête !",
+       "at": 0.15,
+       "voice": "3Tp5mYhT9wrfnry9pzvV"
+      },
+      {
+       "id": "pensees_p2_02a",
+       "who": "a",
+       "text": "Dans ma tête ? Euh… rien ! Il faut que j'y aille.",
+       "after": "pensees_p2_02",
+       "at": 0,
+       "voice": "mvhJVdVoTWVUtL4keT7W"
+      },
+      {
+       "id": "pensees_p2_02b",
+       "who": "narrateur",
+       "text": "Et il s'enfuit en courant.",
+       "after": "pensees_p2_02a",
+       "at": 0,
+       "voice": "3Tp5mYhT9wrfnry9pzvV"
+      }
+     ],
+     "character": {
+      "spot": "centre",
+      "pose": "debout",
+      "expression": "colere"
+     },
+     "actions": [
+      {
+       "at": {
+        "word": "fait"
+       },
+       "do": "pose",
+       "pose": "pointe",
+       "spring": true
+      },
+      {
+       "at": {
+        "word": "tête"
+       },
+       "do": "jab"
+      },
+      {
+       "at": {
+        "word": "rien"
+       },
+       "do": "pose",
+       "pose": "panique",
+       "dur": 0.3,
+       "who": "a"
+      },
+      {
+       "at": {
+        "word": "rien"
+       },
+       "do": "expression",
+       "expression": "peur",
+       "dur": 0.15,
+       "who": "a"
+      },
+      {
+       "at": {
+        "word": "aille"
+       },
+       "do": "walk",
+       "to": "horsChampDroite",
+       "speed": 1.8,
+       "who": "a"
+      },
+      {
+       "at": {
+        "word": "s'enfuit"
+       },
+       "do": "expression",
+       "expression": "surprise",
+       "dur": 0.15
+      }
+     ],
+     "camera": [
+      {
+       "at": 0,
+       "framing": "close"
+      },
+      {
+       "at": {
+        "word": "tête"
+       },
+       "framing": "medium",
+       "with": "a",
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "rien"
+       },
+       "framing": "close",
+       "who": "a",
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "s'enfuit"
+       },
+       "framing": "wide",
+       "ease": "cut"
+      }
+     ],
+     "others": [
+      {
+       "id": "a",
+       "outfit": "ami",
+       "spot": "droite",
+       "pose": "debout",
+       "expression": "gene",
+       "facing": "left"
+      }
+     ],
+     "effects": [
+      {
+       "at": {
+        "word": "tête"
+       },
+       "type": "symbol",
+       "item": "colere"
+      },
+      {
+       "at": {
+        "word": "rien"
+       },
+       "type": "sparks",
+       "who": "a"
+      },
+      {
+       "at": {
+        "word": "s'enfuit"
+       },
+       "type": "speedlines",
+       "dur": 1.2
+      }
+     ]
+    },
+    {
+     "id": "p2_03",
+     "decor": "chambre",
+     "time": "night",
+     "duration": "auto",
+     "tail": 0.8,
+     "voices": [
+      {
+       "id": "pensees_p2_03",
+       "who": "narrateur",
+       "text": "Toute la nuit, tu imagines le pire. Il t'a volé ? Il sort avec ta crush ? Il a tout raconté à ton patron ?",
+       "at": 0.15,
+       "voice": "3Tp5mYhT9wrfnry9pzvV"
+      }
+     ],
+     "character": {
+      "spot": "centre",
+      "pose": "reflexion",
+      "expression": "fatigue"
+     },
+     "actions": [
+      {
+       "at": {
+        "word": "pire"
+       },
+       "do": "expression",
+       "expression": "peur",
+       "dur": 0.15
+      },
+      {
+       "at": {
+        "word": "volé"
+       },
+       "do": "look",
+       "look": [
+        -0.5,
+        -0.3
+       ]
+      },
+      {
+       "at": {
+        "word": "crush"
+       },
+       "do": "look",
+       "look": [
+        0.5,
+        -0.3
+       ]
+      },
+      {
+       "at": {
+        "word": "patron"
+       },
+       "do": "pose",
+       "pose": "cacherVisage",
+       "dur": 0.4
+      },
+      {
+       "at": {
+        "word": "patron"
+       },
+       "do": "expression",
+       "expression": "pleurs",
+       "dur": 0.15
+      }
+     ],
+     "camera": [
+      {
+       "at": 0,
+       "framing": "wide"
+      },
+      {
+       "at": {
+        "word": "volé"
+       },
+       "framing": "medium",
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "crush"
+       },
+       "framing": "close",
+       "offsetX": 0.3,
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "patron"
+       },
+       "framing": "face",
+       "ease": "cut"
+      }
+     ],
+     "effects": [
+      {
+       "at": {
+        "word": "volé"
+       },
+       "type": "thought",
+       "item": "argent",
+       "dur": 1.2
+      },
+      {
+       "at": {
+        "word": "crush"
+       },
+       "type": "thought",
+       "item": "coeur",
+       "dur": 1.2
+      },
+      {
+       "at": {
+        "word": "patron"
+       },
+       "type": "thought",
+       "item": "question",
+       "dur": 1.5
+      }
+     ]
+    },
+    {
+     "id": "p2_04",
+     "decor": "banque",
+     "time": "day",
+     "duration": "auto",
+     "tail": 0.8,
+     "voices": [
+      {
+       "id": "pensees_p2_04",
+       "who": "narrateur",
+       "text": "Au petit matin, tu files à la banque vérifier ton compte.",
+       "at": 0.15,
+       "voice": "3Tp5mYhT9wrfnry9pzvV"
+      },
+      {
+       "id": "pensees_p2_04a",
+       "who": "g",
+       "text": "Personne ne vous a rien volé, monsieur. Au contraire. Quelqu'un paie votre loyer depuis six mois.",
+       "after": "pensees_p2_04",
+       "at": 0,
+       "voice": "R89ZQJowZAEgiPNyC3dQ"
+      }
+     ],
+     "character": {
+      "spot": "guichet",
+      "pose": "debout",
+      "expression": "sceptique",
+      "facing": "right"
+     },
+     "actions": [
+      {
+       "at": {
+        "word": "vérifier"
+       },
+       "do": "look",
+       "look": [
+        0.6,
+        0
+       ]
+      },
+      {
+       "at": {
+        "word": "personne"
+       },
+       "do": "pose",
+       "pose": "haussement",
+       "spring": true,
+       "who": "g"
+      },
+      {
+       "at": {
+        "word": "contraire"
+       },
+       "do": "expression",
+       "expression": "surprise",
+       "dur": 0.15
+      },
+      {
+       "at": {
+        "word": "loyer"
+       },
+       "do": "expression",
+       "expression": "chocExtreme",
+       "dur": 0.1
+      },
+      {
+       "at": {
+        "word": "loyer"
+       },
+       "do": "react",
+       "kind": "surprise"
+      }
+     ],
+     "camera": [
+      {
+       "at": 0,
+       "framing": "wide"
+      },
+      {
+       "at": {
+        "word": "banque"
+       },
+       "framing": "medium",
+       "with": "g",
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "personne"
+       },
+       "framing": "close",
+       "who": "g",
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "contraire"
+       },
+       "framing": "medium",
+       "with": "g",
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "loyer"
+       },
+       "framing": "close",
+       "ease": "cut"
+      }
+     ],
+     "others": [
+      {
+       "id": "g",
+       "outfit": "guichetier",
+       "spot": "derriereGuichet",
+       "pose": "debout",
+       "expression": "neutre",
+       "facing": "left"
+      }
+     ],
+     "effects": [
+      {
+       "at": {
+        "word": "loyer"
+       },
+       "type": "punch",
+       "amount": 0.13,
+       "dur": 0.8
+      },
+      {
+       "at": {
+        "word": "mois"
+       },
+       "type": "symbol",
+       "item": "question"
+      }
+     ],
+     "noExtras": true
+    },
+    {
+     "id": "p2_05",
+     "decor": "banque",
+     "time": "day",
+     "duration": "auto",
+     "tail": 0.8,
+     "voices": [
+      {
+       "id": "pensees_p2_05",
+       "who": "main",
+       "text": "Mon loyer ? Mais qui ?",
+       "at": 0.15,
+       "voice": "3Tp5mYhT9wrfnry9pzvV"
+      },
+      {
+       "id": "pensees_p2_05a",
+       "who": "g",
+       "text": "Votre ami. Il a demandé qu'on ne vous dise rien. Pour ne pas vous vexer.",
+       "after": "pensees_p2_05",
+       "at": 0,
+       "voice": "R89ZQJowZAEgiPNyC3dQ"
+      }
+     ],
+     "character": {
+      "spot": "guichet",
+      "pose": "debout",
+      "expression": "surprise",
+      "facing": "right"
+     },
+     "actions": [
+      {
+       "at": {
+        "word": "qui"
+       },
+       "do": "pose",
+       "pose": "haussement",
+       "spring": true
+      },
+      {
+       "at": {
+        "word": "ami"
+       },
+       "do": "pose",
+       "pose": "pointe",
+       "spring": true,
+       "who": "g"
+      },
+      {
+       "at": {
+        "word": "ami"
+       },
+       "do": "expression",
+       "expression": "chocExtreme",
+       "dur": 0.1
+      },
+      {
+       "at": {
+        "word": "vexer"
+       },
+       "do": "expression",
+       "expression": "larmesDeJoie",
+       "dur": 0.4
+      },
+      {
+       "at": {
+        "word": "vexer"
+       },
+       "do": "look",
+       "look": [
+        0,
+        0
+       ]
+      }
+     ],
+     "camera": [
+      {
+       "at": 0,
+       "framing": "close"
+      },
+      {
+       "at": {
+        "word": "ami"
+       },
+       "framing": "close",
+       "who": "g",
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "demandé"
+       },
+       "framing": "medium",
+       "with": "g",
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "vexer"
+       },
+       "framing": "face",
+       "ease": "cut"
+      }
+     ],
+     "others": [
+      {
+       "id": "g",
+       "outfit": "guichetier",
+       "spot": "derriereGuichet",
+       "pose": "debout",
+       "expression": "sourireEnCoin",
+       "facing": "left"
+      }
+     ],
+     "effects": [
+      {
+       "at": {
+        "word": "ami"
+       },
+       "type": "sparks"
+      },
+      {
+       "at": {
+        "word": "vexer"
+       },
+       "type": "symbol",
+       "item": "coeur"
+      }
+     ],
+     "noExtras": true
+    },
+    {
+     "id": "p2_06",
+     "decor": "street",
+     "time": "day",
+     "duration": "auto",
+     "tail": 0.8,
+     "voices": [
+      {
+       "id": "pensees_p2_06",
+       "who": "narrateur",
+       "text": "Tu cours chez lui. Son secret, c'était ça. Il payait pour toi, en cachette, depuis six mois. Et toi, tu l'as traité de voleur.",
+       "at": 0.15,
+       "voice": "3Tp5mYhT9wrfnry9pzvV"
+      }
+     ],
+     "character": {
+      "spot": "gauche",
+      "pose": "courir",
+      "expression": "triste",
+      "facing": "right"
+     },
+     "actions": [
+      {
+       "at": {
+        "word": "cours"
+       },
+       "do": "walk",
+       "to": "droite",
+       "speed": 2.2
+      },
+      {
+       "at": {
+        "word": "secret"
+       },
+       "do": "turn",
+       "to": "camera"
+      },
+      {
+       "at": {
+        "word": "payait"
+       },
+       "do": "expression",
+       "expression": "pleurs",
+       "dur": 0.15
+      },
+      {
+       "at": {
+        "word": "voleur"
+       },
+       "do": "pose",
+       "pose": "cacherVisage",
+       "dur": 0.4
+      }
+     ],
+     "camera": [
+      {
+       "at": 0,
+       "framing": "wide"
+      },
+      {
+       "at": {
+        "word": "secret"
+       },
+       "framing": "medium",
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "cachette"
+       },
+       "framing": "close",
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "voleur"
+       },
+       "framing": "face",
+       "ease": "cut"
+      }
+     ],
+     "effects": [
+      {
+       "at": {
+        "word": "cours"
+       },
+       "type": "speedlines",
+       "dur": 1.6
+      },
+      {
+       "at": {
+        "word": "payait"
+       },
+       "type": "thought",
+       "item": "argent",
+       "dur": 1.6
+      }
+     ]
+    },
+    {
+     "id": "p2_07",
+     "decor": "salon",
+     "time": "day",
+     "duration": "auto",
+     "tail": 0.8,
+     "voices": [
+      {
+       "id": "pensees_p2_07",
+       "who": "a",
+       "text": "Je voulais juste que tu t'en sortes, mon pote. C'est tout.",
+       "at": 0.15,
+       "voice": "mvhJVdVoTWVUtL4keT7W"
+      },
+      {
+       "id": "pensees_p2_07a",
+       "who": "narrateur",
+       "text": "Et pour la première fois, tu n'as pas besoin de lire dans ses pensées.",
+       "after": "pensees_p2_07",
+       "at": 0,
+       "voice": "3Tp5mYhT9wrfnry9pzvV"
+      }
+     ],
+     "character": {
+      "spot": "centre",
+      "pose": "debout",
+      "expression": "pleurs"
+     },
+     "actions": [
+      {
+       "at": {
+        "word": "voulais"
+       },
+       "do": "expression",
+       "expression": "gene",
+       "dur": 0.15,
+       "who": "a"
+      },
+      {
+       "at": {
+        "word": "sortes"
+       },
+       "do": "pose",
+       "pose": "pouce",
+       "spring": true,
+       "who": "a"
+      },
+      {
+       "at": {
+        "word": "pote"
+       },
+       "do": "expression",
+       "expression": "larmesDeJoie",
+       "dur": 0.3
+      },
+      {
+       "at": {
+        "word": "première"
+       },
+       "do": "pose",
+       "pose": "applaudir",
+       "dur": 0.3
+      },
+      {
+       "at": {
+        "word": "pensées"
+       },
+       "do": "expression",
+       "expression": "joie",
+       "dur": 0.15,
+       "who": "a"
+      }
+     ],
+     "camera": [
+      {
+       "at": 0,
+       "framing": "close",
+       "who": "a"
+      },
+      {
+       "at": {
+        "word": "pote"
+       },
+       "framing": "medium",
+       "with": "a",
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "première"
+       },
+       "framing": "close",
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "pensées"
+       },
+       "framing": "wide",
+       "ease": "smooth"
+      }
+     ],
+     "others": [
+      {
+       "id": "a",
+       "outfit": "ami",
+       "spot": "droite",
+       "pose": "debout",
+       "expression": "gene",
+       "facing": "left"
+      }
+     ],
+     "effects": [
+      {
+       "at": {
+        "word": "pote"
+       },
+       "type": "symbol",
+       "item": "coeur"
+      },
+      {
+       "at": {
+        "word": "pensées"
+       },
+       "type": "confetti",
+       "dur": 1.6
+      }
+     ]
+    },
+    {
+     "id": "p2_08",
+     "decor": "chambre",
+     "time": "night",
+     "duration": "auto",
+     "tail": 0.8,
+     "voices": [
+      {
+       "id": "pensees_p2_08",
+       "who": "narrateur",
+       "text": "Le soir, plus une seule pensée. Le silence total. Ton pouvoir a disparu. Puis une petite voix, la tienne, te murmure : et toi, qu'est-ce que tu caches ?",
+       "at": 0.15,
+       "voice": "3Tp5mYhT9wrfnry9pzvV"
+      }
+     ],
+     "character": {
+      "spot": "centre",
+      "pose": "debout",
+      "expression": "neutre"
+     },
+     "actions": [
+      {
+       "at": {
+        "word": "silence"
+       },
+       "do": "expression",
+       "expression": "surprise",
+       "dur": 0.15
+      },
+      {
+       "at": {
+        "word": "disparu"
+       },
+       "do": "look",
+       "look": [
+        0.4,
+        -0.5
+       ]
+      },
+      {
+       "at": {
+        "word": "murmure"
+       },
+       "do": "expression",
+       "expression": "peur",
+       "dur": 0.15
+      },
+      {
+       "at": {
+        "word": "caches"
+       },
+       "do": "look",
+       "look": [
+        0,
+        0
+       ]
+      },
+      {
+       "at": {
+        "word": "caches"
+       },
+       "do": "expression",
+       "expression": "gene",
+       "dur": 0.3
+      }
+     ],
+     "camera": [
+      {
+       "at": 0,
+       "framing": "wide"
+      },
+      {
+       "at": {
+        "word": "silence"
+       },
+       "framing": "medium",
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "disparu"
+       },
+       "framing": "close",
+       "offsetX": 0.3,
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "murmure"
+       },
+       "framing": "close",
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "caches"
+       },
+       "framing": "face",
+       "ease": "cut"
+      }
+     ],
+     "effects": [
+      {
+       "at": {
+        "word": "disparu"
+       },
+       "type": "flash"
+      },
+      {
+       "at": {
+        "word": "caches"
+       },
+       "type": "punch",
+       "amount": 0.14,
+       "dur": 1
+      },
+      {
+       "at": {
+        "word": "caches"
+       },
+       "type": "symbol",
+       "item": "question"
+      }
+     ]
+    },
+    {
+     "id": "p2_09",
+     "decor": "chambre",
+     "time": "day",
+     "duration": "auto",
+     "tail": 1.3,
+     "voices": [
+      {
+       "id": "pensees_p2_09",
+       "who": "narrateur",
+       "text": "Et toi… tu voudrais vraiment savoir ce que tes amis pensent de toi ? Dis-le en commentaire !",
+       "at": 0.2,
+       "voice": "3Tp5mYhT9wrfnry9pzvV"
+      }
+     ],
+     "character": {
+      "spot": "centre",
+      "pose": "debout",
+      "expression": "sourireEnCoin",
+      "facing": "camera"
+     },
+     "actions": [
+      {
+       "at": {
+        "word": "toi"
+       },
+       "do": "pose",
+       "pose": "pointe",
+       "spring": true
+      },
+      {
+       "at": {
+        "word": "amis"
+       },
+       "do": "jab"
+      },
+      {
+       "at": {
+        "word": "commentaire"
+       },
+       "do": "expression",
+       "expression": "malice",
+       "dur": 0.2
+      }
+     ],
+     "camera": [
+      {
+       "at": 0,
+       "framing": "medium"
+      },
+      {
+       "at": {
+        "word": "toi"
+       },
+       "framing": "close",
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "amis"
+       },
+       "framing": "medium",
+       "offsetX": 0.3,
+       "ease": "cut"
+      },
+      {
+       "at": {
+        "word": "commentaire"
+       },
+       "framing": "face",
+       "ease": "fast"
+      }
+     ],
+     "effects": [
+      {
+       "at": {
+        "word": "amis"
+       },
+       "type": "thought",
+       "item": "question",
+       "dur": 1.6
+      },
+      {
+       "at": {
+        "word": "commentaire"
+       },
+       "type": "punch",
+       "amount": 0.1,
+       "dur": 0.8
+      }
+     ]
+    }
+   ]
+  }
+ }
+}
