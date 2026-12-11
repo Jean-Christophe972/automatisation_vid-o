@@ -160,7 +160,11 @@ export const ScenarioVideo: React.FC<ScenarioProps> = (props) => {
         </Sequence>
       ))}
       <EffectsOverlay svg={fxSvg} />
-      {props.captions?.hide ? null : R.voices.map((v) => <Captions key={v.id} words={v.words} start={Math.round(v.at * FPS)} y={props.captions?.y ?? 300} />)}
+      {props.captions?.hide ? null : R.voices.map((v) => {
+        // la ligne s'efface quand la réplique suivante commence
+        const next = Math.min(...R.voices.filter((o) => o.at > v.at).map((o) => o.at));
+        return <Captions key={v.id} words={v.words} start={Math.round(v.at * FPS)} end={Number.isFinite(next) ? Math.round(next * FPS) : undefined} y={props.captions?.y ?? 300} />;
+      })}
       {flash > 0 ? <AbsoluteFill style={{ backgroundColor: "#fffaf0", opacity: flash }} /> : null}
       {props.endText ? <EndText text={props.endText} frame={frame} total={Math.round(R.sc.duration * FPS)} /> : null}
     </AbsoluteFill>

@@ -28,11 +28,13 @@ export const chunkWords = (words: VoiceWord[], maxChars = 16): VoiceWord[][] => 
 /**
  * Sous-titres mot par mot : chaque mot apparaît quand il est prononcé (petit « pop » en ressort),
  * le mot en cours est jaune, les mots déjà dits restent blancs.
- * `start` : image où commence la réplique.
+ * `start` : image où commence la réplique ; `end` : image où la réplique suivante commence (la ligne s'efface alors,
+ * pour que deux répliques enchaînées ne se superposent pas).
  */
-export const Captions: React.FC<{ words: VoiceWord[]; start: number; y: number }> = ({ words, start, y }) => {
+export const Captions: React.FC<{ words: VoiceWord[]; start: number; y: number; end?: number }> = ({ words, start, y, end }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
+  if (end !== undefined && frame >= end) return null;
   const t = (frame - start) / fps;
   const chunks = chunkWords(words);
   const idx = chunks.findIndex((c, i) => t >= c[0].t0 - 0.05 && (i === chunks.length - 1 ? t <= c[c.length - 1].t1 + 0.6 : t < chunks[i + 1][0].t0 - 0.05));
