@@ -87,7 +87,9 @@ const speakers = Object.keys(VOICE_OF).filter((c) => c !== "heros");
 const usable = Object.fromEntries(Object.entries(cat.decors).filter(([k]) => k !== "voiture"));
 
 const BIBLE = `Tu écris pour le compte TikTok / YouTube Shorts « Et si demain… » : des histoires courtes, en français, racontées au « tu »,
-avec un héros récurrent auquel on s'identifie (un stickman ordinaire, un peu fauché). Chaque histoire est un rêve qui tourne au cauchemar,
+avec un héros récurrent auquel on s'identifie : Kévin, un stickman ordinaire, un peu fauché. Sa manie : il se mord la lèvre et dit « tranquille »
+juste avant que tout dérape. Dans chaque histoire, quand le rêve commence (avant les ennuis), Kévin dit sa phrase signature,
+mot pour mot : « Tranquille. Qu'est-ce qui pourrait mal tourner ? » Le narrateur peut l'appeler Kévin ; l'accroche reste au « tu ». Chaque histoire est un rêve qui tourne au cauchemar,
 avec de l'humour et des situations du quotidien. On peut s'inspirer de concepts connus (roi Midas…), avec notre touche.
 
 Structure obligatoire, 2 parties de 45 à 60 secondes chacune (environ 800 à 1 000 caractères de texte parlé par partie), rythme rapide, aucun passage lent :

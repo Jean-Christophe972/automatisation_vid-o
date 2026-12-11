@@ -17,10 +17,13 @@ On veut se démarquer des contenus faits vite : niche claire, personnage récurr
 - Petits commits clairs, une étape à la fois. `main` se redéploie automatiquement sur Railway : travailler sur une branche, fusionner après validation.
 
 ## Compte A — concept éditorial
-- Un personnage récurrent auquel on s'identifie : un stickman ordinaire, un peu fauché, avec un prénom et une petite manie (à définir).
+- Le héros récurrent s'appelle KÉVIN (choisi le 11/12) : un stickman ordinaire, un peu fauché, auquel on s'identifie.
+  Manie : il se mord la lèvre et dit « tranquille » juste avant que tout dérape.
+  Phrase signature, dans chaque histoire au moment où le rêve commence (avant les ennuis) : « Tranquille. Qu'est-ce qui pourrait mal tourner ? »
+  Le narrateur peut l'appeler Kévin ; l'accroche reste adressée au spectateur (« Et si demain… tu… »).
   Personnage universel validé le 01/12 (remplace la mascotte à casquette orange) : grosse tête ronde blanche, contour encré,
   grands yeux expressifs, col roulé bas, sweat uni sarcelle, pantalon sombre, aucun accessoire par défaut.
-  Tenues et accessoires uniquement en calques selon le thème. Prénom et manie encore à définir.
+  Tenues et accessoires uniquement en calques selon le thème.
 - Chaque histoire : un rêve « Et si demain… » qui tourne au cauchemar (tout ce que tu touches devient de l'argent, carte bancaire illimitée, ta crush est amoureuse de toi, super-pouvoir, loto…).
 - On peut s'inspirer de concepts connus (roi Midas…), avec notre touche : humour, situations du quotidien.
 

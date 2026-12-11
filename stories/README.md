@@ -60,6 +60,12 @@ Seuls la bibliothèque existante (décors, poses, expressions, personnages, obje
 - `api` : `queue.mjs next` fait d'abord écrire une histoire par l'API Claude (`scripts/gen_story.mjs`,
   clé `ANTHROPIC_API_KEY`), qui la dépose dans la file au même format. Le reste de la chaîne ne change pas.
 
+## Le héros : Kévin
+
+Kévin, un stickman ordinaire un peu fauché. Manie : il se mord la lèvre et dit « tranquille » juste avant que tout dérape.
+Dans chaque histoire, quand le rêve commence, il dit (who « main ») : « Tranquille. Qu'est-ce qui pourrait mal tourner ? »
+Le narrateur peut l'appeler Kévin ; l'accroche reste adressée au spectateur (« Et si demain… tu… »).
+
 ## Écrire un nouveau lot
 
 1. Un fichier `src/NNN_<id>.py` par histoire (voir les exemples), puis `python3 stories/src/NNN_<id>.py`.
