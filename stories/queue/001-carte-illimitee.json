@@ -542,7 +542,7 @@
        "at": {
         "word": "cocktail"
        },
-       "framing": "close",
+       "framing": "medium",
        "ease": "smooth"
       },
       {
@@ -711,7 +711,7 @@
       "spot": "guichet",
       "pose": "debout",
       "expression": "sceptique",
-      "facing": "right"
+      "facing": "left"
      },
      "actions": [
       {
@@ -850,7 +850,7 @@
       "spot": "guichet",
       "pose": "debout",
       "expression": "peur",
-      "facing": "right"
+      "facing": "left"
      },
      "actions": [
       {

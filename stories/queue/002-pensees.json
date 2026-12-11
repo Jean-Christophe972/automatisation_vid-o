@@ -1428,7 +1428,7 @@
       "spot": "guichet",
       "pose": "debout",
       "expression": "sceptique",
-      "facing": "right"
+      "facing": "left"
      },
      "actions": [
       {
@@ -1567,7 +1567,7 @@
       "spot": "guichet",
       "pose": "debout",
       "expression": "surprise",
-      "facing": "right"
+      "facing": "left"
      },
      "actions": [
       {
